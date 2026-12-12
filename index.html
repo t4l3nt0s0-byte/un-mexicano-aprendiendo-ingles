@@ -8,7 +8,122 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --bg:#1b110c;--bg2:#241711;--card:#2d1e16;--card2:#38261c;
+  --ink:#fff3dc;--muted:#cdb693;--pink:#ff4f8b;--teal:#2ec4b6;--gold:#ffc857;--red:#ef6a3f;--green:#7bd389;
+  --line:rgba(255,243,220,.14);
+  --display:'Fraunces',Georgia,serif;--body:'Manrope',system-ui,Segoe UI,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.55;min-height:100vh;
+  background:radial-gradient(1000px 520px at 92% -10%,rgba(255,79,139,.18),transparent 60%),
+  radial-gradient(820px 520px at -8% 12%,rgba(46,196,182,.14),transparent 60%),var(--bg)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:.3em 0 .4em}
+h1{font-size:clamp(2.1rem,5vw,3.5rem)} h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-top:1.6em}
+h3{font-size:1.2rem}
+code{background:#150d09;padding:2px 6px;border-radius:6px;color:var(--gold)}
+b{color:var(--gold);font-weight:800}
+a{color:var(--gold)}
+.papel{height:12px;background:linear-gradient(90deg,var(--pink) 0 12.5%,var(--gold) 12.5% 25%,var(--teal) 25% 37.5%,var(--red) 37.5% 50%,var(--gold) 50% 62.5%,var(--pink) 62.5% 75%,var(--teal) 75% 87.5%,var(--red) 87.5%)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(27,17,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--pink)}
+nav.menu{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:.92rem;border:1px solid transparent}
+nav.menu a:hover{border-color:var(--line);color:var(--ink)}
+nav.menu a.on{color:#2a1a0e;background:var(--gold)}
+main{max-width:1200px;margin:0 auto;padding:22px 16px 90px}
+.view{display:none}
+.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lead{color:var(--muted);font-size:1.05rem;max-width:72ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(255,200,87,.15);color:var(--gold);margin:0 6px 6px 0}
+.tag.t{background:rgba(46,196,182,.16);color:var(--teal)}
+.tag.p{background:rgba(255,79,139,.16);color:var(--pink)}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--gold);color:#2a1a0e;transition:transform .15s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{transform:translateY(-1px)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.say{background:var(--teal);color:#062b28}
+input,select{font:inherit;color:var(--ink);background:#150d09;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+input:focus,select:focus,button:focus-visible,a:focus-visible,.lv:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:14px 0 26px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:linear-gradient(150deg,rgba(255,79,139,.16),rgba(46,196,182,.14));border:1px solid var(--line);border-radius:24px;padding:22px}
+.collage span{aspect-ratio:1;display:grid;place-items:center;font-size:2.6rem;background:var(--card);border-radius:18px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0 24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-family:var(--display);font-size:2rem;color:var(--gold)}
+.stat span{color:var(--muted);font-size:.9rem}
+.num{font-family:var(--display);font-size:1.8rem;color:var(--pink);font-weight:800}
+.bloques{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.bq .lvs{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:12px}
+.lv{display:block;aspect-ratio:1;border-radius:3px;background:rgba(255,243,220,.07)}
+.lv.open{background:rgba(255,200,87,.5);cursor:pointer}
+.lv.open:hover{background:var(--gold)}
+.lv.done{background:var(--green)}
+.lesson .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.prose{max-width:78ch;font-size:1.02rem}
+.prose p,.prose li{color:#f1e2c6}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose li{margin:.35em 0}
+table{border-collapse:collapse;width:100%}
+table.mini{max-width:560px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{color:var(--gold);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tablewrap table{min-width:640px}
+.vc .emo{font-size:3rem;line-height:1;margin-bottom:6px}
+.vc .es{color:var(--muted);margin:4px 0}
+.vc .mx{color:var(--teal);font-weight:800;margin:4px 0}
+.vc .ej{font-style:italic;color:#f5e6cc;font-size:.95rem}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;transition:border-color .2s}
+.ex.st-ok{border-color:var(--green)}
+.ex.st-bad{border-color:var(--red)}
+.ex.st-shown{border-color:var(--gold)}
+.ex .q{font-size:1.12rem;margin:10px 0}
+.ex input.ans{width:min(340px,100%);font-size:1.05rem;font-weight:700}
+.ex.st-ok input.ans{color:var(--green)}
+.fb{font-weight:700;color:var(--muted)}
+.st-ok .fb{color:var(--green)}
+.st-bad .fb{color:var(--red)}
+.st-shown .fb{color:var(--gold)}
+.hint{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+.small{font-size:.9rem;color:var(--muted)}
+.song-lines{font-family:var(--display);font-size:1.12rem;line-height:1.85;background:#150d09;border-radius:16px;padding:18px;border:1px solid var(--line);margin:12px 0}
+.flip{perspective:1000px;height:300px;cursor:pointer;margin:8px 0 14px;max-width:460px}
+.flipin{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;border:1px solid var(--line)}
+.front{background:linear-gradient(150deg,#ff4f8b,#c63a6f);color:#fff7ee}
+.back{transform:rotateY(180deg);background:linear-gradient(150deg,#2ec4b6,#1d8a80);color:#062b28}
+.back b{color:#062b28}
+.face .emo{font-size:5rem;line-height:1}
+.face h3{font-size:2rem;margin:10px 0 4px}
+.back .mx{font-weight:800;font-size:1.1rem}
+.back .ej{font-style:italic}
+.bigtxt{font-family:var(--display);font-size:1.35rem}
+.situ .card h3{margin-top:0}
+.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pair span{font-weight:800;font-size:1.1rem;min-width:110px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,140px);background:var(--gold);color:#2a1a0e;padding:10px 16px;border-radius:12px;font-weight:800;transition:transform .3s;z-index:50;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+.foot{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details summary{cursor:pointer;font-weight:800;color:var(--teal);margin:8px 0}
+.note{background:rgba(255,79,139,.1);border:1px solid rgba(255,79,139,.3);border-radius:14px;padding:12px 14px;color:#f7dfe9;margin:14px 0}
+.bloque-title{margin:0}
+.fc-stats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.fc-stats span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.85rem}
+.tabsrow{display:flex;gap:6px;flex-wrap:wrap}
+
+</style>
 </head>
 <body>
 <div class="papel"></div>
@@ -182,10 +297,1561 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data/base.js"></script>
-<script src="js/data/lecciones-15-30.js"></script>
-<script src="js/data/verbos-extra.js"></script>
-<script src="js/data/canciones-extra.js"></script>
-<script src="js/app.js"></script>
+<script>
+/* ---- js/data/base.js ---- */
+/* Datos base: bloques, lecciones 1-14, canciones, verbos, pronunciación, estrategias */
+/* =========================================================
+   DATOS: lecciones (nivel = número de lección)
+   vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
+   ex:    [tipo, pregunta, respuesta(s) separadas por |, pista]
+   tipo "fill" = completar el hueco; "tr" = traducir la frase completa
+   ========================================================= */
+const BLOQUES = [
+  ["Cimientos","Saludos, números, familia, ser y tener, presente, preguntas y modales","A0 → A1"],
+  ["Tiempo y rutina","Hora, días, presente continuo y planes","A1"],
+  ["Pasado y futuro","Pasado, futuro y comparativos","A1 → A2"],
+  ["Conversación diaria","Opiniones, citas, compras y teléfono","A2"],
+  ["Gramática sólida","Condicionales, voz pasiva y perfecto","B1"],
+  ["Mundo laboral","Entrevistas, correos y reuniones","B1 → B2"],
+  ["Viajes y servicios","Aeropuerto, hotel, banco y salud","B2"],
+  ["Opinión y argumento","Debates, narrativa y ensayo","C1"],
+  ["Matices","Idioms, phrasal verbs y registro formal","C1 → C2"],
+  ["Maestría","Escritura, lectura avanzada y pronunciación fina","C2"]
+];
+
+const LESSONS = [
+{
+ n:1, title:"Saludos y presentaciones",
+ goal:"Saludar, presentarte y despedirte con naturalidad, sin sonar robótico.",
+ explain:`<p>En inglés el saludo cambia según la hora: <b>Good morning</b> hasta el mediodía, <b>Good afternoon</b> por la tarde y <b>Good evening</b> de noche. <b>Good night</b> solo se usa para despedirse antes de dormir.</p>
+<p>Dos cosas que confunden a quien viene del español: primero, la <b>I</b> (yo) siempre va en mayúscula, aunque esté en medio de la frase. Segundo, el inglés no usa signos de apertura, así que la pregunta solo lleva signo de cierre.</p>
+<p><span class="tag p">Frase clave</span> <b>Nice to meet you</b> es la respuesta de cortesía al presentarte. La respuesta típica es <b>Nice to meet you too</b>.</p>
+<p><span class="tag t">Por qué "My name is"</span> En español decimos "me llamo", que es un verbo reflexivo. En inglés se dice literalmente "mi nombre es", así que la estructura es <b>my name is + tu nombre</b>.</p>`,
+ vocab:[
+  ["👋","Hello","Hola","JE-LOU","Hello, Ana."],
+  ["🙂","Hi","Hola (informal)","JAI","Hi! How are you?"],
+  ["🌅","Good morning","Buenos días","gud MÓR-nin","Good morning, teacher."],
+  ["🌙","Good night","Buenas noches","gud NAIT","Good night, Mom."],
+  ["🤝","Nice to meet you","Mucho gusto","nais tu MIIT yu","Nice to meet you, Luis."],
+  ["🙏","Thank you","Gracias","ZÁNK yu","Thank you very much."],
+  ["✋","Bye","Adiós","BAI","Bye! See you tomorrow."],
+  ["🧑","My name is","Me llamo","mai NEIM is","My name is Ana."]
+ ],
+ ex:[
+  ["fill","___, Ana. (Hola, Ana)","hello|hi","Saludo de encuentro."],
+  ["tr","Buenos días","good morning","Usa el saludo de la mañana."],
+  ["fill","My ___ is Luis. (Me llamo Luis)","name","Recuerda: my name is..."],
+  ["tr","Mucho gusto","nice to meet you","Es la respuesta de cortesía al presentarte."],
+  ["tr","Gracias","thank you|thanks","También puedes usar la forma corta."]
+ ],
+ song:"hello"
+},
+{
+ n:2, title:"Números y dinero",
+ goal:"Decir cantidades del 0 al 20, preguntar precios y entender cuánto cuesta algo.",
+ explain:`<p>Del 13 al 19 los números terminan en <b>-teen</b> y la sílaba fuerte es la segunda: <b>thir-TEEN</b>. Del 20 en adelante la fuerte vuelve a la primera: <b>TWEN-ty</b>.</p>
+<p>Truco para la <i>th</i> de thirteen: pon la punta de la lengua entre los dientes y sopla, como si quisieras decir "zer" sin voz de "s". No la cambies por "t" ni por "f".</p>
+<p>Para hablar de dinero, la moneda mexicana se dice <b>pesos</b>. La pregunta de precio es <b>How much is it?</b> (¿Cuánto cuesta?), y la respuesta lleva la cantidad: <b>Ten pesos.</b></p>`,
+ vocab:[
+  ["0️⃣","Zero","Cero","ZÍ-ro","Zero problems."],
+  ["1️⃣","One","Uno","UÁN","I have one car."],
+  ["2️⃣","Two","Dos","TÚ","Two tacos, please."],
+  ["3️⃣","Three","Tres","ZRÍ","Three coffees, please."],
+  ["🔟","Ten","Diez","TÉN","Ten pesos."],
+  ["🔢","Thirteen","Trece","zer-TÍN","Thirteen dollars."],
+  ["💯","Twenty","Veinte","TUÉN-ti","Twenty pesos, please."],
+  ["💲","How much is it?","¿Cuánto cuesta?","jau MÁCH is it","How much is it? Ten pesos."]
+ ],
+ ex:[
+  ["tr","Veinte pesos","twenty pesos","Números del 20 en adelante usan -ty."],
+  ["fill","thir___ (trece): escribe lo que falta","teen","-teen = 13 a 19."],
+  ["tr","¿Cuánto cuesta?","how much is it","Es la pregunta de precio."],
+  ["fill","I have ___ dogs. (Tengo dos perros)","two","Número 2."]
+ ],
+ song:"twinkle"
+},
+{
+ n:3, title:"Familia y personas",
+ goal:"Hablar de tu familia y de tus amistades usando my, his y her correctamente.",
+ explain:`<p>En inglés <b>mother</b> y <b>father</b> son formales; en la vida diaria se dice <b>mom</b> y <b>dad</b>. La palabra <b>my</b> significa "mi" o "mis" y <b>nunca cambia</b>: <b>my friends</b> son mis amigos, igual que <b>my friend</b> es mi amigo.</p>
+<p><span class="tag t">Pronunciación</span> La <i>th</i> de <b>mother</b> es suave, con vibración. Di "MÁ-der" con la lengua entre los dientes, como una "d" muy suave.</p>
+<p><span class="tag p">Atención</span> <b>Brother</b> es hermano (cualquiera). Si quieres decir "hermano mayor", agrega <b>older</b>: <b>my older brother</b>.</p>`,
+ vocab:[
+  ["👩","Mother","Madre","MÁ-der","My mother is kind."],
+  ["👨","Father","Padre","FÁ-der","My father works here."],
+  ["👩‍👧","Mom","Mamá","MÁM","My mom cooks well."],
+  ["👨‍👦","Dad","Papá","DÁD","My dad likes soccer."],
+  ["👦","Brother","Hermano","BRÁ-der","My brother is tall."],
+  ["👧","Sister","Hermana","SÍS-ter","My sister lives in Puebla."],
+  ["👶","Son","Hijo","SÁN","My son is eight."],
+  ["🧑‍🤝‍🧑","Friend","Amigo o amiga","FREND","She is my friend."]
+ ],
+ ex:[
+  ["fill","She is my ___. (Ella es mi amiga)","friend","Friend sirve para hombre o mujer."],
+  ["tr","Mi papá","my dad|my father","Dad es informal; father es formal."],
+  ["tr","Mis hijos","my children|my sons|my kids","Children es 'hijos' en plural."],
+  ["fill","This is my ___. (Este es mi hermano)","brother","Brother = hermano."]
+ ],
+ song:null
+},
+{
+ n:4, title:"Colores, tamaños y emociones",
+ goal:"Describir cosas y personas con adjetivos, y decir cómo te sientes.",
+ explain:`<p>En inglés el adjetivo va <b>antes</b> del sustantivo: <b>a big house</b> (una casa grande), no "a house big". Además, nunca cambia por género ni por número: <b>big cars</b>, no "bigs".</p>
+<p>Para decir "muy" usa <b>very</b>: <b>very hot</b>, muy caliente. Para la sensación de calor o frío en una persona, se usa <b>to be</b>: <b>I am hot</b> significa "tengo calor" y <b>I am cold</b> significa "tengo frío".</p>
+<p><span class="tag t">Truco</span> Los colores también van después de <i>is</i> cuando describen algo: <b>The car is red.</b></p>`,
+ vocab:[
+  ["🔴","Red","Rojo","RED","My car is red."],
+  ["🔵","Blue","Azul","BLU","The sky is blue."],
+  ["🟢","Green","Verde","GRIN","Green tea, please."],
+  ["🟡","Yellow","Amarillo","YÉ-lou","A yellow bus."],
+  ["⚫","Black","Negro","BLÁK","Black coffee."],
+  ["⚪","White","Blanco","UÁIT","A white cat."],
+  ["🐘","Big","Grande","BIG","A big elephant."],
+  ["🐭","Small","Pequeño","SMÓL","A small mouse."],
+  ["😊","Happy","Feliz","JÁ-pi","I am happy."],
+  ["😢","Sad","Triste","SAD","He is sad."],
+  ["🔥","Hot","Caliente","JOT","The tea is hot."],
+  ["🧊","Cold","Frío","KOULD","The water is cold."]
+ ],
+ ex:[
+  ["fill","a ___ house (una casa grande)","big","El adjetivo va antes del sustantivo."],
+  ["fill","The coffee is ___. (El café está caliente)","hot","Hot = caliente."],
+  ["tr","Mi casa es roja","my house is red","Red va después de is."],
+  ["tr","Tengo calor","I am hot|I'm hot","Usa am con I."]
+ ],
+ song:null
+},
+{
+ n:5, title:"En el restaurante",
+ goal:"Pedir comida y bebida con cortesía, y pedir la cuenta.",
+ explain:`<p>En español decimos "quiero" de forma directa. En inglés, <b>I want</b> puede sonar demandante en un restaurante. Los angloparlantes usan <b>I would like</b> (o la forma corta <b>I'd like</b>), que equivale a "quisiera" y suena amable.</p>
+<p>Para pedir la cuenta: <b>The check, please</b> en Estados Unidos (o <b>The bill, please</b> en Reino Unido). El mesero preguntará <b>Would you like anything else?</b>, que significa ¿Desea algo más?</p>
+<p><span class="tag p">Estructura</span> <b>Can I have...?</b> es una forma informal y muy usada: <i>Can I have a water?</i> (aunque en inglés es más natural <i>a glass of water</i>).</p>`,
+ vocab:[
+  ["🍽️","Menu","Menú","MÉ-niu","The menu, please."],
+  ["💧","Water","Agua","UÓ-ter","Water with ice, please."],
+  ["☕","Coffee","Café","CÓ-fi","I would like a coffee."],
+  ["🍞","Bread","Pan","BRED","Bread and butter, please."],
+  ["🌮","Tacos","Tacos","TÁ-kous","Two tacos, please."],
+  ["🧾","Check","Cuenta","CHEK","The check, please."],
+  ["🙋","I would like","Quisiera","ai uud LÁIK","I would like water."]
+ ],
+ ex:[
+  ["tr","Quisiera un café","I would like a coffee|I'd like a coffee","Usa would like para ser amable."],
+  ["fill","Can I ___ the check, please? (¿Me trae la cuenta?)","have|get","Forma informal y común."],
+  ["tr","La cuenta, por favor","the check please|the bill please|check please","Please va al final."],
+  ["fill","I ___ water, please. (Quisiera agua, por favor)","would like|'d like|d like","Escribe solo lo que falta."]
+ ],
+ song:null
+},
+{
+ n:6, title:"Verbo To Be: ser y estar",
+ goal:"Usar am, is y are para describir identidad, estado y lugar.",
+ explain:`<p><b>To be</b> cubre tres usos que en español separamos entre <i>ser</i> y <i>estar</i>: identidad y nacionalidad (<i>I am Mexican</i>), estado de ánimo o condición (<i>I am tired</i>) y ubicación (<i>I am at home</i>). La edad también va con to be: <b>I am 30 years old</b>.</p>
+<table class="mini"><tr><th>Persona</th><th>Forma</th><th>Contracción</th></tr>
+<tr><td>I (yo)</td><td>am</td><td>I'm</td></tr>
+<tr><td>you, we, they</td><td>are</td><td>you're, we're, they're</td></tr>
+<tr><td>he, she, it</td><td>is</td><td>he's, she's, it's</td></tr></table>
+<p>Para negar, agrega <b>not</b>: <b>I am not tired</b>. Para preguntar, invierte el orden: <b>Are you Mexican?</b></p>
+<p><span class="tag p">Por qué no "have"</span> Muchos dicen "I have 30 years". Para la edad, en inglés se usa <b>to be</b>, porque la edad describe quién eres, no algo que posees.</p>`,
+ vocab:[
+  ["😴","Tired","Cansado","TÁI-erd","I am tired."],
+  ["🇲🇽","Mexican","Mexicano o mexicana","MÉK-si-kan","She is Mexican."],
+  ["🧑‍🏫","Teacher","Maestro o maestra","TÍ-cher","He is a teacher."],
+  ["🩺","Doctor","Doctor o doctora","DÁK-ter","You are a doctor."],
+  ["🎒","Student","Estudiante","STÚ-dent","We are students."],
+  ["🏠","At home","En casa","at JOUM","They are at home."]
+ ],
+ ex:[
+  ["fill","She ___ a doctor. (Ella es doctora)","is","She va con is."],
+  ["fill","They ___ at home. (Ellos están en casa)","are","They va con are."],
+  ["tr","Estoy cansado","I am tired|I'm tired","Usa am con I."],
+  ["tr","¿Eres mexicano?","are you mexican","Las preguntas con to be invierten el orden."]
+ ],
+ song:"tobe"
+},
+{
+ n:7, title:"Verbo To Have y there is/are",
+ goal:"Hablar de lo que tienes y decir que hay algo en un lugar.",
+ explain:`<p><b>Have</b> significa <i>tener</i>. Con <b>he, she, it</b> cambia a <b>has</b>: <b>She has a blue car</b>. Se usa para posesiones, familia y objetos.</p>
+<p><b>There is</b> y <b>there are</b> significan <i>hay</i>. Usa <b>is</b> con singular y <b>are</b> con plural. <span class="tag p">Error frecuente</span> No digas "I have a book" para decir "hay un libro": eso significa "tengo un libro". Lo correcto es <b>There is a book</b>.</p>
+<p><span class="tag t">Dato</span> En el inglés hablado, <b>have got</b> significa lo mismo que <i>have</i>: <i>I've got a dog</i>. Es informal, así que aprende primero <i>have</i>.</p>`,
+ vocab:[
+  ["🚗","Car","Coche o carro","CÁR","I have a car."],
+  ["🏡","House","Casa","JAUS","We have a house."],
+  ["🐶","Dog","Perro","DOG","She has a dog."],
+  ["🐱","Cat","Gato","KAT","They have two cats."],
+  ["📖","Book","Libro","BUK","There is a book on the table."],
+  ["💼","Job","Trabajo","YOB","He has a good job."]
+ ],
+ ex:[
+  ["fill","She ___ a blue car. (Ella tiene un coche azul)","has","He, she, it usan has."],
+  ["tr","Tengo dos gatos","I have two cats|I have 2 cats",""],
+  ["fill","There ___ a book on the table. (Hay un libro en la mesa)","is","Singular: is."],
+  ["tr","Hay tres perros","there are three dogs|there are 3 dogs","Plural: are."]
+ ],
+ song:"have"
+},
+{
+ n:8, title:"Presente simple: hábitos",
+ goal:"Hablar de rutinas, horarios y hechos que siempre son ciertos.",
+ explain:`<p>El presente simple habla de hábitos, horarios y verdades. Es el tiempo que más usarás en la vida diaria.</p>
+<ul>
+<li><b>I, you, we, they</b> + verbo base: <i>I work</i>.</li>
+<li><b>He, she, it</b> + verbo con <b>-s</b>: <i>She works</i>. Si el verbo termina en consonante + y, cambia la y por <b>-ies</b> (study → studies). Si termina en -o, -ch, -sh o -s, agrega <b>-es</b> (go → goes).</li>
+<li>Negativo: <b>do not / don't</b> o <b>does not / doesn't</b> + verbo base. Nunca digas "she doesn't works": el verbo ya no lleva -s.</li>
+<li>Pregunta: <b>Do</b> o <b>Does</b> al inicio: <i>Do you speak English?</i></li>
+</ul>
+<p><span class="tag t">Por qué</span> El inglés usa el presente simple para lo que pasa con regularidad. Para algo que pasa justo ahora, usarás el presente continuo (lección 11).</p>`,
+ vocab:[
+  ["💼","Work","Trabajar","UÖRK","I work in a store."],
+  ["📚","Study","Estudiar","STÓ-di","She studies every day."],
+  ["🚶","Walk","Caminar","UÓK","We walk to school."],
+  ["🍳","Eat","Comer","IT","They eat at seven."],
+  ["😴","Sleep","Dormir","SLIP","I sleep at night."],
+  ["⏰","Wake up","Despertarse","UEIK ÁP","I wake up at six."]
+ ],
+ ex:[
+  ["fill","He ___ to school every day. (Él va a la escuela todos los días)","goes|walks","Verbo con -s en he."],
+  ["fill","She ___ like coffee. (Ella no toma café: negativo)","doesn't|does not|doesnt","Negativo con does."],
+  ["tr","Yo trabajo en una tienda","I work in a store","Verbo base con I."],
+  ["fill","___ you speak English? (¿Hablas inglés?)","do","Pregunta con do."]
+ ],
+ song:null
+},
+{
+ n:9, title:"Preguntas con wh-words",
+ goal:"Hacer preguntas básicas sobre nombre, lugar, tiempo y forma.",
+ explain:`<p>Las preguntas en inglés empiezan con una palabra interrogativa (<i>wh-word</i>). Después viene <b>do</b> o <b>does</b>, luego el sujeto y el verbo base: <b>Where do you live?</b> (¿Dónde vives?).</p>
+<p><span class="tag p">Excepción</span> Con <b>to be</b> no se usa do: <b>What is your name?</b>, <b>Where are you from?</b>. Son las preguntas que más se usan al empezar.</p>
+<p><span class="tag t">Recordatorio</span> En inglés no se pone signo de apertura. Solo la pregunta termina en signo de cierre.</p>`,
+ vocab:[
+  ["❓","What","Qué","JUÁT","What is this?"],
+  ["📍","Where","Dónde","UÉR","Where do you live?"],
+  ["🕒","When","Cuándo","UÉN","When is the class?"],
+  ["🙋","Who","Quién","JÚ","Who is she?"],
+  ["🤔","Why","Por qué","UÁI","Why are you sad?"],
+  ["🧭","How","Cómo","JAU","How are you?"]
+ ],
+ ex:[
+  ["fill","___ is your name? (¿Cuál es tu nombre?)","what","What = qué o cuál."],
+  ["fill","___ do you live? (¿Dónde vives?)","where","Where = dónde."],
+  ["tr","¿Dónde trabajas?","where do you work","Where + do + sujeto + verbo."],
+  ["tr","¿Cómo estás?","how are you","Pregunta de saludo."]
+ ],
+ song:null
+},
+{
+ n:10, title:"Días, meses y hora",
+ goal:"Decir cuándo pasa algo: el día, la hora o la parte del día.",
+ explain:`<p>Para decir cuándo se usan tres preposiciones:</p>
+<ul>
+<li><b>in</b> con meses, años y partes del día: <i>in January, in 2027, in the morning</i>.</li>
+<li><b>on</b> con días: <i>on Monday, on Friday night</i>.</li>
+<li><b>at</b> con horas: <i>at seven o'clock, at night</i>.</li>
+</ul>
+<p>Los días y los meses siempre se escriben con mayúscula inicial. Así sabes que son nombres propios.</p>`,
+ vocab:[
+  ["📅","Monday","Lunes","MÁN-dei","See you on Monday."],
+  ["🎉","Friday","Viernes","FRÁI-dei","Friday night is fun."],
+  ["🛍️","Saturday","Sábado","SÁ-ter-dei","We go shopping on Saturday."],
+  ["🌞","Sunday","Domingo","SÁN-dei","Sunday is free."],
+  ["📍","Today","Hoy","tu-DÉI","Today is Monday."],
+  ["⏭️","Tomorrow","Mañana","tu-MÁ-rou","See you tomorrow."]
+ ],
+ ex:[
+  ["fill","I work ___ Monday. (Trabajo el lunes)","on","Días = on."],
+  ["fill","The class is ___ 7 p.m. (La clase es a las 7 p.m.)","at","Horas = at."],
+  ["tr","Nos vemos mañana","see you tomorrow",""],
+  ["fill","I wake up ___ the morning. (Me despierto por la mañana)","in","Partes del día = in."]
+ ],
+ song:null
+},
+{
+ n:11, title:"Presente continuo: lo que pasa ahora",
+ goal:"Describir lo que está pasando en este momento y planes cercanos.",
+ explain:`<p>El presente continuo describe algo que pasa <b>justo ahora</b>. Se forma con <b>am, is o are</b> + verbo con <b>-ing</b>.</p>
+<p>Compara: <i>I eat tacos</i> es un hábito (como tacos normalmente), mientras que <i>I am eating tacos</i> significa que ahora mismo estoy comiendo tacos.</p>
+<p><span class="tag t">Regla de escritura</span> Si el verbo termina en -e, la pierde antes de -ing: <i>write → writing</i>. Pero <i>see</i> conserva la e: <i>seeing</i>.</p>
+<p><span class="tag p">Cuidado</span> Verbos de estado como <i>know, like, want, understand</i> normalmente no van en continuo. Dices <b>I know</b>, no "I am knowing".</p>`,
+ vocab:[
+  ["📖","Reading","Leyendo","RÍ-din","I am reading now."],
+  ["✍️","Writing","Escribiendo","RÁI-tin","She is writing an email."],
+  ["🍳","Cooking","Cocinando","KÚ-kin","We are cooking."],
+  ["🏃","Running","Corriendo","RÁ-nin","He is running."],
+  ["📺","Watching","Viendo","UÁ-chin","They are watching TV."],
+  ["⏱️","Now","Ahora","NAU","I am working now."]
+ ],
+ ex:[
+  ["fill","She is ___ (cook) now. (Ella está cocinando ahora)","cooking","Verbo cook + ing."],
+  ["tr","Estamos viendo la tele","we are watching tv|we are watching television","Presente continuo con we."],
+  ["fill","They ___ not playing right now. (Ellos no están jugando ahora)","are","Are con they."],
+  ["tr","¿Qué estás haciendo?","what are you doing","Pregunta en continuo."]
+ ],
+ song:null
+},
+{
+ n:12, title:"Pasado simple: lo que ya pasó",
+ goal:"Contar lo que ya ocurrió, con verbos regulares e irregulares.",
+ explain:`<p>El pasado simple habla de algo que <b>ya terminó</b>, normalmente con un momento concreto como <i>yesterday, last year, in 2019</i>.</p>
+<p>Los verbos regulares agregan <b>-ed</b>. Los irregulares cambian por completo y hay que memorizarlos: <i>go → went, eat → ate, see → saw</i>.</p>
+<p>La terminación <b>-ed</b> suena distinto según la letra anterior: <b>/t/</b> en <i>walked</i> (uokt), <b>/d/</b> en <i>played</i> (pleid), <b>/id/</b> en <i>wanted</i> (UÁN-tid).</p>
+<p>Para negar: <b>did not / didn't</b> + verbo base, sin -ed: <i>I didn't see</i>, nunca "I didn't saw".</p>`,
+ vocab:[
+  ["🚶","Walked","Caminé o caminó","UÓKT","I walked to school."],
+  ["🎮","Played","Jugué o jugó","PLEID","We played soccer."],
+  ["🏛️","Visited","Visité o visitó","VÍ-sit-ed","They visited Oaxaca."],
+  ["🚗","Went","Fui o fue","UÉNT","We went to Puebla."],
+  ["🌮","Ate","Comí o comió","EIT","I ate tacos yesterday."],
+  ["👀","Saw","Vi o vio","SÓ","She saw a movie."]
+ ],
+ ex:[
+  ["fill","Yesterday I ___ (walk) to the park. (Ayer caminé al parque)","walked","Pasado regular: -ed."],
+  ["fill","We ___ (go) to Puebla last year. (Fuimos a Puebla el año pasado)","went","Pasado irregular de go."],
+  ["tr","Ayer comí tacos","yesterday I ate tacos|I ate tacos yesterday","Pasado irregular de eat."],
+  ["tr","No vi la película","I didn't see the movie|I did not see the movie","Negativo: didn't + verbo base."]
+ ],
+ song:"past"
+},
+{
+ n:13, title:"Pronunciación clave para mexicanos",
+ goal:"Dominar los cinco sonidos que más afectan la claridad de un hispanohablante.",
+ explain:`<p>Estas son las diferencias que más afectan que te entiendan. No hace falta un acento perfecto, sino claridad.</p>
+<ol>
+<li><b>TH:</b> la lengua entre los dientes. <i>think</i> no es "sink" ni "tink".</li>
+<li><b>V contra B:</b> la <i>v</i> inglesa toca el labio inferior con los dientes de arriba. Nunca se dice como "b".</li>
+<li><b>Vocales cortas y largas:</b> <i>ship</i> (barco) es distinto de <i>sheep</i> (oveja). La vocal larga se tensa, la corta se relaja.</li>
+<li><b>R:</b> la lengua se curva hacia atrás sin vibrar. Nada de la "r" fuerte de perro.</li>
+<li><b>Schwa (ə):</b> las vocales sin acento se relajan. <i>about</i> suena "abáut", no "a-bou-t".</li>
+</ol>`,
+ vocab:[
+  ["🦷","Think","Pensar","ZINK","I think so."],
+  ["🤔","This","Esto","ZIS","This is my bag."],
+  ["🥶","Very","Muy","VÉ-ri","Very good!"],
+  ["🚢","Ship","Barco","SHIP","The ship is big."],
+  ["🐑","Sheep","Oveja","SHIIP","Three sheep."],
+  ["🧀","Cheese","Queso","CHIIS","I like cheese."]
+ ],
+ ex:[
+  ["fill","Escribe la palabra en inglés para 'barco' (sonido sh)","ship","Sh con vocal corta."],
+  ["tr","Muy bueno","very good","Pronuncia la v con el labio inferior."],
+  ["fill","Escribe 'pensar' en inglés (empieza con th)","think","Lengua entre los dientes."],
+  ["fill","Escribe 'oveja' en inglés (vocal larga)","sheep","Vocal larga ii."]
+ ],
+ song:null
+},
+{
+ n:14, title:"Modales: can, could, should, must",
+ goal:"Hablar de habilidades, permisos, consejos y obligaciones.",
+ explain:`<p>Los modales no cambian con la persona: <i>She can</i>, nunca "she cans". Van seguidos de verbo base, sin <i>to</i>. Para negar, usa <b>cannot</b> o <b>can't</b>.</p>
+<ul>
+<li><b>can:</b> habilidad o permiso. <i>I can swim.</i></li>
+<li><b>could:</b> más cortés, o el pasado de habilidad. <i>Could you help me?</i></li>
+<li><b>should:</b> consejo. <i>You should study more.</i></li>
+<li><b>must / have to:</b> obligación. <i>We must arrive on time.</i></li>
+</ul>
+<p><span class="tag p">Por qué importa</span> Un error común de quien viene del español es decir "I can to swim". Como los modales no van con <i>to</i>, la frase correcta es <b>I can swim</b>.</p>`,
+ vocab:[
+  ["🏊","Can","Poder o saber","KÁN","I can swim."],
+  ["🚫","Can't","No poder o no saber","KÁNT","I can't drive."],
+  ["🙏","Should","Debería","SHÚD","You should rest."],
+  ["⏰","Must","Deber (obligación)","MÁST","We must leave now."],
+  ["🏃","Run","Correr","RÁN","He can run fast."],
+  ["🍲","Cook","Cocinar","KÚK","She can cook."]
+ ],
+ ex:[
+  ["fill","She ___ speak English. (Ella sabe hablar inglés)","can","Habilidad con can."],
+  ["fill","You ___ study more. (Deberías estudiar más)","should","Consejo con should."],
+  ["fill","I ___ drive. (No sé manejar)","can't|cannot|cant","Negativo de can."],
+  ["tr","Debemos llegar a tiempo","we must arrive on time|we have to arrive on time","Obligación con must o have to."]
+ ],
+ song:"modals"
+}
+];
+
+/* =========================================================
+   CANCIONES: 5 originales + 2 de dominio público
+   ========================================================= */
+const SONGS = {
+ hello:{titulo:"Hello Morning",origen:"Original (creada para esta ruta)",nivel:"Nivel 1",
+   lineas:["Hello, hello, the sun is up,","Good morning, friend, let's fill my cup.","Hi, how are you? Nice to meet you,","I'm fine, thank you! And you, too!","Say hello, say hello,","Smile and wave, and let it go.","Good night, good day, goodbye, my friend,","Thank you, thank you, and the song will end."],
+   gist:"Saludos de la mañana, preguntar cómo estás, mucho gusto, dar las gracias y despedirse.",
+   aprende:"Good morning, nice to meet you, I'm fine, thank you, goodbye."},
+ twinkle:{titulo:"Twinkle, Twinkle, Little Star",origen:"Dominio público (poema de Jane Taylor, 1806)",nivel:"Nivel 2",
+   lineas:["Twinkle, twinkle, little star,","How I wonder what you are!","Up above the world so high,","Like a diamond in the sky."],
+   gist:"Una estrella que brilla en el cielo y la pregunta de qué es.",
+   aprende:"What como pregunta, like para comparar y up above como lugar."},
+ tobe:{titulo:"I Am, You Are",origen:"Original (creada para esta ruta)",nivel:"Nivel 6",
+   lineas:["I am a student, you are a friend,","He is my teacher, we are here again.","She is a doctor, they are at school,","It is a happy day, and that is cool.","I am, you are, he is, she is,","We are, they are: the verb is 'to be'!"],
+   gist:"Yo soy estudiante, tú eres amigo, él es maestro... y el verbo es ser o estar.",
+   aprende:"Am con I, are con you/we/they, is con he/she, y los sujetos antes del verbo."},
+ have:{titulo:"I Have",origen:"Original (creada para esta ruta)",nivel:"Nivel 7",
+   lineas:["I have a dog, and you have a cat,","She has a hat, and that is that.","We have a house, they have a car,","Each one has a dream, and it's not far.","Have, has, have, has,","Say it fast and make it last!"],
+   gist:"Tengo un perro, tú tienes un gato, ella tiene un sombrero... tener en todas sus formas.",
+   aprende:"Have con I, you, we, they; has con he, she, it."},
+ past:{titulo:"Yesterday I Walked",origen:"Original (creada para esta ruta)",nivel:"Nivel 12",
+   lineas:["Yesterday I walked to school,","I played a game and followed the rule.","We talked and laughed, we went to the park,","Then we ate and went home before dark.","Walked, played, went, ate,","Yesterday was a day to celebrate!"],
+   gist:"Ayer caminé a la escuela, jugué, hablamos, reímos y fuimos al parque.",
+   aprende:"Pasado regular (walked, played, talked) e irregular (went, ate)."},
+ modals:{titulo:"Can You? Could You?",origen:"Original (creada para esta ruta)",nivel:"Nivel 14",
+   lineas:["I can swim and I can run,","You should try, it's lots of fun.","She can't drive, but she can cook,","We must read it, take a look!","Can, could, should, must,","Small little words, but big trust!"],
+   gist:"Puedo nadar y correr, deberías intentarlo; ella no maneja pero sí cocina; debemos leerlo.",
+   aprende:"Can, can't, should y must; siempre seguidos de verbo base, sin to."},
+ row:{titulo:"Row, Row, Row Your Boat",origen:"Dominio público (versión de 1881)",nivel:"Práctica libre",
+   lineas:["Row, row, row your boat,","Gently down the stream.","Merrily, merrily, merrily, merrily,","Life is but a dream."],
+   gist:"Rema tu barco suavemente por el río. La vida es solo un sueño.",
+   aprende:"Imperativos (row, gently) y ritmo de repetición."}
+};
+
+/* =========================================================
+   VERBOS: [base, 3ª persona, pasado, participio, -ing, español, pronunciación MX, uso, ejemplo]
+   ========================================================= */
+const VERBS = [
+ ["be","is","was/were","been","being","ser o estar","BI","Identidad, estado y lugar. Es el verbo más usado del inglés.","I am a teacher. / I am at home."],
+ ["have","has","had","had","having","tener","JAV","Posesiones, familia, síntomas y comidas: have breakfast (desayunar).","I have a dog. / I have breakfast at eight."],
+ ["do","does","did","done","doing","hacer","DU","Tareas y trabajo: do homework. También es auxiliar en preguntas y negativos.","What do you do? / I do homework."],
+ ["go","goes","went","gone","going","ir","GOU","Movimiento a un lugar: go to + lugar. Con going to indica un plan.","I go to work. / I am going to Oaxaca."],
+ ["come","comes","came","come","coming","venir","KÁM","Movimiento hacia donde está la otra persona.","Come here! / I am coming."],
+ ["want","wants","wanted","wanted","wanting","querer","UÁNT","Deseos directos. En restaurantes y tiendas es mejor would like.","I want a coffee. / I would like a coffee."],
+ ["like","likes","liked","liked","liking","gustar o caerle bien","LÁIK","I like + sustantivo, o I like + verbo -ing / to + verbo.","I like tacos. / I like to dance."],
+ ["eat","eats","ate","eaten","eating","comer","IT","Comidas. El pasado irregular es ate, sin -ed.","We eat at home. / We ate pizza."],
+ ["drink","drinks","drank","drunk","drinking","beber o tomar","DRINK","Bebidas y tomar algo.","I drink water every day."],
+ ["see","sees","saw","seen","seeing","ver o entender","SI","Ver con los ojos, y también significa entender: I see!","I see a bird. / I see what you mean."],
+ ["know","knows","knew","known","knowing","saber o conocer","NOU","Saber información o conocer a alguien (no a un lugar).","I know the answer. / She knows Mexico well."],
+ ["think","thinks","thought","thought","thinking","pensar o creer","ZINK","Opiniones: I think so. Ojo con la th.","I think it is good. / I think so."],
+ ["make","makes","made","made","making","hacer o fabricar","MEIK","Crear algo: make a cake, make a decision. A diferencia de do, que es tarea.","I make breakfast. / We made a plan."],
+ ["take","takes","took","taken","taking","tomar o llevar","TEIK","Take a bus, take a photo, take medicine.","I take the bus. / She took a photo."],
+ ["get","gets","got","gotten","getting","obtener, llegar o ponerse","GET","Muy versátil: get home, get tired, get a job.","I get home at six. / I got tired."],
+ ["work","works","worked","worked","working","trabajar o funcionar","UÖRK","Trabajo, o cuando algo funciona: It works!","I work in a store. / The app works."],
+ ["live","lives","lived","lived","living","vivir","LIV","Vivir en un lugar: live in. Como verbo se dice LIV; como adjetivo, LAIV.","I live in Mexico. / She lives in Puebla."],
+ ["study","studies","studied","studied","studying","estudiar","STÓ-di","Estudiar algo: study English, study for a test.","I study English at night."],
+ ["speak","speaks","spoke","spoken","speaking","hablar","SPIK","Hablar un idioma: speak English. Hablar con alguien: speak to + persona.","I speak Spanish. / She speaks English well."],
+ ["play","plays","played","played","playing","jugar o tocar","PLEI","Deportes y juegos sin the: play soccer. Instrumentos con the: play the guitar.","We play soccer. / He plays the guitar."]
+];
+
+const TENSES = [
+ ["Presente simple (hábitos)","Hábitos, rutinas y hechos: I work every day."],
+ ["Pasado simple (ya terminó)","Acción terminada en un momento concreto: I worked yesterday."],
+ ["Presente continuo (ahora)","Algo que pasa en este momento: I am working now."],
+ ["Presente perfecto (experiencia)","Experiencia o resultado que sigue hoy: I have worked here before."],
+ ["Futuro (will)","Decisión o predicción en el momento: I will work tomorrow."]
+];
+const PERSONS = ["I","you","he","she","we","they"];
+const PERSON_LABEL = {I:"Yo (I)",you:"Tú (you)",he:"Él (he)",she:"Ella (she)",we:"Nosotros (we)",they:"Ellos (they)"};
+
+const SITU = [
+ ["Presente simple","Hábitos, horarios, hechos","Describe lo que pasa con regularidad. No importa si lo haces ahora; importa que es parte de tu rutina.","I work from Monday to Friday.","I am work every day → I work every day."],
+ ["Presente continuo","Algo que pasa ahora o un plan cercano","Muestra una acción en progreso o un arreglo ya hecho. Se usa con now, right now o con una hora futura.","I am studying now. / We are meeting at five tomorrow.","I am knowing the answer → I know the answer (verbos de estado no van en continuo)."],
+ ["Pasado simple","Algo que terminó en un momento concreto","Cuando hay un marcador de tiempo (yesterday, last week, in 2019), el pasado simple es la forma natural.","I visited Oaxaca in 2019.","I have visited Oaxaca in 2019 → I visited Oaxaca in 2019."],
+ ["Presente perfecto","Experiencias sin fecha o efectos que siguen hoy","Conecta el pasado con el presente: alguien tiene una experiencia, o algo sigue afectando ahora. No lleva fecha exacta.","I have been to Mexico City. / I have lost my keys (ahora no las tengo).","I have went → I have gone, o I went (con fecha)."],
+ ["Will contra going to","Decisión en el momento contra plan previo","Will nace al decidir o predecir. Going to indica una intención ya pensada o una señal visible.","I'll call you later. / I am going to start a course in January. / Look at those clouds! It is going to rain.","I'll answer later (decidido ahora) en lugar de I am going to answer en ese mismo momento."],
+ ["Can, could, be able to","Habilidad, permiso y cortesía","Can es habilidad o permiso general. Could suena más educado. Be able to sirve para un logro puntual en el pasado.","Can I sit here? / Could I see the menu? / I was able to finish the report.","I could finish it yesterday (logro puntual) → I was able to finish it yesterday."],
+ ["Be contra have","Edad, sensaciones y estados contra posesión","La edad y las sensaciones (hambre, frío, sueño) van con to be. Las posesiones (coche, perro, hijos) van con have.","I am 25 years old. / I am hungry. / I have two kids.","I have 25 years → I am 25 years old. / I have hunger → I am hungry."],
+ ["Gustar","Lo que te agrada","En inglés no hay gustar: la persona que gusta es el sujeto. Después de like va un sustantivo, o un verbo en -ing o con to.","I like tacos. / I like dancing. / I like to read.","To me likes tacos → I like tacos."]
+];
+
+const PRON = [
+ ["TH sorda /θ/","think","ZINK","Punta de la lengua entre los dientes y soplas sin voz. No la cambies por 's' ni por 't'."],
+ ["TH sonora /ð/","this","ZIS","Igual que la anterior, pero con vibración en la garganta, como una 'z' suave."],
+ ["V /v/","very","VÉ-ri","Muerde suavemente el labio inferior con los dientes de arriba. Nunca 'b'."],
+ ["I corta /ɪ/","ship","SHIP","Boca relajada y sonido breve. 'Ship' no es 'shiip'."],
+ ["I larga /iː/","sheep","SHIIP","Sonrisa tensa y sonido largo. Es la diferencia clave con 'ship'."],
+ ["A corta /æ/","cat","KAT","Boca más abierta que la 'a' del español, sin llegar a 'cah'."],
+ ["R /r/","red","RED","Curva la punta de la lengua hacia atrás y no vibra. Nada de 'r' fuerte."],
+ ["SH /ʃ/","shoe","SHU","Labios redondeados y en pico. Se parece a la 'ch' pero sin el golpe inicial."],
+ ["CH /tʃ/","cheese","CHIIS","Igual que la 'ch' de chile. Aquí sí coincide con el español."],
+ ["J /dʒ/","job","YOB","Suena como una 'y' con un golpe de 'd' al inicio."],
+ ["H /h/","house","JAUS","Aspira suave, como la 'j' mexicana pero sin raspar."],
+ ["NG /ŋ/","sing","SIN","Termina en nasal con la lengua atrás. En '-ing' la g no se pronuncia."],
+ ["Schwa /ə/","about","abáut","La sílaba sin acento se relaja a una 'a' corta y débil."],
+ ["-ED final","walked / played / wanted","UOKT / PLEID / UÁN-tid","Suena /t/, /d/ o /id/ según la letra que va antes."],
+ ["Diptongo /eɪ/","day","DEI","Une la 'e' y la 'i' en un solo golpe. No 'de-i'."],
+ ["Diptongo /oʊ/","go","GOU","Una sola sílaba: 'gou'. No 'go-u'."]
+];
+
+const PAIRS = [["ship","sheep"],["bit","beat"],["think","sink"],["very","berry"],["live","leave"],["full","fool"]];
+
+const EST = [
+ ["Práctica de recuperación","Roediger y Karpicke (2006), efecto de testeo","Intenta recordar antes de ver la respuesta. Recordar fortalece la memoria más que releer.","En Ejercicios escribe primero y luego pulsa Ver respuesta.","10 min"],
+ ["Repetición espaciada","Hermann Ebbinghaus (curva del olvido) y el sistema Leitner de cajas","Repasa cada palabra justo antes de olvidarla. Cada acierto la aleja más en el tiempo.","Pestaña Tarjetas: La sé sube de caja; No la sé regresa a la caja 1.","10 a 15 min al día"],
+ ["Input comprensible","Stephen Krashen, hipótesis del input","Escucha o lee material apenas por encima de tu nivel, que entiendas la mayor parte.","Las canciones de esta ruta y series con subtítulos en inglés.","20 min al día"],
+ ["Producir lengua","Merrill Swain, hipótesis del output","Hablar o escribir obliga a encontrar lo que no sabes. Ese hueco es la lección.","Escribe tres frases al día sobre tu rutina.","5 min"],
+ ["Frases completas (chunks)","Enfoque léxico de Michael Lewis","Aprende bloques enteros como I'd like to... o Do you mind if..., no palabras sueltas.","Repite la frase completa de cada vocabulario, no solo la palabra.","Continuo"],
+ ["Shadowing","Técnica de entrenamiento de intérpretes","Repite en voz alta lo que escuchas, con un instante de retraso, imitando ritmo y melodía.","Usa Escuchar en Pronunciación y repite en voz alta.","5 a 10 min"],
+ ["Frecuencia primero","Paul Nation y las listas de palabras más frecuentes","Unas pocas miles de palabras cubren gran parte del habla cotidiana. Empieza por ellas.","El vocabulario sigue el orden de los bloques.","Continuo"],
+ ["Práctica intercalada","Investigación sobre práctica mezclada (interleaving)","Mezclar temas en una misma sesión ayuda a distinguirlos. Evita estudiar un solo tema varios días seguidos.","Usa Modo prueba en Ejercicios: ocho ejercicios de lecciones distintas.","15 min"],
+ ["Bitácora de errores","Práctica deliberada, Anders Ericsson","Anota cada error con su corrección y revísala cada semana. Los errores repetidos son tu mapa de estudio.","Libreta o notas del celular: fecha, error y forma correcta.","5 min a la semana"],
+ ["Inteligibilidad antes que acento","Jennifer Jenkins y el enfoque de inglés como lengua franca","Lo importante es que te entiendan otros hablantes. Eso pide claridad en vocales, consonantes y ritmo, no imitar un acento.","Practica los cinco sonidos de la lección 13 y la tabla de Pronunciación.","10 min"]
+];
+
+/* ---- js/data/lecciones-15-30.js ---- */
+/* Lecciones 15 a 30. Se agregan al arreglo LESSONS definido en base.js.
+   vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
+   ex:    [tipo, pregunta, respuesta(s) separadas por |, pista] */
+LESSONS.push(
+{
+ n:15, title:"Pronombres y posesivos",
+ goal:"Usar me, you, him, her, us y them como objeto, y my, your, his, her, our, their como posesivo.",
+ explain:`<p>Hay dos grupos. Los <b>pronombres de objeto</b> reciben la acción: <b>me</b> (a mí), <b>him</b> (a él), <b>her</b> (a ella), <b>us</b> (a nosotros), <b>them</b> (a ellos). Van después del verbo: <i>I see her</i>, <i>Call me</i>.</p>
+<p>Los <b>adjetivos posesivos</b> van antes del sustantivo y no cambian: <b>my, your, his, her, its, our, their</b>. Ojo con <b>her</b>: puede ser "la" (objeto) o "su" (posesivo), y el contexto lo aclara: <i>I see her</i> (la veo) contra <i>This is her book</i> (es su libro).</p>
+<p><span class="tag t">Dato</span> <b>His</b> y <b>her</b> son para personas. <b>Its</b> es para cosas y animales: <i>The dog wags its tail</i>.</p>
+<p><span class="tag p">Sin sustantivo</span> Cuando no repites el sustantivo, usa la forma larga: <b>mine, yours, his, hers, ours, theirs</b>. Ejemplo: <i>Is this phone yours?</i> (¿Es tuyo?)</p>`,
+ vocab:[
+  ["🙋","Me","Me o a mí","MI","Call me Ana."],
+  ["🫵","You","Te o a ti","YU","I love you."],
+  ["👨","Him","Lo o le (a él)","JIM","I see him at school."],
+  ["👩","Her","La o le (a ella)","JÉR","Give her the book."],
+  ["🤝","Us","Nos o a nosotros","ÁS","Come with us."],
+  ["👥","Them","Los o les (a ellos)","ZÉM","I call them every day."],
+  ["🔒","Mine","Mío","MÁIN","This pen is mine."]
+ ],
+ ex:[
+  ["fill","I see ___ every day. (La veo todos los días: ella)","her","Pronombre de objeto."],
+  ["fill","This is ___ book. (Es su libro: de ella)","her","Posesivo: her + sustantivo."],
+  ["tr","Llámame","call me","Me va después del verbo."],
+  ["fill","Is this phone ___? (¿Es tuyo?)","yours","Forma larga, sin sustantivo."]
+ ],
+ song:null
+},
+{
+ n:16, title:"En el mercado",
+ goal:"Preguntar precios, regatear con cortesía y pagar en un puesto o tienda.",
+ explain:`<p>Para preguntar el precio: <b>How much is this?</b> (singular) o <b>How much are these?</b> (plural). La respuesta suele ser solo la cifra: <i>It's fifty pesos</i>.</p>
+<p>Para opinar: <b>It's expensive</b> (es caro) y <b>It's cheap</b> (es barato). Para pedir algo: <b>A bag, please</b>. Para decir que te lo llevas: <b>I'll take it</b>.</p>
+<p><span class="tag t">Cortesía</span> Si te dan cambio y prefieres no recibirlo, di <b>Keep the change</b> (quédese con el cambio). Es muy útil en propinas.</p>`,
+ vocab:[
+  ["🛒","Market","Mercado","MÁR-ket","The market is busy."],
+  ["💰","Price","Precio","PRÁIS","What is the price?"],
+  ["💸","Expensive","Caro","ex-PEN-siv","This is expensive."],
+  ["🏷️","Cheap","Barato","CHIIP","These shoes are cheap."],
+  ["🛍️","Bag","Bolsa","BAG","A bag, please."],
+  ["⚖️","Kilo","Kilo","KI-lou","Two kilos of apples."],
+  ["🍎","Apple","Manzana","Á-pol","The apples are red."],
+  ["🪙","Change","Cambio o monedas","CHÉINDY","Keep the change."]
+ ],
+ ex:[
+  ["tr","¿Cuánto cuesta esto?","how much is this","Con this va is."],
+  ["fill","These shoes are ___. (Estos zapatos son baratos)","cheap","Plural con are; el adjetivo no cambia."],
+  ["tr","Me lo llevo","i will take it|i'll take it|ill take it","Will take = me lo llevo."],
+  ["fill","Two ___ of apples. (Dos kilos de manzanas)","kilos|kilo","Kilo puede ir en plural o singular."]
+ ],
+ song:null
+},
+{
+ n:17, title:"Lugares de la ciudad",
+ goal:"Nombrar lugares de la ciudad y decir dónde están usando at, in y next to.",
+ explain:`<p>Usa <b>in</b> con ciudades y países: <i>I live in Mexico</i>. Usa <b>at</b> con un lugar específico o una dirección: <i>I am at the bank</i>. Para decir "al lado de" usa <b>next to</b>, y para "cerca de", <b>near</b>.</p>
+<p>Preguntas útiles: <b>Where is the bathroom?</b> (¿Dónde está el baño?) y <b>Is there a pharmacy near here?</b> (¿Hay una farmacia cerca?).</p>
+<p><span class="tag p">Cuidado</span> En Estados Unidos "drugstore" es una farmacia con tienda; en México y en el lenguaje cotidiano se dice <b>pharmacy</b>.</p>`,
+ vocab:[
+  ["🏦","Bank","Banco","BÁNK","The bank is open."],
+  ["💊","Pharmacy","Farmacia","FÁR-ma-si","The pharmacy is next to the bank."],
+  ["🏥","Hospital","Hospital","JÁS-pi-tal","The hospital is far."],
+  ["🏪","Store","Tienda","STÓR","The store is open today."],
+  ["🌳","Park","Parque","PÁRK","We walk in the park."],
+  ["🚻","Bathroom","Baño","BÁZ-rum","Where is the bathroom?"]
+ ],
+ ex:[
+  ["tr","¿Dónde está el baño?","where is the bathroom","Where is = dónde está."],
+  ["fill","I am ___ the pharmacy. (Estoy en la farmacia)","at","Lugar específico: at."],
+  ["fill","The hospital is ___ the park. (Está al lado del parque)","next to|near","Next to = al lado de."],
+  ["tr","¿Hay una farmacia cerca?","is there a pharmacy near here|is there a pharmacy near","There is = hay."]
+ ],
+ song:null
+},
+{
+ n:18, title:"Direcciones",
+ goal:"Seguir y dar indicaciones para llegar a un lugar.",
+ explain:`<p>Para dar indicaciones se usa el <b>imperativo</b>, que es el verbo base sin sujeto: <b>Turn left</b> (Da vuelta a la izquierda), <b>Go straight</b> (Sigue derecho), <b>Cross the street</b> (Cruza la calle).</p>
+<p>Para decir dónde está algo: <b>It's on the corner</b> (está en la esquina), <b>across from</b> (enfrente de), <b>between</b> (entre dos cosas).</p>
+<p><span class="tag t">Truco</span> Las instrucciones empiezan con el verbo: <i>Turn right at the corner</i>. El orden es acción, luego lugar.</p>`,
+ vocab:[
+  ["⬅️","Left","Izquierda","LEFT","Turn left."],
+  ["➡️","Right","Derecha","RÁIT","Turn right at the corner."],
+  ["⬆️","Straight","Derecho o recto","STREIT","Go straight."],
+  ["🚸","Crosswalk","Cruce peatonal","CRÓS-uok","Use the crosswalk."],
+  ["📍","Corner","Esquina","CÓR-ner","It is on the corner."],
+  ["↔️","Across from","Enfrente de","a-CRÓS from","The bank is across from the park."],
+  ["🔁","Between","Entre","bi-TUÍN","It is between two stores."]
+ ],
+ ex:[
+  ["fill","Turn ___ at the corner. (Da vuelta a la izquierda en la esquina)","left","Left = izquierda."],
+  ["tr","Siga derecho","go straight|keep going straight|go straight ahead","Imperativo con go."],
+  ["fill","The bank is ___ the park. (Está enfrente del parque)","across from","Dos palabras."],
+  ["tr","Dé vuelta a la derecha","turn right","Verbo al inicio."]
+ ],
+ song:null
+},
+{
+ n:19, title:"Ropa y tallas",
+ goal:"Hablar de prendas, pedir una talla y decir si algo te queda.",
+ explain:`<p>Prendas como <b>pants</b> (pantalón), <b>jeans</b>, <b>shoes</b> (zapatos) y <b>socks</b> (calcetines) se usan en plural: <i>My pants are black</i>. Para una sola pieza de un par, di <i>a pair of</i>: <i>a pair of shoes</i>.</p>
+<p>Para tallas: <b>What size are you?</b> (¿Qué talla usas?) y <b>Can I try it on?</b> (¿Puedo probármelo?). Para la respuesta: <b>It fits</b> (me queda), <b>It's too big</b> (está grande), <b>It's too small</b> (está chico).</p>`,
+ vocab:[
+  ["👕","Shirt","Camisa o playera","SHÖRT","This shirt is blue."],
+  ["👖","Pants","Pantalón","PANTS","The pants are black."],
+  ["👟","Shoes","Zapatos o tenis","SHÚS","My shoes are new."],
+  ["🧦","Socks","Calcetines","SÁKS","Two pairs of socks."],
+  ["🧥","Jacket","Chamarra o chaqueta","YÁ-ket","A warm jacket."],
+  ["📏","Size","Talla","SÁIS","What size is it?"],
+  ["🪞","Try on","Probarse","TRÁI ÓN","Can I try it on?"]
+ ],
+ ex:[
+  ["fill","These ___ are black. (Estos pantalones son negros)","pants","Pants siempre va en plural."],
+  ["tr","¿Puedo probármelo?","can i try it on|can i try on it","Try on se separa."],
+  ["fill","It is too ___. (Está muy grande)","big","Too + adjetivo."],
+  ["tr","Me queda bien","it fits me|it fits","Fit = quedar de talla."]
+ ],
+ song:null
+},
+{
+ n:20, title:"El cuerpo y los síntomas",
+ goal:"Explicar qué te duele o qué sientes, y pedir ayuda en una farmacia o consultorio.",
+ explain:`<p>Para decir qué te duele usa <b>I have a</b> + el dolor: <i>I have a headache</i> (me duele la cabeza), <i>I have a fever</i> (tengo fiebre), <i>I have a cough</i> (tengo tos). Para una parte del cuerpo que duele, usa <b>My ... hurts</b>: <i>My foot hurts</i>.</p>
+<p>Para decir cómo te sientes: <b>I feel sick</b> (me siento mal). En una emergencia en México, marca <b>911</b>.</p>
+<p><span class="tag p">Nota</span> Esta lección es vocabulario general. No sustituye la atención de un médico; si tienes síntomas graves, busca ayuda de inmediato.</p>`,
+ vocab:[
+  ["🧠","Head","Cabeza","JÉD","My head hurts."],
+  ["🤕","Headache","Dolor de cabeza","JÉD-eik","I have a headache."],
+  ["🤒","Fever","Fiebre","FÍ-ver","I have a fever."],
+  ["🤢","Sick","Enfermo o mal","SÍK","I feel sick."],
+  ["🤧","Cough","Tos","KÓF","She has a cough."],
+  ["🩹","Hurt","Doler o lastimar","JÖRT","My foot hurts."]
+ ],
+ ex:[
+  ["tr","Me duele la cabeza","my head hurts|i have a headache","Dos formas correctas."],
+  ["fill","I have a ___. (Tengo fiebre)","fever","Fiebre es sustantivo."],
+  ["fill","She ___ a cough. (Ella tiene tos)","has","Tercera persona: has."],
+  ["tr","¿Dónde está el doctor?","where is the doctor","Where is = dónde está."]
+ ],
+ song:null
+},
+{
+ n:21, title:"El clima",
+ goal:"Hablar del clima y preguntar cómo está el tiempo.",
+ explain:`<p>En inglés el clima se expresa con <b>it</b>, como sujeto vacío: <b>It is hot</b> (hace calor), <b>It is cold</b> (hace frío). No digas "it makes hot".</p>
+<p>Para preguntar: <b>What's the weather like?</b> (¿Cómo está el clima?). Para algo que pasa ahora: <b>It is raining</b> (está lloviendo), con el presente continuo de la lección 11.</p>`,
+ vocab:[
+  ["☀️","Sunny","Soleado","SÁ-ni","It is sunny today."],
+  ["🌧️","Rain","Lluvia o llover","REIN","It is going to rain."],
+  ["❄️","Snow","Nieve","SNOU","There is snow in the mountains."],
+  ["💨","Windy","Ventoso","UÍN-di","It is windy in the afternoon."],
+  ["🌡️","Weather","Clima","UÉ-der","What's the weather like?"],
+  ["☁️","Cloudy","Nublado","KLÁU-di","It is cloudy."]
+ ],
+ ex:[
+  ["fill","It is ___ today. (Hace sol hoy)","sunny","Adjetivo para el clima."],
+  ["tr","Hace frío","it is cold","It is + adjetivo."],
+  ["fill","It is ___ right now. (Está lloviendo ahora)","raining","Presente continuo: is + -ing."],
+  ["tr","¿Cómo está el clima?","what is the weather like|what's the weather like","Pregunta de clima."]
+ ],
+ song:null
+},
+{
+ n:22, title:"Rutina diaria y adverbios de frecuencia",
+ goal:"Describir tu rutina del día y qué tan seguido haces cada cosa.",
+ explain:`<p>Los adverbios de frecuencia van <b>antes del verbo principal</b>: <i>I always wake up early</i>. Pero después del verbo <i>to be</i>: <i>I am always tired</i>.</p>
+<p>Escala de frecuencia: <b>always</b> (siempre), <b>usually</b> (normalmente), <b>sometimes</b> (a veces), <b>rarely</b> (casi nunca), <b>never</b> (nunca).</p>
+<p><span class="tag p">Error común</span> No uses doble negación. Dices <b>I never drink soda</b>, no "I don't never drink soda".</p>`,
+ vocab:[
+  ["🪥","Brush","Cepillar","BRÁSH","I brush my teeth."],
+  ["🚿","Shower","Bañarse o ducha","SHÁU-er","I take a shower at night."],
+  ["👔","Get dressed","Vestirse","GUET DRÉST","I get dressed at seven."],
+  ["📅","Always","Siempre","ÓL-uei","I always eat breakfast."],
+  ["🔁","Usually","Normalmente","YÚ-yu-ali","I usually walk to work."],
+  ["🙃","Sometimes","A veces","SÁM-taims","Sometimes I cook."],
+  ["🚫","Never","Nunca","NÉ-ver","I never drink soda."]
+ ],
+ ex:[
+  ["fill","I ___ drink soda. (Nunca tomo refresco)","never","Nunca va antes del verbo."],
+  ["fill","She is ___ happy in the morning. (Ella siempre está feliz)","always","Después de is."],
+  ["tr","Yo me baño por la noche","i take a shower at night|i shower at night","Take a shower = bañarse."],
+  ["tr","A veces cocino","sometimes i cook|i sometimes cook","Sometimes puede ir al inicio o antes del verbo."]
+ ],
+ song:null
+},
+{
+ n:23, title:"Gustos y preferencias",
+ goal:"Expresar lo que te encanta, te gusta, disfrutas, odias o prefieres.",
+ explain:`<p>Para gustos: <b>like</b> (gustar), <b>love</b> (encantar), <b>enjoy</b> (disfrutar), <b>hate</b> (odiar) y <b>prefer</b> (preferir). Después de <i>like, love, enjoy, hate</i> puedes poner un sustantivo o un verbo en <b>-ing</b>: <i>I enjoy reading</i>.</p>
+<p>Con <b>prefer</b> usa sustantivo o <b>to</b> + verbo: <i>I prefer tea</i>, <i>I prefer to walk</i>. Para negar: <b>I don't like</b>. Para preguntar: <b>Do you like...?</b></p>`,
+ vocab:[
+  ["❤️","Love","Encantar o amar","LÁF","I love tacos."],
+  ["😍","Enjoy","Disfrutar","en-JÓI","I enjoy reading."],
+  ["😒","Hate","Odiar","JEIT","I hate traffic."],
+  ["⭐","Prefer","Preferir","pri-FÖR","I prefer tea."],
+  ["🎵","Music","Música","MYÚ-zik","I like music."],
+  ["🎬","Movies","Películas","MÚ-vis","We watch movies on Fridays."],
+  ["🏀","Sports","Deportes","SPÓRTS","Do you like sports?"]
+ ],
+ ex:[
+  ["fill","I ___ dancing. (Me encanta bailar)","love|enjoy","Ambas funcionan con -ing."],
+  ["fill","Do you ___ sports? (¿Te gustan los deportes?)","like","Pregunta con like."],
+  ["tr","No me gusta la lluvia","i don't like the rain|i do not like the rain|i dont like the rain","Negativo con don't."],
+  ["tr","Prefiero el café","i prefer coffee|i prefer the coffee","Prefer + sustantivo."]
+ ],
+ song:null
+},
+{
+ n:24, title:"Some, any, many, much, a lot of",
+ goal:"Hablar de cantidades: algunos, ningún, muchos y mucho.",
+ explain:`<p>Los sustantivos <b>contables</b> se cuentan (apples, friends) y los <b>incontables</b> no (water, time, money).</p>
+<ul>
+<li><b>Some</b>: en afirmaciones. <i>I have some apples.</i></li>
+<li><b>Any</b>: en negativas y preguntas. <i>Do you have any money?</i></li>
+<li><b>Many</b> con contables, <b>much</b> con incontables: <i>many friends</i>, <i>much time</i>.</li>
+<li><b>A lot of</b> sirve para ambos: <i>a lot of work</i>.</li>
+</ul>
+<p><span class="tag t">Truco</span> En preguntas con <i>much</i> y <i>many</i> es muy común: <i>How much time do you have?</i></p>`,
+ vocab:[
+  ["🍎","Some","Algunos o unos","SÁM","I have some apples."],
+  ["🔍","Any","Ningún o algún","ÉNI","Do you have any money?"],
+  ["🔢","Many","Muchos (contables)","MÉ-ni","Many people here."],
+  ["💧","Much","Mucho (incontables)","MÁCH","I don't have much time."],
+  ["📦","A lot of","Mucho o muchos","a LOT of","I have a lot of work."],
+  ["🥛","A little","Un poco (incontables)","a LÍ-tol","A little milk, please."]
+ ],
+ ex:[
+  ["fill","I have ___ friends. (Tengo muchos amigos)","many|a lot of","Contables: many."],
+  ["fill","Do you have ___ milk? (¿Tienes algo de leche?)","any|some","Pregunta: any."],
+  ["tr","No tengo mucho tiempo","i don't have much time|i do not have much time|i dont have much time","Negativo con much."],
+  ["fill","There are ___ apples on the table. (Hay algunas manzanas)","some","Afirmación: some."]
+ ],
+ song:null
+},
+{
+ n:25, title:"Comparativos",
+ goal:"Comparar dos cosas o personas: más grande, mejor, tan alto como.",
+ explain:`<p>Con adjetivos cortos agrega <b>-er</b> y luego <b>than</b> (que): <i>bigger than</i>. Con adjetivos largos usa <b>more</b> antes: <i>more expensive than</i>.</p>
+<p>Algunos son irregulares: <b>good → better</b>, <b>bad → worse</b>. Para decir "tan... como" usa <b>as + adjetivo + as</b>: <i>as big as</i>.</p>
+<p><span class="tag p">Ortografía</span> Si el adjetivo termina en consonante-vocal-consonante, duplica la última letra: <i>big → bigger</i>. Si termina en -y, cambia a -ier: <i>happy → happier</i>.</p>`,
+ vocab:[
+  ["📏","Bigger","Más grande","BÍ-ger","This house is bigger."],
+  ["💸","More expensive","Más caro","mor ex-PEN-siv","It is more expensive."],
+  ["🏃","Faster","Más rápido","FAS-ter","He is faster than me."],
+  ["👍","Better","Mejor","BÉ-ter","This is better."],
+  ["👎","Worse","Peor","UÖRS","The weather is worse today."],
+  ["🔺","As big as","Tan grande como","as BIG as","My car is as big as yours."]
+ ],
+ ex:[
+  ["fill","This bag is ___ than that one. (Esta bolsa es más grande)","bigger","Adjetivo corto: -er."],
+  ["fill","This is ___ than the old one. (Esto es mejor)","better","Irregular: good → better."],
+  ["tr","Esto es más caro","this is more expensive","Adjetivo largo: more."],
+  ["tr","Ella es tan alta como yo","she is as tall as me|she is as tall as i am","As + adjetivo + as."]
+ ],
+ song:"bigger"
+},
+{
+ n:26, title:"Superlativos",
+ goal:"Decir que algo es el mejor, el más grande o el peor de su grupo.",
+ explain:`<p>Para el más: <b>the</b> + adjetivo + <b>-est</b>: <i>the biggest</i>. Con adjetivos largos, <b>the most</b> + adjetivo: <i>the most expensive</i>.</p>
+<p>Irregulares: <b>the best</b> (el mejor), <b>the worst</b> (el peor). El <b>the</b> es obligatorio en el superlativo.</p>
+<p><span class="tag t">Dato</span> El superlativo casi siempre tiene un grupo de comparación implícito o explícito: <i>the biggest city in Mexico</i>.</p>`,
+ vocab:[
+  ["🏆","The best","El mejor","de BÉST","You are the best."],
+  ["🥇","The biggest","El más grande","de BÍ-gest","This is the biggest city."],
+  ["🐢","The slowest","El más lento","de SLÓ-best","He is the slowest runner."],
+  ["💎","The most expensive","El más caro","de most ex-PEN-siv","This is the most expensive ring."],
+  ["😬","The worst","El peor","de UÖRST","It was the worst day."]
+ ],
+ ex:[
+  ["fill","She is ___ student in the class. (Es la mejor estudiante)","the best","Irregular: the best."],
+  ["fill","It is ___ city in Mexico. (Es la ciudad más grande)","the biggest","Adjetivo corto: -est."],
+  ["tr","Fue el peor día","it was the worst day|that was the worst day","Irregular: the worst."],
+  ["fill","This is ___ restaurant in town. (El más caro)","the most expensive","Adjetivo largo: the most."]
+ ],
+ song:null
+},
+{
+ n:27, title:"Pasado de To Be y there was / were",
+ goal:"Hablar de cómo estaba algo o alguien en el pasado y decir que hubo algo.",
+ explain:`<p>El pasado de <b>to be</b> tiene dos formas: <b>was</b> (con I, he, she, it) y <b>were</b> (con you, we, they): <i>I was at home</i>, <i>They were late</i>.</p>
+<p>Para decir "hubo" o "había": <b>There was</b> (singular) y <b>There were</b> (plural): <i>There was a party</i>.</p>
+<p>Negativo: <b>wasn't</b> y <b>weren't</b>. Pregunta: <b>Was she at home?</b> o <b>Were they there?</b></p>`,
+ vocab:[
+  ["🕰️","Was","Era o estaba (yo, él, ella)","UÁS","I was at home."],
+  ["🕰️","Were","Eran o estaban (tú, nosotros, ellos)","UÖR","They were late."],
+  ["⏳","Late","Tarde","LÉIT","We were late."],
+  ["🎂","Birthday","Cumpleaños","BÖR-zdei","It was my birthday."],
+  ["🏖️","Vacation","Vacaciones","vei-KÉI-shon","The vacation was fun."],
+  ["🎉","Party","Fiesta","PÁR-ti","The party was great."]
+ ],
+ ex:[
+  ["fill","I ___ at school yesterday. (Estuve en la escuela ayer)","was","I va con was."],
+  ["fill","They ___ very tired. (Ellos estaban muy cansados)","were","They va con were."],
+  ["tr","Hubo una fiesta","there was a party","There was = hubo."],
+  ["tr","No estaban aquí","they were not here|they weren't here|they werent here","Negativo: weren't."]
+ ],
+ song:null
+},
+{
+ n:28, title:"Planes con going to",
+ goal:"Hablar de planes que ya tienes y predecir algo con evidencia.",
+ explain:`<p>Para un plan que ya decidiste: <b>I am going to</b> + verbo base: <i>I am going to visit my mom next week</i>. Para algo que se ve venir: <i>Look at those clouds! It is going to rain.</i></p>
+<p>Preguntas: <b>What are you going to do this weekend?</b> En el habla informal se oye <i>gonna</i>, pero escríbelo siempre como <i>going to</i>.</p>`,
+ vocab:[
+  ["🧳","Trip","Viaje","TRÍP","I have a trip next week."],
+  ["✈️","Visit","Visitar","VÍ-sit","We are going to visit Oaxaca."],
+  ["📆","Next week","La semana que viene","next UÍK","I start next week."],
+  ["🎓","Course","Curso","KÓRS","I am going to take a course."],
+  ["📝","Plan","Plan o planear","PLÁN","My plan is simple."],
+  ["🌩️","Storm","Tormenta","STÓRM","It is going to storm tonight."]
+ ],
+ ex:[
+  ["fill","I ___ going to travel next month. (Voy a viajar el próximo mes)","am","Con I va am."],
+  ["tr","Vamos a estudiar mañana","we are going to study tomorrow","Con we va are."],
+  ["fill","She is ___ to call you later. (Ella va a llamarte)","going","Is + going to."],
+  ["tr","¿Qué vas a hacer el fin de semana?","what are you going to do this weekend|what are you going to do on the weekend","Pregunta con what."]
+ ],
+ song:"going"
+},
+{
+ n:29, title:"Experiencias con el presente perfecto",
+ goal:"Hablar de experiencias de vida sin decir cuándo pasaron.",
+ explain:`<p>El <b>presente perfecto</b> se forma con <b>have</b> o <b>has</b> + participio: <i>I have been</i>, <i>She has eaten</i>. Se usa para experiencias sin fecha exacta: <i>I have been to Spain</i>.</p>
+<p>Palabras clave: <b>ever</b> (alguna vez, en preguntas), <b>never</b> (nunca), <b>already</b> (ya, en afirmaciones), <b>yet</b> (todavía o ya, en negativas y preguntas): <i>Have you finished yet?</i></p>
+<p><span class="tag p">Distinción</span> Si dices cuándo pasó, usa pasado simple: <i>I went to Spain in 2019</i>. Sin fecha, usa perfecto: <i>I have been to Spain</i>.</p>`,
+ vocab:[
+  ["🌍","Ever","Alguna vez","ÉV-er","Have you ever flown?"],
+  ["🚫","Never","Nunca (experiencia)","NÉ-ver","I have never been to Spain."],
+  ["✅","Already","Ya","ol-RÉ-di","I have already eaten."],
+  ["⏳","Yet","Todavía o ya","YÉT","Have you finished yet?"],
+  ["🗺️","Been","Estado (participio de be)","BÍN","I have been to Cancún."],
+  ["🛫","Flown","Volado (participio de fly)","FLÓN","I have flown to Paris."]
+ ],
+ ex:[
+  ["fill","Have you ___ been to Canada? (¿Alguna vez has estado en Canadá?)","ever","Ever en preguntas de experiencia."],
+  ["fill","I have ___ eaten. (Ya comí)","already","Already en afirmativas."],
+  ["tr","Nunca he estado allí","i have never been there","Never va entre have y el participio."],
+  ["fill","Have you finished ___? (¿Ya terminaste?)","yet","Yet al final de la pregunta."]
+ ],
+ song:"ever"
+},
+{
+ n:30, title:"Llamadas y citas",
+ goal:"Hacer y contestar llamadas, dejar mensajes y pedir una cita.",
+ explain:`<p>Al contestar el teléfono en inglés se dice <b>This is Ana speaking</b> (Habla Ana). Para pedir a alguien: <b>Can I speak to Luis?</b> Si la persona no está: <b>Can I leave a message?</b> (¿Puedo dejar un mensaje?).</p>
+<p>Para pedir espera: <b>Hold on, please</b>. Para pedir una cita: <b>I'd like to make an appointment</b>. Y para devolver una llamada: <b>I'll call you back</b>.</p>`,
+ vocab:[
+  ["📞","Call","Llamada o llamar","KÓL","I will call you."],
+  ["📝","Message","Mensaje","MÉ-sich","Can I leave a message?"],
+  ["🗓️","Appointment","Cita","a-POINT-ment","I have an appointment at ten."],
+  ["⏸️","Hold on","Espere","JÖLD ÓN","Hold on, please."],
+  ["🗣️","Speak","Hablar","SPÍK","Can I speak to Luis?"],
+  ["🔁","Call back","Devolver la llamada","KÓL BÁK","I will call you back."]
+ ],
+ ex:[
+  ["tr","¿Puedo hablar con Luis?","can i speak to luis|can i speak with luis","Speak to o speak with."],
+  ["fill","Can I leave a ___? (¿Puedo dejar un mensaje?)","message","Sustantivo."],
+  ["fill","I have an ___ at ten. (Tengo una cita a las diez)","appointment","Cita."],
+  ["tr","Espere, por favor","hold on please|hold on, please","Hold on = espere."]
+ ],
+ song:null
+}
+);
+
+/* ---- js/data/lecciones-31-40.js ---- */
+/* Lecciones 31 a 40 (Bloque 1 · Cimientos). Se agregan al arreglo LESSONS.
+   vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
+   ex:    [tipo, pregunta, respuesta(s) separadas por |, pista] */
+LESSONS.push(
+{
+ n:31, title:"Las habitaciones de la casa",
+ goal:"Nombrar las habitaciones de una casa y decir dónde estás o a dónde vas.",
+ explain:`<p>Para decir <i>en</i> una habitación usa <b>in the</b>: <i>in the kitchen</i> (en la cocina). Para decir <i>a</i> una habitación usa <b>to the</b> después de un verbo de movimiento: <i>I go to the kitchen</i> (voy a la cocina).</p>
+<p><span class="tag t">Vocabulario útil</span> <b>Living room</b> es la sala, <b>yard</b> es el patio y <b>garage</b> es la cochera. <b>Bedroom</b> es la recámara.</p>
+<p><span class="tag p">Cuidado</span> No digas "the house kitchen". Para decir "la cocina de la casa" se entiende igual con <i>the kitchen</i>; el contexto ya dice que es de la casa.</p>`,
+ vocab:[
+  ["🍳","Kitchen","Cocina","KÍ-chen","The kitchen is clean."],
+  ["🛏️","Bedroom","Recámara o cuarto","BÉD-rum","My bedroom is small."],
+  ["🛋️","Living room","Sala","LÍ-vin RÚM","The living room is big."],
+  ["🚗","Garage","Cochera","ga-RÁJ","The car is in the garage."],
+  ["🌿","Yard","Patio o jardín","YÁRD","The kids play in the yard."],
+  ["🪜","Stairs","Escaleras","STÉRZ","The stairs are steep."]
+ ],
+ ex:[
+  ["fill","I cook in the ___. (Cocino en la cocina)","kitchen","Habitación de la casa."],
+  ["tr","Mi recámara es pequeña","my bedroom is small","Bedroom = recámara."],
+  ["fill","The car is in the ___. (El coche está en la cochera)","garage","Garage = cochera."],
+  ["tr","Voy a la sala","i go to the living room|i am going to the living room","Con go usa to the."]
+ ],
+ song:null
+},
+{
+ n:32, title:"Muebles y objetos",
+ goal:"Nombrar muebles y objetos de la casa y usar a/an y the correctamente.",
+ explain:`<p>Para decir <i>un</i> o <i>una</i> usa <b>a</b> antes de consonante y <b>an</b> antes de vocal: <i>a chair</i>, <i>an armchair</i>. Para hablar de algo específico que ya conoces, usa <b>the</b>: <i>the door</i> (la puerta).</p>
+<p>En plural agrega -s: <i>chairs, tables, lamps</i>. Algunas palabras cambian en plural, pero los muebles de esta lección siguen la regla normal.</p>
+<p><span class="tag t">Dato</span> <b>Fridge</b> es la forma informal de <i>refrigerator</i>. Ambas se entienden en México.</p>`,
+ vocab:[
+  ["🛏️","Bed","Cama","BÉD","The bed is big."],
+  ["🪑","Chair","Silla","CHÉR","A chair in the kitchen."],
+  ["🗄️","Table","Mesa","TÉI-bol","The table is round."],
+  ["🛋️","Sofa","Sofá","SÓ-fa","The sofa is comfortable."],
+  ["💡","Lamp","Lámpara","LÁMP","Turn on the lamp."],
+  ["🧊","Fridge","Refrigerador","FRÍ-yi","The milk is in the fridge."],
+  ["🚪","Door","Puerta","DÓR","Close the door, please."],
+  ["🪟","Window","Ventana","UÍN-dou","Open the window."]
+ ],
+ ex:[
+  ["fill","Close the ___, please. (Cierra la puerta, por favor)","door","Puerta."],
+  ["fill","The bed is ___. (La cama es grande)","big","Adjetivo después de is."],
+  ["tr","Abre la ventana","open the window","Verbo en imperativo."],
+  ["fill","The milk is in the ___. (La leche está en el refrigerador)","fridge|refrigerator","Dos formas correctas."]
+ ],
+ song:null
+},
+{
+ n:33, title:"Preposiciones de lugar",
+ goal:"Decir dónde está algo: dentro, encima, debajo, detrás, enfrente y al lado.",
+ explain:`<p>Las preposiciones de lugar responden a la pregunta <i>¿dónde está?</i>:</p>
+<ul>
+<li><b>in</b>: dentro de algo. <i>The keys are in the box.</i></li>
+<li><b>on</b>: sobre una superficie. <i>The book is on the table.</i></li>
+<li><b>under</b>: debajo de. <i>The cat is under the bed.</i></li>
+<li><b>behind</b>: detrás de. <i>The car is behind the house.</i></li>
+<li><b>in front of</b>: enfrente de. <i>The chair is in front of the TV.</i></li>
+<li><b>next to</b>: al lado de. <i>The lamp is next to the sofa.</i></li>
+</ul>
+<p><span class="tag p">Error común</span> No digas "on the wall" para algo dentro de una caja. En inglés la preposición depende del espacio, no solo del objeto.</p>`,
+ vocab:[
+  ["📦","In","En o dentro de","IN","The keys are in the box."],
+  ["⬆️","On","Sobre","ON","The book is on the table."],
+  ["⬇️","Under","Debajo de","ÓN-der","The cat is under the bed."],
+  ["🔙","Behind","Detrás de","bi-JÁIND","The car is behind the house."],
+  ["👀","In front of","Enfrente de","in FRÓNT of","The chair is in front of the TV."],
+  ["🤏","Next to","Al lado de","NÉKST tu","The lamp is next to the sofa."]
+ ],
+ ex:[
+  ["fill","The keys are ___ the table. (Las llaves están sobre la mesa)","on","Superficie: on."],
+  ["fill","The cat is ___ the bed. (El gato está debajo de la cama)","under","Debajo de: under."],
+  ["tr","El carro está detrás de la casa","the car is behind the house","Behind = detrás."],
+  ["fill","The bag is ___ the sofa. (La bolsa está al lado del sofá)","next to","Dos palabras."]
+ ],
+ song:null
+},
+{
+ n:34, title:"Hay y no hay en casa",
+ goal:"Describir qué hay en un cuarto y preguntar si hay algo.",
+ explain:`<p>Usa <b>there is</b> para singular y <b>there are</b> para plural. Para negar: <b>there isn't</b> y <b>there aren't</b>. Para preguntar: <b>Is there...?</b> o <b>Are there...?</b></p>
+<p>Respuestas cortas: <b>Yes, there is.</b> / <b>No, there isn't.</b> Son las respuestas que más se usan en la vida diaria.</p>
+<p><span class="tag t">Truco</span> En preguntas sobre algo que quizá no existe, usa <i>any</i>: <i>Is there any milk?</i> (¿Hay algo de leche?).</p>`,
+ vocab:[
+  ["🧺","Basket","Canasta","BÁS-ket","There is a basket of fruit."],
+  ["🌸","Plant","Planta","PLÁNT","There is a plant in the living room."],
+  ["🖼️","Picture","Cuadro o foto","PÍK-cher","There is a picture on the wall."],
+  ["🧱","Wall","Pared","UÓL","The wall is white."],
+  ["🕰️","Clock","Reloj de pared","KLÁK","There is a clock in the kitchen."],
+  ["🪴","Carpet","Alfombra","KÁR-pet","There is a carpet on the floor."]
+ ],
+ ex:[
+  ["fill","There ___ two chairs in the kitchen. (Hay dos sillas en la cocina)","are","Plural: are."],
+  ["fill","There ___ a TV in the bedroom. (No hay tele en la recámara)","isn't|is not|isnt","Negativo: isn't."],
+  ["tr","¿Hay un reloj en la pared?","is there a clock on the wall","Pregunta: is there."],
+  ["fill","Yes, there ___. (Sí, hay)","is","Respuesta corta."]
+ ],
+ song:null
+},
+{
+ n:35, title:"Tareas del hogar",
+ goal:"Hablar de las tareas de la casa: limpiar, lavar, barrer y sacar la basura.",
+ explain:`<p>Para tareas del hogar usa <b>do</b> o <b>make</b> según la expresión: <b>do the dishes</b> (lavar los trastes), <b>make the bed</b> (tender la cama). Las tareas de limpieza sí son verbos directos: <i>clean the kitchen</i>, <i>sweep the floor</i>.</p>
+<p><span class="tag p">Atención</span> <b>Take out the trash</b> significa sacar la basura. En Estados Unidos "trash" es basura; en el Reino Unido se dice "rubbish".</p>`,
+ vocab:[
+  ["🧹","Sweep","Barrer","SUÍP","I sweep the floor."],
+  ["🧽","Clean","Limpiar","KLÍN","Clean your room, please."],
+  ["🍽️","Do the dishes","Lavar los trastes","DU de DÍ-shes","I do the dishes after dinner."],
+  ["🗑️","Take out the trash","Sacar la basura","TÉIK AUT de TRÁSH","Take out the trash on Monday."],
+  ["🛏️","Make the bed","Tender la cama","MÉIK de BÉD","I make the bed every morning."],
+  ["🫧","Wash","Lavar (ropa)","UÁSH","I wash the clothes on Saturday."]
+ ],
+ ex:[
+  ["fill","I ___ the dishes after dinner. (Lavo los trastes después de cenar)","do","Do the dishes."],
+  ["fill","I ___ the bed every morning. (Tiendo la cama cada mañana)","make","Make the bed."],
+  ["tr","Barre el piso, por favor","sweep the floor please|please sweep the floor","Verbo en imperativo."],
+  ["tr","Saca la basura","take out the trash|take the trash out","Dos órdenes correctas."]
+ ],
+ song:null
+},
+{
+ n:36, title:"Pedir ayuda y dar instrucciones",
+ goal:"Pedir favores con cortesía y responder cuando te los piden.",
+ explain:`<p>Para pedir un favor usa <b>Can you...?</b> (informal), <b>Could you...?</b> (más cortés) o <b>Would you...?</b> (muy cortés): <i>Could you help me, please?</i></p>
+<p>Para dar una orden directa, usa el verbo sin sujeto: <i>Clean the kitchen.</i> Para suavizarla, agrega <b>please</b>. Para responder: <b>Sure</b> (claro), <b>Of course</b> (por supuesto), <b>No problem</b> (no hay problema).</p>`,
+ vocab:[
+  ["🙏","Please","Por favor","PLÍS","Please help me."],
+  ["👍","Sure","Claro","SHÚR","Sure, no problem."],
+  ["🙇","Sorry","Lo siento","SÓ-ri","Sorry, I forgot."],
+  ["🆘","Help","Ayuda o ayudar","JÉLP","Can you help me?"],
+  ["🔁","Again","Otra vez","a-GUÉN","Can you say that again?"],
+  ["✋","Wait","Esperar","UÉIT","Wait a minute."]
+ ],
+ ex:[
+  ["tr","¿Puedes ayudarme, por favor?","can you help me please|can you help me, please|could you help me please|could you help me","Can o could, las dos sirven."],
+  ["fill","___ you clean the kitchen? (¿Podrías limpiar la cocina?)","could|can","Forma cortés."],
+  ["tr","Claro, no hay problema","sure no problem|sure, no problem|of course no problem","Respuesta amable."],
+  ["fill","Sorry, I ___ it. (Lo siento, lo olvidé)","forgot","Pasado de forget."]
+ ],
+ song:null
+},
+{
+ n:37, title:"Describir tu casa",
+ goal:"Describir tu casa o departamento con adjetivos y decir qué tiene.",
+ explain:`<p>Para decir qué tiene una casa usa <b>has</b> o <b>have</b>: <i>It has two bedrooms</i> (tiene dos recámaras). Con sujeto plural: <i>They have a big yard</i>.</p>
+<p>Los adjetivos van antes del sustantivo: <i>a nice house</i>, <i>a bright kitchen</i>. Para decir dónde vives: <b>I live in a nice neighborhood</b>.</p>`,
+ vocab:[
+  ["🏢","Apartment","Departamento","a-PÁRT-ment","We have a small apartment."],
+  ["✨","Nice","Bonito o agradable","NÁIS","It is a nice house."],
+  ["☀️","Bright","Luminoso","BRÁIT","The living room is bright."],
+  ["🤫","Quiet","Tranquilo","KUÁ-iet","The neighborhood is quiet."],
+  ["🏘️","Neighborhood","Colonia o vecindario","NÉI-bor-jud","I live in a nice neighborhood."],
+  ["🛁","Bathtub","Tina","BÁZ-tab","The bathroom has a bathtub."]
+ ],
+ ex:[
+  ["tr","Tenemos un departamento pequeño","we have a small apartment","We + have."],
+  ["fill","It ___ two bedrooms. (Tiene dos recámaras)","has","It + has."],
+  ["fill","The neighborhood is very ___. (Es muy tranquila)","quiet","Adjetivo después de is."],
+  ["tr","Vivo en un vecindario bonito","i live in a nice neighborhood","Nice = bonito."]
+ ],
+ song:null
+},
+{
+ n:38, title:"Buscar casa y rentar",
+ goal:"Preguntar por una renta: precio, recámaras, si está amueblada y el contrato.",
+ explain:`<p>Para el precio mensual: <b>per month</b> (al mes): <i>It costs 8,000 pesos per month</i>. Para preguntar cuántas recámaras: <b>How many bedrooms does it have?</b></p>
+<p>Otras preguntas útiles: <b>Is it furnished?</b> (¿Está amueblada?) y <b>Is the deposit included?</b> (¿Incluye el depósito?). El depósito es la garantía que se paga al inicio.</p>`,
+ vocab:[
+  ["🔑","Rent","Renta o rentar","RÉNT","The rent is high."],
+  ["📅","Per month","Al mes","per MÁNTH","It costs 8,000 pesos per month."],
+  ["🛋️","Furnished","Amueblado","FÉR-nisht","It is furnished."],
+  ["🛏️","Bedrooms","Recámaras","BÉD-rums","It has two bedrooms."],
+  ["📝","Contract","Contrato","KÁN-trakt","I need to sign the contract."],
+  ["💵","Deposit","Depósito o garantía","di-PÓ-sit","The deposit is one month."]
+ ],
+ ex:[
+  ["tr","¿Cuánto cuesta la renta al mes?","how much is the rent per month|how much is the rent a month","Per month = al mes."],
+  ["fill","How many ___ does it have? (¿Cuántas recámaras tiene?)","bedrooms","Plural."],
+  ["fill","Is it ___? (¿Está amueblado?)","furnished","Adjetivo."],
+  ["tr","Tengo que firmar el contrato","i need to sign the contract|i have to sign the contract","Need to o have to."]
+ ],
+ song:null
+},
+{
+ n:39, title:"Servicios de la casa",
+ goal:"Hablar de la luz, el agua, el gas, el internet y los recibos.",
+ explain:`<p>Los servicios de la casa se llaman <b>utilities</b> y sus recibos son <b>bills</b>. Para decir que pagas un recibo: <i>I pay the bill online</i>.</p>
+<p>Para problemas comunes: <b>The power is out</b> (se fue la luz), <b>The internet is slow</b> (el internet está lento). Para encender y apagar: <b>turn on</b> y <b>turn off</b>: <i>Turn off the TV</i>.</p>`,
+ vocab:[
+  ["💡","Electricity","Electricidad o luz","ilek-TRÍ-si-ti","The electricity is out."],
+  ["🔥","Gas","Gas","GÁS","The gas is cheap here."],
+  ["📶","Internet","Internet","ÍN-ter-net","The internet is slow."],
+  ["🧾","Bill","Recibo","BÍL","I pay the bill online."],
+  ["🔌","Power","Corriente o energía","PÁUER","The power is out."],
+  ["🔛","Turn on","Encender","TÉRN ÓN","Turn on the lights."],
+  ["📴","Turn off","Apagar","TÉRN OF","Turn off the TV."]
+ ],
+ ex:[
+  ["fill","I pay the ___ online. (Pago el recibo en línea)","bill","Recibo."],
+  ["tr","Se fue la luz","the power is out|the electricity is out|the light is out","Dos formas comunes."],
+  ["fill","Turn ___ the TV. (Apaga la tele)","off","Turn off."],
+  ["tr","El internet está lento","the internet is slow","Is + adjetivo."]
+ ],
+ song:null
+},
+{
+ n:40, title:"Repaso: mi casa",
+ goal:"Repasar la casa completa y tener una conversación corta sobre tu hogar.",
+ explain:`<p>Esta lección junta las 9 anteriores. Un diálogo típico al buscar casa:</p>
+<p><i>A: How many bedrooms does it have?</i> (¿Cuántas recámaras tiene?)<br>
+<i>B: It has two bedrooms and a big kitchen.</i> (Tiene dos recámaras y una cocina grande.)<br>
+<i>A: Is it furnished?</i> (¿Está amueblada?)<br>
+<i>B: Yes, there is a sofa and a table in the living room.</i> (Sí, hay un sofá y una mesa en la sala.)</p>
+<p><span class="tag t">Práctica</span> Describe tu casa actual en tres frases usando there is, has y una preposición de lugar.</p>`,
+ vocab:[
+  ["🏠","Home","Casa u hogar","JÓM","Welcome home!"],
+  ["🚪","Room","Cuarto o habitación","RÚM","Which room is yours?"],
+  ["🛠️","Repair","Reparación o reparar","ri-PÉR","The sink needs repair."],
+  ["🚰","Sink","Lavabo o tarja","SÍNK","The sink is full of dishes."],
+  ["🔧","Fix","Arreglar","FÍX","I will fix the door."]
+ ],
+ ex:[
+  ["tr","Bienvenido a casa","welcome home","Saludo al llegar."],
+  ["fill","Which ___ is yours? (¿Cuál cuarto es el tuyo?)","room","Cuarto."],
+  ["fill","The sink needs ___. (El lavabo necesita reparación)","repair","Sustantivo."],
+  ["tr","Voy a arreglar la puerta","i will fix the door|i am going to fix the door|i'll fix the door","Will o going to."]
+ ],
+ song:null
+}
+);
+
+/* ---- js/data/verbos-extra.js ---- */
+/* Verbos adicionales (se agregan a VERBS de base.js).
+   [base, 3ª persona, pasado, participio, -ing, español, pronunciación MX, uso, ejemplo] */
+VERBS.push(
+ ["buy","buys","bought","bought","buying","comprar","BÁI","Comprar algo: buy something, o buy from someone.","I buy bread. / She bought a car."],
+ ["find","finds","found","found","finding","encontrar","FÁIND","Encontrar algo perdido o buscado. Para opinar: I find it easy (lo encuentro fácil).","I can't find my keys. / I found a job."],
+ ["give","gives","gave","given","giving","dar","GUIV","Dar algo a alguien: give me, give him. Sirve para regalos y favores.","Give me the book. / They gave us a gift."],
+ ["tell","tells","told","told","telling","decir o contar","TEL","Contar algo a alguien. Ojo: tell va seguido de la persona sin to: tell me.","Tell me a story. / She told him the truth."],
+ ["put","puts","put","put","putting","poner o colocar","PUT","Colocar algo en un lugar: put it on the table. El pasado y el participio son iguales.","Put the cup here. / I put the keys on the table."],
+ ["try","tries","tried","tried","trying","intentar o probar","TRÁI","Intentar algo: try to + verbo. Probar comida: try the tacos.","I try to study every day. / Try the tacos!"],
+ ["feel","feels","felt","felt","feeling","sentir o sentirse","FIIL","Estados de ánimo y sensaciones: I feel tired (me siento cansado).","I feel happy. / She felt sick."],
+ ["need","needs","needed","needed","needing","necesitar","NIID","Necesidad: I need + sustantivo, o I need to + verbo.","I need water. / We need to leave."],
+ ["call","calls","called","called","calling","llamar o llamarse","KÓL","Llamar por teléfono, o decir el nombre: She is called Ana.","I'll call you later. / She is called Ana."],
+ ["use","uses","used","used","using","usar","YÚZ","Usar algo o un servicio: use the bathroom. Como verbo, la s final suena como z.","I use my phone every day. / Can I use the bathroom?"]
+);
+
+/* ---- js/data/canciones-extra.js ---- */
+/* Canciones originales para las lecciones 25, 28 y 29 (se agregan a SONGS de base.js). */
+Object.assign(SONGS, {
+ bigger:{titulo:"Bigger and Better",origen:"Original (creada para esta ruta)",nivel:"Nivel 25",
+   lineas:["This one is bigger, that one is small,","The blue one's faster, the red one's tall.","Better, bigger, faster too,","Is it more expensive? Well, it's up to you!"],
+   gist:"Este es más grande, ese es chico; el azul es más rápido y el rojo es más alto. ¿Es más caro? Tú decides.",
+   aprende:"Comparativos con -er, than, better (irregular) y more + adjetivo largo."},
+ going:{titulo:"We're Going to Learn",origen:"Original (creada para esta ruta)",nivel:"Nivel 28",
+   lineas:["I'm going to travel, I'm going to see,","I'm going to learn the words with me.","It's going to rain, look at the sky,","We're going to dance and say goodbye."],
+   gist:"Voy a viajar, voy a ver, voy a aprender las palabras contigo. Va a llover, mira el cielo.",
+   aprende:"Planes con going to y predicciones con evidencia."},
+ ever:{titulo:"Have You Ever?",origen:"Original (creada para esta ruta)",nivel:"Nivel 29",
+   lineas:["Have you ever been to Spain?","Have you ever flown a plane?","I have never been to Spain,","But I have already sung this refrain."],
+   gist:"¿Alguna vez has estado en España? ¿Alguna vez has volado en avión? Yo nunca he estado en España, pero ya canté este estribillo.",
+   aprende:"Presente perfecto con ever, never y already."}
+});
+
+/* ---- js/app.js ---- */
+/* Lógica de la app: router, ruta, ejercicios, vocabulario, verbos, tarjetas */
+/* =========================================================
+   ÍNDICES DERIVADOS
+   ========================================================= */
+const ALL_VOCAB = [];
+LESSONS.forEach(L => L.vocab.forEach((v,i) => ALL_VOCAB.push({key:L.n+"-"+i, n:L.n, emo:v[0], en:v[1], es:v[2], mx:v[3], ex:v[4]})));
+
+const EXS = {};
+LESSONS.forEach(L => L.ex.forEach((e,i) => { EXS[L.n+"-"+i] = {type:e[0], prompt:e[1], ans:e[2].split("|"), hint:e[3]||""}; }));
+
+/* =========================================================
+   ESTADO Y ALMACENAMIENTO (solo en este navegador)
+   ========================================================= */
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let prog = store.get("ruta.prog", {done:[], ex:{}});
+let caja = store.get("ruta.caja", {});
+let currentLesson = null, currentTab = "explica";
+let ejCur = null, fc = null, fcFlip = false;
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.,!?¡¿"'’`]/g,"").replace(/\s+/g," ").trim();
+const shuffle = (a) => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2400);
+}
+
+function say(text){
+  try{
+    if (!("speechSynthesis" in window)) { toast("Este navegador no tiene voz. Lee la pronunciación escrita."); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.85;
+    const v = speechSynthesis.getVoices().find(x => /^en[-_]US/i.test(x.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){ toast("El audio no está disponible aquí."); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if (b) say(b.dataset.say);
+});
+
+/* =========================================================
+   ROUTER (hash sencillo)
+   ========================================================= */
+const RENDER = {
+  inicio: renderInicio, ruta: renderRuta, vocabulario: renderVocab, verbos: renderVerbos,
+  pronunciacion: renderPron, estrategias: renderEst, canciones: renderSongs,
+  ejercicios: renderEj, tarjetas: renderFlash
+};
+function route(){
+  let h = (location.hash || "#inicio").slice(1);
+  if (!RENDER[h]) h = "inicio";
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.dataset.view === h));
+  document.querySelectorAll("nav.menu a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+h));
+  RENDER[h]();
+}
+window.addEventListener("hashchange", route);
+
+/* =========================================================
+   INICIO
+   ========================================================= */
+function renderInicio(){
+  const hechas = prog.done.length;
+  const okEx = Object.values(prog.ex).filter(v => v === "ok").length;
+  const dom = ALL_VOCAB.filter(v => (caja[v.key]||1) >= 5).length;
+  $("#stats").innerHTML = [
+    ["Lecciones completadas", hechas+" / "+LESSONS.length],
+    ["Ejercicios bien contestados", okEx+" / "+Object.keys(EXS).length],
+    ["Palabras dominadas (caja 5)", dom+" / "+ALL_VOCAB.length],
+    ["Niveles en la ruta", "1000"]
+  ].map(([a,b]) => `<div class="stat"><b>${b}</b><span>${a}</span></div>`).join("");
+}
+
+/* =========================================================
+   RUTA 1000: mapa de bloques + lecciones
+   ========================================================= */
+function renderRuta(){
+  const box = $("#rutaBody");
+  if (currentLesson !== null) { box.innerHTML = lessonHTML(LESSONS.find(L => L.n === currentLesson)); return; }
+
+  let html = `<h2 style="margin-top:0">Ruta de 1000 niveles</h2>
+  <p class="lead">La ruta tiene <b>1000 niveles</b> en 10 bloques de 100, con equivalencias aproximadas al Marco Común Europeo (de A0 a C2). Los niveles 1 a ${LESSONS.length} ya tienen lección completa. Los demás tienen su bloque, su objetivo y su lugar en el mapa, y se llenan agregando lecciones.</p>
+  <div class="bloques" style="margin-top:14px">`;
+  html += BLOQUES.map((bq,b) => {
+    const sq = Array.from({length:100}, (_,i) => {
+      const n = b*100 + i + 1, ok = n <= LESSONS.length, done = prog.done.includes(n);
+      const cls = done ? "done" : ok ? "open" : "";
+      const attrs = ok ? `role="button" tabindex="0" onclick="openLesson(${n})" onkeydown="if(event.key==='Enter')openLesson(${n})" title="Nivel ${n}: ${esc(LESSONS[n-1].title)}"` : `title="Nivel ${n}: próximamente"`;
+      return `<i class="lv ${cls}" ${attrs}></i>`;
+    }).join("");
+    return `<div class="card bq">
+      <span class="tag">${bq[2]}</span>
+      <h3 class="bloque-title">${bq[0]}</h3>
+      <p class="small">${bq[1]}</p>
+      <p class="small">Niveles ${b*100+1} a ${b*100+100}</p>
+      <div class="lvs">${sq}</div>
+    </div>`;
+  }).join("");
+  html += `</div>
+  <div class="note">Verde: lección completada. Dorado: lección disponible. Los cuadros oscuros son niveles que aún no tienen contenido.</div>
+  <h2>Lecciones</h2>
+  <div class="grid">` + LESSONS.map(L => `
+    <div class="card">
+      <span class="tag">Nivel ${L.n}</span>
+      ${prog.done.includes(L.n) ? '<span class="tag t">Completa</span>' : ""}
+      <h3>${L.title}</h3>
+      <p class="small">${L.goal}</p>
+      <button onclick="openLesson(${L.n})">Abrir lección</button>
+    </div>`).join("") + `</div>`;
+  box.innerHTML = html;
+}
+
+function openLesson(n){
+  currentLesson = n; currentTab = "explica";
+  if (location.hash !== "#ruta") location.hash = "ruta"; else renderRuta();
+  window.scrollTo({top:0, behavior:"auto"});
+}
+function closeLesson(){ currentLesson = null; renderRuta(); }
+function setTab(k){ currentTab = k; renderRuta(); }
+function markDone(n){
+  if (!prog.done.includes(n)) prog.done.push(n);
+  store.set("ruta.prog", prog);
+  toast("Lección completada. ¡Sigue así!");
+  renderRuta();
+}
+
+function lessonHTML(L){
+  const tabs = [["explica","Explicación"],["vocab","Vocabulario"],["ejer","Ejercicios"],["cancion","Canción"]];
+  let body = "";
+  if (currentTab === "explica") body = `<div class="prose">${L.explain}</div><h3>Tu objetivo</h3><p class="lead">${L.goal}</p>`;
+  if (currentTab === "vocab") body = `<div class="grid">${L.vocab.map((v,i) => vcardHTML(v)).join("")}</div>`;
+  if (currentTab === "ejer") body = `<p class="small">Escribe lo que falta o la traducción completa. Usa Enter para comprobar.</p>` + L.ex.map((e,i) => exHTML(L.n+"-"+i)).join("");
+  if (currentTab === "cancion") body = L.song ? songCard(L.song) : `<p class="lead">Esta lección no tiene canción propia. Encuéntrala en la sección Canciones.</p>`;
+  return `<div class="lesson">
+    <button class="ghost" onclick="closeLesson()">← Volver a la ruta</button>
+    <h2 style="margin-top:14px"><span class="tag">Nivel ${L.n}</span><br>${L.title}</h2>
+    <div class="subtabs">${tabs.map(([k,t]) => `<button class="${currentTab===k?"":"ghost"}" onclick="setTab('${k}')">${t}</button>`).join("")}</div>
+    ${body}
+    <div style="margin-top:22px"><button onclick="markDone(${L.n})">${prog.done.includes(L.n) ? "✓ Lección completada" : "Marcar como completada"}</button></div>
+  </div>`;
+}
+
+function vcardHTML(v){
+  const [emo,en,es,mx,ex] = v;
+  return `<div class="card vc">
+    <div class="emo" aria-hidden="true">${emo}</div>
+    <h3>${esc(en)}</h3>
+    <p class="es">${esc(es)}</p>
+    <p class="mx">🔊 ${esc(mx)}</p>
+    <p class="ej">“${esc(ex)}”</p>
+    <div class="row"><button class="say" data-say="${esc(ex)}">Escuchar frase</button><button class="ghost" data-say="${esc(en)}">Palabra</button></div>
+  </div>`;
+}
+
+function songCard(id){
+  const s = SONGS[id];
+  return `<div class="card">
+    <span class="tag">${s.nivel}</span><span class="tag t">${esc(s.origen)}</span>
+    <h3>${s.titulo}</h3>
+    <div class="song-lines">${s.lineas.map(esc).join("<br>")}</div>
+    <p><b>Significado:</b> ${esc(s.gist)}</p>
+    <p><b>Aprendes:</b> ${esc(s.aprende)}</p>
+    <div class="row"><button class="say" data-say="${esc(s.lineas.join('. '))}">▶ Escuchar</button></div>
+  </div>`;
+}
+
+/* =========================================================
+   EJERCICIOS
+   ========================================================= */
+function exHTML(key){
+  const e = EXS[key];
+  const st = prog.ex[key];
+  const stCls = st === "ok" ? "st-ok" : st === "bad" ? "st-bad" : st === "shown" ? "st-shown" : "";
+  const input = `<input class="ans" id="in-${key}" autocomplete="off" spellcheck="false" aria-label="Tu respuesta" placeholder="Escribe aquí" onkeydown="if(event.key==='Enter'){event.preventDefault();checkEx('${key}')}">`;
+  const q = e.prompt.includes("___") ? esc(e.prompt).replace("___", input) : esc(e.prompt) + " " + input;
+  const lessonN = key.split("-")[0];
+  return `<div class="ex ${stCls}" data-ex="${key}">
+    <span class="tag ${e.type==="tr"?"t":""}">${e.type==="tr" ? "Traduce" : "Completa"} · Nivel ${lessonN}</span>
+    <p class="q">${q}</p>
+    <div class="row">
+      <button onclick="checkEx('${key}')">Comprobar</button>
+      <button class="ghost" onclick="showEx('${key}')">Ver respuesta</button>
+      <span class="fb" id="fb-${key}">${st==="ok" ? "¡Correcto!" : ""}</span>
+    </div>
+    ${e.hint ? `<p class="hint">Pista: ${esc(e.hint)}</p>` : ""}
+  </div>`;
+}
+
+function setExState(key, state, msg){
+  const inp = document.getElementById("in-"+key);
+  if (!inp) return;
+  const box = inp.closest(".ex");
+  box.classList.remove("st-ok","st-bad","st-shown");
+  if (state) box.classList.add("st-"+state);
+  const fb = document.getElementById("fb-"+key);
+  if (fb) fb.innerHTML = msg;
+}
+
+function checkEx(key){
+  const inp = document.getElementById("in-"+key);
+  if (!inp) return;
+  const val = norm(inp.value);
+  if (!val){ toast("Escribe tu respuesta primero."); inp.focus(); return; }
+  const ok = EXS[key].ans.some(a => norm(a) === val);
+  if (ok){
+    prog.ex[key] = "ok";
+    setExState(key, "ok", "¡Correcto!");
+  } else {
+    if (prog.ex[key] !== "ok") prog.ex[key] = "bad";
+    setExState(key, "bad", "Casi. Revisa la ortografía o pulsa Ver respuesta.");
+    inp.focus();
+  }
+  store.set("ruta.prog", prog);
+  renderInicioStatsSoon();
+}
+
+function showEx(key){
+  const inp = document.getElementById("in-"+key);
+  if (!inp) return;
+  const correct = EXS[key].ans[0];
+  inp.value = correct;
+  if (prog.ex[key] !== "ok") prog.ex[key] = "shown";
+  store.set("ruta.prog", prog);
+  setExState(key, prog.ex[key]==="ok" ? "ok" : "shown", "Respuesta: <b>" + esc(correct) + "</b>. Dila en voz alta y escríbela otra vez.");
+}
+
+function renderInicioStatsSoon(){ clearTimeout(renderInicioStatsSoon.t); renderInicioStatsSoon.t = setTimeout(renderInicio, 300); }
+
+function renderEj(){
+  if (!$("#ejSel").options.length){
+    $("#ejSel").innerHTML = `<option value="all">Todas las lecciones</option>` + LESSONS.map(L => `<option value="${L.n}">Nivel ${L.n}: ${esc(L.title)}</option>`).join("");
+  }
+  if (!ejCur) ejFiltrar(); else drawEj();
+}
+function ejFiltrar(){
+  const sel = $("#ejSel").value;
+  ejCur = Object.keys(EXS).filter(k => sel === "all" || k.split("-")[0] === sel);
+  drawEj();
+}
+function ejAzar(){
+  ejCur = shuffle(Object.keys(EXS)).slice(0,8);
+  drawEj();
+  toast("Modo prueba: ocho ejercicios de lecciones distintas.");
+}
+function drawEj(){
+  $("#ejList").innerHTML = ejCur.map(k => exHTML(k)).join("") || `<p class="lead">No hay ejercicios en esta selección.</p>`;
+  const total = Object.keys(EXS).length;
+  const ok = Object.values(prog.ex).filter(v => v === "ok").length;
+  $("#ejScore").textContent = `Contestados bien en total: ${ok} de ${total}`;
+}
+
+/* =========================================================
+   VOCABULARIO
+   ========================================================= */
+function renderVocab(){
+  const sel = $("#vl");
+  if (!sel.options.length){
+    sel.innerHTML = `<option value="all">Todas las lecciones</option>` + LESSONS.map(L => `<option value="${L.n}">Nivel ${L.n}: ${esc(L.title)}</option>`).join("");
+  }
+  const q = ($("#vq").value || "").toLowerCase().trim();
+  const lv = sel.value;
+  const list = ALL_VOCAB.filter(v => (lv === "all" || String(v.n) === lv) && (!q || (v.en+" "+v.es).toLowerCase().includes(q)));
+  $("#vGrid").innerHTML = list.map(v => vcardHTML([v.emo,v.en,v.es,v.mx,v.ex])).join("") || `<p class="lead">Sin resultados. Prueba otra palabra.</p>`;
+}
+
+/* =========================================================
+   VERBOS
+   ========================================================= */
+function conj(v, t){
+  const [b,s,p,pp,ing] = v;
+  const AUX_BE = {I:"am",you:"are",he:"is",she:"is",we:"are",they:"are"};
+  const AUX_HAVE = {I:"have",you:"have",he:"has",she:"has",we:"have",they:"have"};
+  const out = {};
+  PERSONS.forEach(x => {
+    let f;
+    if (t === 0)      f = b === "be" ? AUX_BE[x] : (x === "he" || x === "she") ? s : b;
+    else if (t === 1) f = b === "be" ? ((x === "I" || x === "he" || x === "she") ? "was" : "were") : p;
+    else if (t === 2) f = AUX_BE[x] + " " + ing;
+    else if (t === 3) f = AUX_HAVE[x] + " " + pp;
+    else              f = "will " + b;
+    out[x] = f;
+  });
+  return out;
+}
+
+function initVerbs(){
+  if ($("#vbSel").options.length) return;
+  $("#vbSel").innerHTML = VERBS.map((v,i) => `<option value="${i}">${v[0]} · ${v[5]}</option>`).join("");
+  $("#vbTense").innerHTML = TENSES.map((t,i) => `<option value="${i}">${t[0]}</option>`).join("");
+  $("#vbTable").innerHTML = VERBS.map(v => `<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td>${v[4]}</td><td>${v[5]}</td><td class="mx" style="color:var(--teal);font-weight:800">${v[6]}</td></tr>`).join("");
+  $("#situ").innerHTML = SITU.map(s => `<div class="card">
+      <span class="tag">${s[0]}</span>
+      <h3>${s[1]}</h3>
+      <p class="small">${s[2]}</p>
+      <p><b>Ejemplo:</b> <i>${esc(s[3])}</i></p>
+      <p class="small"><b>Error común:</b> ${esc(s[4])}</p>
+    </div>`).join("");
+}
+
+function renderVerbos(){
+  initVerbs();
+  const vi = +$("#vbSel").value || 0;
+  const ti = +$("#vbTense").value || 0;
+  const v = VERBS[vi], t = TENSES[ti];
+  const c = conj(v, ti);
+  $("#vbOut").innerHTML = `
+    <h3 style="margin-top:0">${v[0]} · ${v[5]} <span class="small" style="font-family:var(--body)">(pronunciación: ${v[6]})</span></h3>
+    <p class="small"><b>${t[0]}:</b> ${t[1]}</p>
+    <div class="tablewrap" style="margin-top:10px"><table class="mini" style="min-width:0">
+      <thead><tr><th>Persona</th><th>Forma</th></tr></thead>
+      <tbody>${PERSONS.map(x => `<tr><td>${PERSON_LABEL[x]}</td><td><b style="font-size:1.1rem">${c[x]}</b></td></tr>`).join("")}</tbody>
+    </table></div>
+    <p style="margin-top:12px"><b>Cuándo usarlo con este verbo:</b> ${esc(v[7])}</p>
+    <p><b>Ejemplo:</b> <i>${esc(v[8])}</i></p>
+    <div class="row"><button class="say" data-say="${esc(v[8])}">Escuchar ejemplo</button></div>`;
+}
+
+/* =========================================================
+   PRONUNCIACIÓN
+   ========================================================= */
+function renderPron(){
+  if (!$("#pronTable").innerHTML){
+    $("#pronTable").innerHTML = PRON.map(([s,w,rs,t]) => `<tr>
+      <td><b>${esc(s)}</b></td>
+      <td>${esc(w)} <button class="say" data-say="${esc(w)}" style="padding:4px 10px">🔊</button></td>
+      <td style="color:var(--teal);font-weight:800">${esc(rs)}</td>
+      <td>${esc(t)}</td></tr>`).join("");
+    $("#pairs").innerHTML = PAIRS.map(([a,b]) => `<div class="card pair">
+      <span>${a}</span><button class="say" data-say="${a}">🔊</button>
+      <span style="color:var(--muted)">vs</span>
+      <span>${b}</span><button class="say" data-say="${b}">🔊</button></div>`).join("");
+  }
+}
+
+/* =========================================================
+   ESTRATEGIAS
+   ========================================================= */
+function renderEst(){
+  if (!$("#estGrid").innerHTML){
+    $("#estGrid").innerHTML = EST.map((e,i) => `<div class="card">
+      <span class="tag">Estrategia ${i+1}</span><span class="tag t">${esc(e[4])}</span>
+      <h3>${esc(e[0])}</h3>
+      <p class="small"><b>Fuente:</b> ${esc(e[1])}</p>
+      <p>${esc(e[2])}</p>
+      <p class="small"><b>En esta ruta:</b> ${esc(e[3])}</p>
+    </div>`).join("");
+  }
+}
+
+/* =========================================================
+   CANCIONES
+   ========================================================= */
+function renderSongs(){
+  if (!$("#songGrid").innerHTML){
+    $("#songGrid").innerHTML = Object.keys(SONGS).map(k => `<div style="grid-column:1/-1">${songCard(k)}</div>`).join("");
+  }
+}
+
+/* =========================================================
+   TARJETAS (repaso espaciado tipo Leitner, 5 cajas)
+   ========================================================= */
+function pickFC(){
+  const w = ALL_VOCAB.map(v => 6 - (caja[v.key] || 1));
+  const tot = w.reduce((a,b) => a+b, 0);
+  let r = Math.random() * tot;
+  for (let i=0;i<w.length;i++){ r -= w[i]; if (r <= 0) return ALL_VOCAB[i]; }
+  return ALL_VOCAB[0];
+}
+function renderFlash(){
+  if (!fc) fc = pickFC();
+  const box = caja[fc.key] || 1;
+  const dist = [1,2,3,4,5].map(b => ALL_VOCAB.filter(v => (caja[v.key]||1) === b).length);
+  $("#fcStats").innerHTML = dist.map((n,i) => `<span>Caja ${i+1}: <b>${n}</b></span>`).join("");
+  $("#flashArea").innerHTML = `
+    <div class="flip ${fcFlip ? "on" : ""}" id="flip" onclick="flipFC()" role="button" tabindex="0" aria-label="Voltear tarjeta" onkeydown="if(event.key==='Enter'){flipFC()}">
+      <div class="flipin">
+        <div class="face front">
+          <div class="emo" aria-hidden="true">${fc.emo}</div>
+          <h3>${esc(fc.en)}</h3>
+          <small>Toca para voltear</small>
+        </div>
+        <div class="face back">
+          <h3>${esc(fc.es)}</h3>
+          <p class="mx">🔊 ${esc(fc.mx)}</p>
+          <p class="ej">“${esc(fc.ex)}”</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="ghost" onclick="fcSet(-1)">← No la sé</button>
+      <button class="say" data-say="${esc(fc.ex)}">🔊 Escuchar frase</button>
+      <button onclick="fcSet(1)">La sé →</button>
+    </div>
+    <p class="small" style="margin-top:10px">Caja actual de esta tarjeta: ${box} de 5 · Palabra del nivel ${fc.n}</p>`;
+}
+function flipFC(){
+  fcFlip = !fcFlip;
+  const el = document.getElementById("flip");
+  if (el) el.classList.toggle("on", fcFlip);
+}
+function fcSet(d){
+  const cur = caja[fc.key] || 1;
+  caja[fc.key] = d > 0 ? Math.min(5, cur + 1) : 1;
+  store.set("ruta.caja", caja);
+  fc = pickFC();
+  fcFlip = false;
+  renderFlash();
+  toast(d > 0 ? "¡Subió de caja!" : "Regresa a la caja 1: la repasarás pronto.");
+}
+document.addEventListener("keydown", e => {
+  const view = document.getElementById("v-tarjetas");
+  if (!view || !view.classList.contains("active")) return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.key === " ") { e.preventDefault(); flipFC(); }
+  else if (e.key === "ArrowRight") fcSet(1);
+  else if (e.key === "ArrowLeft") fcSet(-1);
+});
+
+/* =========================================================
+   ARRANQUE
+   ========================================================= */
+route();
+
+</script>
 </body>
 </html>

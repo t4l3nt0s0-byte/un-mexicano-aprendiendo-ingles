@@ -10,15 +10,16 @@
 
 | Qué | Estado |
 |---|---|
-| Página web (index, CSS, JS) | ✅ Funciona |
-| Lecciones 1 a 30 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas |
+| Página web (un solo archivo `index.html`) | ✅ Funciona |
+| Lecciones 1 a 40 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
 | Canciones (5 originales + 2 de dominio público) | ✅ Completas |
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
-| Lecciones 31 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
+| Lecciones 41 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio | ⬜ Pendiente (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -26,15 +27,24 @@
 
 ## 2. Cómo subir a GitHub
 
+> **Regla de oro (desde hoy):** sube **solo `index.html`** y **`PLAN.md`**. El `index.html`
+> ya lleva dentro todo el CSS y el JavaScript, así que no necesita las carpetas `css/` ni `js/`.
+> Si esas carpetas ya subieron antes, no hace falta borrarlas; son solo las fuentes.
+> Por qué: si solo subes `index.html` y no están las carpetas, la página se ve sin estilos y sin datos.
+
+
 ### Opción A: sin usar terminal (la más fácil)
 
-- [ ] 1. Descarga `ruta-ingles.zip` y **descomprímelo** en una carpeta.
-- [ ] 2. Entra a GitHub, botón **New repository**, nombre `ruta-ingles`, y créalo (público o privado).
-- [ ] 3. En el repositorio vacío elige **uploading an existing file**.
-- [ ] 4. Arrastra **el contenido** de la carpeta descomprimida (`index.html`, `README.md`, `PLAN.md`, `css`, `js`, `tools`...). **No** arrastres el `.zip`.
+Ya tienes el repositorio creado, así que solo actualizas dos archivos.
+
+- [ ] 1. Descarga **`index.html`** y **`PLAN.md`** (los adjunté en el chat).
+- [ ] 2. Abre tu repositorio `ruta-ingles` en GitHub.
+- [ ] 3. Pulsa **Add file → Upload files**.
+- [ ] 4. Arrastra **solo** `index.html` y `PLAN.md`. Si te pregunta si reemplazar, di que sí.
 - [ ] 5. Abajo, pulsa **Commit changes**.
-- [ ] 6. Ve a **Settings → Pages**, en *Build and deployment* elige **Deploy from a branch**, rama `main`, carpeta `/ (root)` y guarda.
-- [ ] 7. Espera 1 a 2 minutos. Tu sitio quedará en `https://TU-USUARIO.github.io/ruta-ingles/`.
+- [ ] 6. Espera 1 a 2 minutos y recarga tu sitio: `https://TU-USUARIO.github.io/ruta-ingles/`.
+
+Primera vez (si aún no activas Pages): **Settings → Pages**, **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
 
 **Si no aparece el archivo `.nojekyll`** (los archivos que empiezan con punto a veces se ocultan): en GitHub pulsa **Add file → Create new file**, escribe `.nojekyll` como nombre, déjalo vacío y guarda con **Commit changes**.
 
@@ -54,7 +64,7 @@ Después activa GitHub Pages igual que en el paso 6 de la Opción A.
 
 ### Cómo actualizar después
 
-- [ ] Reemplaza o agrega los archivos cambiados (los que dice la sección 3 de este plan).
+- [ ] Reemplaza **`index.html`** y **`PLAN.md`** (son los únicos que cambian).
 - [ ] En GitHub: **Add file → Upload files → Commit changes**. (O con git: `git add . && git commit -m "..." && git push`.)
 
 ---
@@ -72,7 +82,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [x] 1 a 10 · Saludos, presentaciones, números, familia, colores, restaurante, to be, to have, presente simple, preguntas, días
 - [x] 11 a 20 · Presente continuo, pasado simple, pronunciación, modales, pronombres, mercado, lugares, direcciones, ropa, cuerpo
 - [x] 21 a 30 · Clima, rutina, gustos, some/any/much/many, comparativos, superlativos, pasado de to be, going to, presente perfecto, llamadas
-- [ ] 31 a 40 · La casa y los muebles
+- [x] 31 a 40 · La casa, muebles, preposiciones, hay/no hay, tareas del hogar, pedir ayuda, describir casa, rentar, servicios y repaso
 - [ ] 41 a 50 · Trabajo y ocupaciones básicas
 - [ ] 51 a 60 · Comidas: desayuno, comida, cena y cocina
 - [ ] 61 a 70 · Transporte y moverse en la ciudad
@@ -212,10 +222,13 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente lote:** niveles 31 a 40 · La casa y los muebles.
-- **Archivo donde se agregan las lecciones:** un archivo nuevo `js/data/lecciones-31-40.js`, y agregar su
-  `<script src="js/data/lecciones-31-40.js"></script>` en `index.html` antes de `js/app.js`.
-- Después de cada lote: correr `node tools/validar-datos.js` y marcar `[x]` en la sección 3.
+- **Siguiente lote:** niveles 41 a 50 · Trabajo y ocupaciones básicas.
+- **Dónde se escriben las lecciones:** en un archivo nuevo `js/data/lecciones-41-50.js` (el generador lo detecta solo).
+- **Después de escribirlas:**
+  1. `node tools/validar-datos.js` (debe decir "Datos válidos").
+  2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
+  3. Marcar `[x]` en la sección 3 y anotar el cambio en la sección 6.
+  4. Subir a GitHub solo `index.html` y `PLAN.md`.
 
 ---
 
@@ -225,3 +238,5 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 |---|---|
 | 2026-12-12 | Versión inicial: lecciones 1 a 14. Se separaron CSS, datos y lógica. |
 | 2026-12-12 | Lecciones 15 a 30, 10 verbos nuevos, 3 canciones nuevas, validador, README y este plan. |
+| 2026-12-12 | Se creó el `index.html` de un solo archivo (`tools/construir.js`). Solo se sube `index.html` y `PLAN.md`. |
+| 2026-12-12 | Lote 31 a 40 (casa, muebles, preposiciones, tareas del hogar, rentar casa, servicios, repaso). Total: 40 lecciones. |
