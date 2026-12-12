@@ -1,0 +1,227 @@
+# PLAN · Ruta Inglés
+
+> Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
+> se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
+> Última actualización: 2026-12-12
+
+---
+
+## 1. Estado actual (resumen)
+
+| Qué | Estado |
+|---|---|
+| Página web (index, CSS, JS) | ✅ Funciona |
+| Lecciones 1 a 30 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas |
+| Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
+| Pronunciación para mexicanos | ✅ Completa |
+| Estrategias de expertos (10) | ✅ Completas |
+| Canciones (5 originales + 2 de dominio público) | ✅ Completas |
+| Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
+| Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
+| Lecciones 31 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Licencia del repositorio | ⬜ Pendiente (ver sección 4) |
+| Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
+
+---
+
+## 2. Cómo subir a GitHub
+
+### Opción A: sin usar terminal (la más fácil)
+
+- [ ] 1. Descarga `ruta-ingles.zip` y **descomprímelo** en una carpeta.
+- [ ] 2. Entra a GitHub, botón **New repository**, nombre `ruta-ingles`, y créalo (público o privado).
+- [ ] 3. En el repositorio vacío elige **uploading an existing file**.
+- [ ] 4. Arrastra **el contenido** de la carpeta descomprimida (`index.html`, `README.md`, `PLAN.md`, `css`, `js`, `tools`...). **No** arrastres el `.zip`.
+- [ ] 5. Abajo, pulsa **Commit changes**.
+- [ ] 6. Ve a **Settings → Pages**, en *Build and deployment* elige **Deploy from a branch**, rama `main`, carpeta `/ (root)` y guarda.
+- [ ] 7. Espera 1 a 2 minutos. Tu sitio quedará en `https://TU-USUARIO.github.io/ruta-ingles/`.
+
+**Si no aparece el archivo `.nojekyll`** (los archivos que empiezan con punto a veces se ocultan): en GitHub pulsa **Add file → Create new file**, escribe `.nojekyll` como nombre, déjalo vacío y guarda con **Commit changes**.
+
+### Opción B: con terminal (si ya usas git)
+
+```bash
+cd ruta-ingles                      # la carpeta ya descomprimida
+git init
+git add .
+git commit -m "Ruta Inglés: lecciones 1 a 30"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/ruta-ingles.git
+git push -u origin main
+```
+
+Después activa GitHub Pages igual que en el paso 6 de la Opción A.
+
+### Cómo actualizar después
+
+- [ ] Reemplaza o agrega los archivos cambiados (los que dice la sección 3 de este plan).
+- [ ] En GitHub: **Add file → Upload files → Commit changes**. (O con git: `git add . && git commit -m "..." && git push`.)
+
+---
+
+## 3. Checklist de lecciones por bloque
+
+Cada fila es un **lote de 10 niveles**. Un lote se marca como terminado cuando sus 10 lecciones
+tienen explicación, vocabulario (5 a 8 palabras), al menos 4 ejercicios y, si aplica, una canción,
+y pasan `node tools/validar-datos.js`.
+
+Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empezar cada uno.
+
+### Bloque 1 · Cimientos (niveles 1 a 100) · A0 → A1
+
+- [x] 1 a 10 · Saludos, presentaciones, números, familia, colores, restaurante, to be, to have, presente simple, preguntas, días
+- [x] 11 a 20 · Presente continuo, pasado simple, pronunciación, modales, pronombres, mercado, lugares, direcciones, ropa, cuerpo
+- [x] 21 a 30 · Clima, rutina, gustos, some/any/much/many, comparativos, superlativos, pasado de to be, going to, presente perfecto, llamadas
+- [ ] 31 a 40 · La casa y los muebles
+- [ ] 41 a 50 · Trabajo y ocupaciones básicas
+- [ ] 51 a 60 · Comidas: desayuno, comida, cena y cocina
+- [ ] 61 a 70 · Transporte y moverse en la ciudad
+- [ ] 71 a 80 · Hora exacta y calendario completo
+- [ ] 81 a 90 · Verbos de la vida diaria (repaso con ejemplos nuevos)
+- [ ] 91 a 100 · Repaso del bloque 1 y examen de bloque
+
+### Bloque 2 · Tiempo y rutina (niveles 101 a 200) · A1
+
+- [ ] 101 a 110 · Presente simple: preguntas y negativos (repaso profundo)
+- [ ] 111 a 120 · Horarios, citas y agenda
+- [ ] 121 a 130 · Presente continuo en conversación
+- [ ] 131 a 140 · Adverbios y frecuencia (repaso)
+- [ ] 141 a 150 · Estaciones, meses y fechas completas
+- [ ] 151 a 160 · How often, how long, how many
+- [ ] 161 a 170 · Preposiciones de tiempo y lugar (repaso)
+- [ ] 171 a 180 · Verbos de movimiento: go, come, leave, arrive
+- [ ] 181 a 190 · Fin de semana, pasatiempos y deportes
+- [ ] 191 a 200 · Repaso del bloque 2 y examen de bloque
+
+### Bloque 3 · Pasado y futuro (niveles 201 a 300) · A1 → A2
+
+- [ ] 201 a 210 · Pasado simple regular (ampliado)
+- [ ] 211 a 220 · Pasado simple irregular (lista de 50 verbos)
+- [ ] 221 a 230 · Pasado continuo (was/were + -ing)
+- [ ] 231 a 240 · Presente perfecto con for y since
+- [ ] 241 a 250 · Futuro con will: promesas y predicciones
+- [ ] 251 a 260 · Condicional tipo 1 (if + presente, will)
+- [ ] 261 a 270 · Planes y agenda: going to y futuro con presente
+- [ ] 271 a 280 · Used to (solía)
+- [ ] 281 a 290 · Contar historias personales
+- [ ] 291 a 300 · Repaso del bloque 3 y examen de bloque
+
+### Bloque 4 · Conversación diaria (niveles 301 a 400) · A2
+
+- [ ] 301 a 310 · Small talk y preguntas sociales
+- [ ] 311 a 320 · Opiniones: I think, I believe, I agree
+- [ ] 321 a 330 · Compras, devoluciones y cambios
+- [ ] 331 a 340 · Restaurante avanzado: alergias, recomendaciones
+- [ ] 341 a 350 · Teléfono y mensajes
+- [ ] 351 a 360 · Citas médicas básicas
+- [ ] 361 a 370 · Vecindario y servicios: banco, correo, reparaciones
+- [ ] 371 a 380 · Pedir favores y disculpas
+- [ ] 381 a 390 · Dar consejos: should, had better
+- [ ] 391 a 400 · Repaso del bloque 4 y examen de bloque
+
+### Bloque 5 · Gramática sólida (niveles 401 a 500) · B1
+
+- [ ] 401 a 410 · Condicional tipo 2 (would)
+- [ ] 411 a 420 · Condicional tipo 3
+- [ ] 421 a 430 · Oraciones de relativo: who, which, that
+- [ ] 431 a 440 · Voz pasiva (presente y pasado)
+- [ ] 441 a 450 · Estilo indirecto (reported speech)
+- [ ] 451 a 460 · Phrasal verbs de uso frecuente I
+- [ ] 461 a 470 · Phrasal verbs de uso frecuente II
+- [ ] 471 a 480 · Conectores: however, although, because
+- [ ] 481 a 490 · Gerundio e infinitivo: enjoy doing, want to do
+- [ ] 491 a 500 · Repaso del bloque 5 y examen de bloque
+
+### Bloque 6 · Mundo laboral (niveles 501 a 600) · B1 → B2
+
+- [ ] 501 a 510 · Vocabulario de oficina
+- [ ] 511 a 520 · Entrevista de trabajo: presentarte y responder
+- [ ] 521 a 530 · Currículum y carta de presentación
+- [ ] 531 a 540 · Correos formales
+- [ ] 541 a 550 · Reuniones y presentaciones
+- [ ] 551 a 560 · Negociar y dar retroalimentación
+- [ ] 561 a 570 · Horarios y puntualidad
+- [ ] 571 a 580 · Quejas y problemas laborales
+- [ ] 581 a 590 · Números, porcentajes y gráficas
+- [ ] 591 a 600 · Repaso del bloque 6 y examen de bloque
+
+### Bloque 7 · Viajes y servicios (niveles 601 a 700) · B2
+
+- [ ] 601 a 610 · Aeropuerto y migración
+- [ ] 611 a 620 · Reservar hotel
+- [ ] 621 a 630 · Renta de auto y transporte
+- [ ] 631 a 640 · Banco, cajero y tarjetas
+- [ ] 641 a 650 · Seguros y trámites
+- [ ] 651 a 660 · Emergencias y policía (vocabulario básico)
+- [ ] 661 a 670 · Restaurantes de viaje y alergias
+- [ ] 671 a 680 · Describir lugares turísticos de México en inglés
+- [ ] 681 a 690 · Problemas en viaje: retraso, equipaje perdido
+- [ ] 691 a 700 · Repaso del bloque 7 y examen de bloque
+
+### Bloque 8 · Opinión y argumento (niveles 701 a 800) · C1
+
+- [ ] 701 a 710 · Expresar acuerdo y desacuerdo
+- [ ] 711 a 720 · Argumentar con razones
+- [ ] 721 a 730 · Hipótesis y especulación: might, could
+- [ ] 731 a 740 · Presentar un tema
+- [ ] 741 a 750 · Narrar anécdotas complejas
+- [ ] 751 a 760 · Describir gráficas y tendencias
+- [ ] 761 a 770 · Resumir textos
+- [ ] 771 a 780 · Debate: concesión y contraargumento
+- [ ] 781 a 790 · Noticias y temas de actualidad
+- [ ] 791 a 800 · Repaso del bloque 8 y examen de bloque
+
+### Bloque 9 · Matices (niveles 801 a 900) · C1 → C2
+
+- [ ] 801 a 810 · Idioms de uso común I
+- [ ] 811 a 820 · Idioms de uso común II
+- [ ] 821 a 830 · Phrasal verbs avanzados
+- [ ] 831 a 840 · Registro formal contra informal
+- [ ] 841 a 850 · Collocations: make a decision, take a break
+- [ ] 851 a 860 · Modales avanzados: must have, should have
+- [ ] 861 a 870 · Inversión y énfasis
+- [ ] 871 a 880 · Subjuntivo y estructuras formales
+- [ ] 881 a 890 · Lectura de artículos
+- [ ] 891 a 900 · Repaso del bloque 9 y examen de bloque
+
+### Bloque 10 · Maestría (niveles 901 a 1000) · C2
+
+- [ ] 901 a 910 · Escritura académica
+- [ ] 911 a 920 · Ensayo argumentativo
+- [ ] 921 a 930 · Presentaciones orales avanzadas
+- [ ] 931 a 940 · Pronunciación fina y entonación
+- [ ] 941 a 950 · Variantes: inglés de EE. UU. y Reino Unido
+- [ ] 951 a 960 · Lectura de literatura corta
+- [ ] 961 a 970 · Traducción y mediación
+- [ ] 971 a 980 · Escritura creativa
+- [ ] 981 a 990 · Entrevistas profesionales avanzadas
+- [ ] 991 a 1000 · Examen final
+
+---
+
+## 4. Decisiones pendientes (las decide Kevin)
+
+- [ ] **Licencia:** elegir (por ejemplo MIT o CC BY-NC-SA 4.0) y agregar archivo `LICENSE`.
+- [ ] **Nombre final** de la plataforma (hoy: "Ruta Inglés").
+- [ ] **Repositorio público o privado** en GitHub.
+- [ ] **Audio:** ¿se quedan las voces del navegador o se graban audios con voz nativa?
+- [ ] **Progreso entre dispositivos:** ¿se queda en el navegador o se agregan cuentas? (Requiere servicio aparte.)
+- [ ] **Republicar** el enlace de claude.ai con la versión nueva (hoy sigue con 14 lecciones).
+
+---
+
+## 5. Próximo paso
+
+- **Siguiente lote:** niveles 31 a 40 · La casa y los muebles.
+- **Archivo donde se agregan las lecciones:** un archivo nuevo `js/data/lecciones-31-40.js`, y agregar su
+  `<script src="js/data/lecciones-31-40.js"></script>` en `index.html` antes de `js/app.js`.
+- Después de cada lote: correr `node tools/validar-datos.js` y marcar `[x]` en la sección 3.
+
+---
+
+## 6. Registro de cambios
+
+| Fecha | Cambio |
+|---|---|
+| 2026-12-12 | Versión inicial: lecciones 1 a 14. Se separaron CSS, datos y lógica. |
+| 2026-12-12 | Lecciones 15 a 30, 10 verbos nuevos, 3 canciones nuevas, validador, README y este plan. |

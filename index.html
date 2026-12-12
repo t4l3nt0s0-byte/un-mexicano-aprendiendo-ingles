@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta Inglés: de cero a 1000</title>
+<meta name="claude:search" content="Plataforma web interactiva para adultos de México que empiezan inglés desde cero: 1000 niveles en bloques, lecciones con explicación, vocabulario con pronunciación en español, verbos conjugados por situación, pronunciación para hispanohablantes, estrategias de expertos, tarjetas de repaso, canciones originales y ejercicios que se llenan con el teclado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="papel"></div>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#inicio">Ruta<span>·</span>Inglés</a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#ruta">Ruta 1000</a>
+      <a href="#vocabulario">Vocabulario</a>
+      <a href="#verbos">Verbos</a>
+      <a href="#pronunciacion">Pronunciación</a>
+      <a href="#estrategias">Estrategias</a>
+      <a href="#canciones">Canciones</a>
+      <a href="#ejercicios">Ejercicios</a>
+      <a href="#tarjetas">Tarjetas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ INICIO ============ -->
+<section class="view" data-view="inicio" id="v-inicio">
+  <div class="hero">
+    <div>
+      <span class="tag p">Para adultos que empiezan desde cero</span>
+      <h1>Inglés paso a paso, <span style="color:var(--pink)">pensado para México</span></h1>
+      <p class="lead">Una ruta de 1000 niveles en 10 bloques. Cada lección trae explicación clara, vocabulario con una pronunciación que sí puedes decir, verbos explicados por situación, ejercicios que se llenan con el teclado y canciones originales para memorizar.</p>
+      <div class="row">
+        <a class="btn" href="#ruta">Empezar nivel 1</a>
+        <a class="btn" href="#pronunciacion" style="background:var(--teal);color:#062b28">Pronunciación MX</a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <span>🌮</span><span>🗣️</span><span>📚</span>
+      <span>🎧</span><span>🧠</span><span>✏️</span>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Cómo funciona cada lección</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Paso 1</span><h3>Entiende la regla</h3><p class="small">Explicación en español con la razón detrás de cada estructura, no solo la fórmula.</p></div>
+    <div class="card"><span class="tag t">Paso 2</span><h3>Escucha y repite</h3><p class="small">Cada palabra y frase tiene botón de audio y su pronunciación escrita para hispanohablantes.</p></div>
+    <div class="card"><span class="tag p">Paso 3</span><h3>Escribe, no solo leas</h3><p class="small">Llena los huecos con el teclado. Enter comprueba y Ver respuesta te muestra la correcta.</p></div>
+    <div class="card"><span class="tag">Paso 4</span><h3>Repasa en tarjetas</h3><p class="small">Las tarjetas suben y bajan de caja según lo que sabes, para repasar justo antes de olvidar.</p></div>
+  </div>
+
+  <h2>Plan sugerido de 4 semanas</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Semana 1</span><h3>Lecciones 1 a 3</h3><p class="small">Saludos, números y familia. Diez minutos diarios de tarjetas y la canción "Hello Morning".</p></div>
+    <div class="card"><span class="tag t">Semana 2</span><h3>Lecciones 4 a 7</h3><p class="small">Adjetivos, restaurante, to be y to have. Practica los sonidos de TH y V cada día.</p></div>
+    <div class="card"><span class="tag p">Semana 3</span><h3>Lecciones 8 a 11</h3><p class="small">Presente simple, preguntas, días y presente continuo. Usa Modo prueba en Ejercicios.</p></div>
+    <div class="card"><span class="tag">Semana 4</span><h3>Lecciones 12 a 14</h3><p class="small">Pasado simple, pronunciación completa y modales. Cierra cada día con una frase propia.</p></div>
+  </div>
+
+  <div class="note">Tu progreso (lecciones completadas, ejercicios correctos y tarjetas dominadas) se guarda en este navegador. Si cambias de equipo o borras los datos del navegador, empiezas de nuevo.</div>
+  <div class="foot">Ruta Inglés · Contenido original para aprendizaje. Las dos canciones de dominio público son letras antiguas sin derechos vigentes; todas las demás canciones fueron escritas para esta plataforma.</div>
+</section>
+
+<!-- ============ RUTA ============ -->
+<section class="view" data-view="ruta" id="v-ruta">
+  <div id="rutaBody"></div>
+</section>
+
+<!-- ============ VOCABULARIO ============ -->
+<section class="view" data-view="vocabulario" id="v-vocabulario">
+  <h2 style="margin-top:0">Vocabulario</h2>
+  <p class="lead">Cada palabra trae su significado, una pronunciación escrita con sílabas que un mexicano puede leer, y una frase de ejemplo. Toca Escuchar para oírla.</p>
+  <div class="row" style="margin:14px 0 18px">
+    <input id="vq" type="search" placeholder="Buscar en inglés o español" oninput="renderVocab()" style="min-width:260px">
+    <select id="vl" onchange="renderVocab()"></select>
+  </div>
+  <div class="grid" id="vGrid"></div>
+</section>
+
+<!-- ============ VERBOS ============ -->
+<section class="view" data-view="verbos" id="v-verbos">
+  <h2 style="margin-top:0">Verbos</h2>
+  <p class="lead">Primero el conjugador: elige un verbo y un tiempo para ver las seis personas. Después, la explicación de cuándo usar cada tiempo y por qué, que es lo que más confunde a quien aprende desde cero.</p>
+
+  <div class="card" style="margin:16px 0">
+    <div class="row">
+      <select id="vbSel" onchange="renderVerbos()"></select>
+      <select id="vbTense" onchange="renderVerbos()"></select>
+    </div>
+    <div id="vbOut" style="margin-top:14px"></div>
+  </div>
+
+  <h2>Cuándo y por qué usar cada verbo o tiempo</h2>
+  <div class="grid situ" id="situ"></div>
+
+  <h2>Tabla de verbos esenciales</h2>
+  <p class="small">Las formas irregulares hay que memorizarlas. Cada verbo tiene su uso típico en la última columna del conjugador.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Base</th><th>3ª persona</th><th>Pasado</th><th>Participio</th><th>-ing</th><th>Español</th><th>Pronunciación MX</th></tr></thead>
+      <tbody id="vbTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ PRONUNCIACIÓN ============ -->
+<section class="view" data-view="pronunciacion" id="v-pronunciacion">
+  <h2 style="margin-top:0">Pronunciación para mexicanos</h2>
+  <p class="lead">No se trata de perder el acento, sino de ser entendido. La mayoría de los sonidos difíciles para un hispanohablante son solo cinco o seis. La columna de la derecha es una guía escrita con sílabas del español; el sonido real lo da el botón 🔊.</p>
+
+  <div class="note" style="background:rgba(46,196,182,.1);border-color:rgba(46,196,182,.35);color:#d8f5f1">
+    <b style="color:var(--teal)">Regla de oro:</b> en inglés las palabras de contenido (sustantivos, verbos, adjetivos) llevan el golpe fuerte, y las palabras funcionales (a, the, to, of) se relajan. Por eso "I want to go" suena más cerca de "ai UÁ-na gou".
+  </div>
+
+  <h2>Tabla de sonidos</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Sonido</th><th>Palabra</th><th>Cómo lo dice un mexicano</th><th>Truco</th></tr></thead>
+      <tbody id="pronTable"></tbody>
+    </table>
+  </div>
+
+  <h2>Pares mínimos: escucha la diferencia</h2>
+  <p class="small">Si estos pares suenan igual para ti, es señal de que vale la pena practicarlos con el audio.</p>
+  <div class="grid" id="pairs"></div>
+
+  <h2>Sílabas y acentos</h2>
+  <div class="grid">
+    <div class="card"><h3>Acento en 13 y 30</h3><p class="small">En los números de 13 a 19, el golpe va en <b>-teen</b>: thir<b>TEEN</b>. En los de 20 a 90, va en la primera: <b>THIR</b>ty.</p><button class="say" data-say="thirteen. thirty.">🔊 Escuchar</button></div>
+    <div class="card"><h3>Ritmo de frase</h3><p class="small">El inglés es un idioma de acentos y el español de sílabas. Di las palabras importantes fuerte y rápido, y las pequeñas suaves: "I <b>WANT</b> a <b>COF</b>fee".</p><button class="say" data-say="I want a coffee, please.">🔊 Escuchar</button></div>
+    <div class="card"><h3>Trabalenguas de práctica</h3><p class="small">Empieza despacio, después acelera. "Thirty-three thirsty, thundering thoroughbreds" sirve para practicar la th y la r juntas.</p><button class="say" data-say="Thirty-three thirsty, thundering thoroughbreds.">🔊 Escuchar</button></div>
+  </div>
+</section>
+
+<!-- ============ ESTRATEGIAS ============ -->
+<section class="view" data-view="estrategias" id="v-estrategias">
+  <h2 style="margin-top:0">Estrategias de expertos</h2>
+  <p class="lead">Ideas de investigación en adquisición de segundas lenguas, memoria y práctica deliberada. Cada tarjeta dice quién la propuso, qué afirma y cómo aplicarla en esta plataforma.</p>
+  <div class="grid" id="estGrid" style="margin-top:16px"></div>
+</section>
+
+<!-- ============ CANCIONES ============ -->
+<section class="view" data-view="canciones" id="v-canciones">
+  <h2 style="margin-top:0">Canciones</h2>
+  <p class="lead">Cinco canciones originales escritas para esta ruta, con rima y ritmo para que las recuerdes. Además, dos canciones infantiles de dominio público. Cada una trae su significado en español y el punto gramatical que enseña.</p>
+  <div class="grid" id="songGrid" style="margin-top:16px"></div>
+</section>
+
+<!-- ============ EJERCICIOS ============ -->
+<section class="view" data-view="ejercicios" id="v-ejercicios">
+  <h2 style="margin-top:0">Ejercicios</h2>
+  <p class="lead">Escribe tu respuesta con el teclado. <b>Enter</b> comprueba. <b>Ver respuesta</b> te muestra la correcta para que la repitas en voz alta. Escribe primero y después mira: así se fija mejor.</p>
+  <div class="row" style="margin:14px 0 18px">
+    <select id="ejSel" onchange="ejFiltrar()"></select>
+    <button onclick="ejAzar()">Modo prueba: 8 al azar</button>
+    <button class="ghost" onclick="ejFiltrar()">Mostrar todos los de la lección</button>
+    <span class="small" id="ejScore"></span>
+  </div>
+  <div id="ejList"></div>
+</section>
+
+<!-- ============ TARJETAS ============ -->
+<section class="view" data-view="tarjetas" id="v-tarjetas">
+  <h2 style="margin-top:0">Tarjetas de repaso</h2>
+  <p class="lead">Cada tarjeta tiene una ilustración, la palabra y su traducción. Si la sabes, sube de caja; si no, regresa a la caja 1. Las tarjetas de caja baja aparecen más seguido.</p>
+  <div class="fc-stats" id="fcStats"></div>
+  <div id="flashArea"></div>
+  <p class="small">Atajos: <b>Espacio</b> voltea, <b>→</b> la sé, <b>←</b> no la sé.</p>
+</section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data/base.js"></script>
+<script src="js/data/lecciones-15-30.js"></script>
+<script src="js/data/verbos-extra.js"></script>
+<script src="js/data/canciones-extra.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
