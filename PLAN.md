@@ -313,7 +313,10 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 - [ ] **Licencia:** preparada: MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`). Falta que Kevin confirme la elección y que se suban esos dos archivos.
 - [ ] **Nombre final** de la plataforma (hoy: "Ruta Inglés").
-- [ ] **Repositorio público o privado** en GitHub.
+- [x] **Repositorio público** en GitHub (decidido por Kevin, 2026-12-13). Sitio publicado: https://t4l3nt0s0-byte.github.io/un-mexicano-aprendiendo-ingles/ (título "Ruta Inglés: de cero a 1000").
+- [ ] **Verificar la versión publicada:** la revisión automática del enlace mostró un plan de 4 semanas con lecciones 1 a 14, lo que parece una versión anterior. Confirmar que se subió el `index.html` de la versión 10.
+- [x] **Licencia:** Kevin confirmó MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`) (2026-12-13).
+- [ ] **Subir `LICENSE` y `LICENSE-CONTENIDO.md`** al repositorio público de GitHub (Kevin lo hace con Add file → Upload files).
 - [ ] **Audio:** ¿se quedan las voces del navegador o se graban audios con voz nativa?
 - [ ] **Progreso entre dispositivos:** ¿se queda en el navegador o se agregan cuentas? (Requiere servicio aparte.)
 - [ ] **Republicar** el enlace de claude.ai con la versión nueva (hoy sigue con 14 lecciones).
