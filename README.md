@@ -9,7 +9,8 @@ publicar gratis con GitHub Pages.
 - **Ruta de 1000 niveles** en 10 bloques de 100, con equivalencias aproximadas al MCER (A0 a C2).
 - **Lecciones** con explicación en español, vocabulario, ejercicios y canción.
 - **Vocabulario** con pronunciación escrita en sílabas del español y frases de ejemplo.
-- **Verbos:** conjugador de 30 verbos en 11 tiempos, con forma afirmativa, negativa y pregunta para cada sujeto, y explicaciones de cuándo usar cada tiempo.
+- **Verbos:** 188 verbos en orden alfabético, cada uno con imagen (emoji y escena), marca de regular o irregular, sus cuatro formas con pronunciación y su traducción. Buscador y filtro, conjugador en 11 tiempos con forma afirmativa, negativa y pregunta para cada sujeto, y explicaciones de cuándo usar cada tiempo.
+- **Situaciones:** inglés para la escuela, el trabajo, el restaurante, el hospital, los negocios, la tienda y el banco, con frases, vocabulario, un diálogo corto con audio y los verbos clave de cada lugar.
 - **Pronunciación para mexicanos:** sonidos difíciles (TH, V, vocales cortas y largas, R, schwa), pares mínimos y acento.
 - **Estrategias de expertos:** técnicas de adquisición de idiomas y memoria, con cómo aplicarlas aquí.
 - **Canciones:** 16 canciones, con subtítulos en español y pronunciación debajo de cada línea. Originales escritas para la ruta y algunas de dominio público.

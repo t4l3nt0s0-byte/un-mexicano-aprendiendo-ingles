@@ -147,6 +147,16 @@ table.conj{min-width:620px;max-width:none}
 .pr-fill{font-size:1.15rem;margin:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .pr-fill .ans{min-width:160px}
 @media(max-width:600px){.pr-pairs{grid-template-columns:1fr}}
+/* v3: verbos con imagen, catálogo alfabético y situaciones */
+.vb-head{display:flex;gap:14px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.vb-emo{font-size:3.2rem;line-height:1}
+.emo-c{font-size:1.6rem;text-align:center}
+#vbBuscar{flex:1 1 240px;min-width:0}
+#v-contextos .chip{margin:4px 4px 4px 0}
+#v-contextos table td:last-child{width:52px}
+#ctxOut h3{margin-top:26px}
+#ctxOut .card + h3{margin-top:26px}
+@media(max-width:600px){.vb-emo{font-size:2.4rem}}
 
 </style>
 </head>
@@ -160,6 +170,7 @@ table.conj{min-width:620px;max-width:none}
       <a href="#ruta">Ruta 1000</a>
       <a href="#vocabulario">Vocabulario</a>
       <a href="#verbos">Verbos</a>
+      <a href="#contextos">Situaciones</a>
       <a href="#pronunciacion">Pronunciación</a>
       <a href="#estrategias">Estrategias</a>
       <a href="#canciones">Canciones</a>
@@ -231,27 +242,56 @@ table.conj{min-width:620px;max-width:none}
 <!-- ============ VERBOS ============ -->
 <section class="view" data-view="verbos" id="v-verbos">
   <h2 style="margin-top:0">Verbos</h2>
-  <p class="lead">Primero el conjugador: elige un verbo y uno de los 11 tiempos para ver, para cada sujeto, la forma afirmativa, la negativa y la pregunta. Después, la explicación de cuándo usar cada tiempo y por qué, que es lo que más confunde a quien aprende desde cero.</p>
+  <p class="lead">Los verbos van en orden alfabético. Cada uno tiene su imagen mental, si es regular o irregular, sus cuatro formas con pronunciación para hispanohablantes y su traducción. Abajo puedes ver los 11 tiempos para el sujeto que elijas, y cuándo usar cada tiempo.</p>
 
   <div class="card" style="margin:16px 0">
     <div class="row">
-      <select id="vbSel" onchange="renderVerbos()"></select>
-      <select id="vbTense" onchange="renderVerbos()"></select>
+      <input id="vbBuscar" type="search" placeholder="Buscar verbo (en inglés o español)" aria-label="Buscar verbo" oninput="verbFiltrar()">
+      <select id="vbFiltro" onchange="verbFiltrar()" aria-label="Filtrar por tipo">
+        <option value="todos">Todos los verbos</option>
+        <option value="R">Solo regulares</option>
+        <option value="I">Solo irregulares</option>
+      </select>
     </div>
+    <div class="row" style="margin-top:10px">
+      <select id="vbSel" onchange="renderVerbos()" aria-label="Elegir verbo"></select>
+      <select id="vbTense" onchange="renderVerbos()" aria-label="Elegir tiempo"></select>
+    </div>
+    <p class="small" id="vbCuenta"></p>
     <div id="vbOut" style="margin-top:14px"></div>
   </div>
 
-  <h2>Cuándo y por qué usar cada verbo o tiempo</h2>
+  <h2>Los 11 tiempos del verbo elegido</h2>
+  <p class="small" id="vbTodosTit"></p>
+  <div class="row">
+    <select id="vbSuj" onchange="renderTodos()" aria-label="Elegir sujeto"></select>
+  </div>
+  <div class="tablewrap" style="margin-top:10px">
+    <table class="mini conj">
+      <thead><tr><th>Tiempo</th><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr></thead>
+      <tbody id="vbTodos"></tbody>
+    </table>
+  </div>
+
+  <h2>Cuándo y por qué usar cada tiempo</h2>
   <div class="grid situ" id="situ"></div>
 
-  <h2>Tabla de verbos esenciales</h2>
-  <p class="small">Las formas irregulares hay que memorizarlas. Cada verbo tiene su uso típico en la última columna del conjugador.</p>
+  <h2>Catálogo alfabético de verbos</h2>
+  <p class="small">Las formas irregulares hay que memorizarlas. La columna de imagen es el emoji que ayuda a recordar cada verbo.</p>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>Base</th><th>3ª persona</th><th>Pasado</th><th>Participio</th><th>-ing</th><th>Español</th><th>Pronunciación MX</th></tr></thead>
+      <thead><tr><th>Imagen</th><th>Base</th><th>Tipo</th><th>3ª persona</th><th>Pasado</th><th>Participio</th><th>-ing</th><th>Español</th></tr></thead>
       <tbody id="vbTable"></tbody>
     </table>
   </div>
+</section>
+
+<!-- ============ SITUACIONES ============ -->
+<section class="view" data-view="contextos" id="v-contextos">
+  <h2 style="margin-top:0">Inglés según la situación</h2>
+  <p class="lead">Elige dónde estás: escuela, trabajo, restaurante, hospital, negocios, tienda o banco. En cada una verás las frases que más se usan, el vocabulario con pronunciación, un diálogo corto que puedes escuchar y los verbos que debes dominar en ese lugar.</p>
+  <div class="row" id="ctxTabs" style="margin:16px 0"></div>
+  <div id="ctxOut"></div>
 </section>
 
 <!-- ============ PRONUNCIACIÓN ============ -->
@@ -20568,6 +20608,368 @@ VERBS.push(
  ["use","uses","used","used","using","usar","YÚZ","Usar algo o un servicio: use the bathroom. Como verbo, la s final suena como z.","I use my phone every day. / Can I use the bathroom?"]
 );
 
+/* ---- js/data/verbos-nuevos.js ---- */
+/* Verbos frecuentes adicionales (se agregan a VERBS).
+   [base, 3ª persona, pasado, participio, -ing, español, pronunciación MX, uso, ejemplo]
+   Los datos visuales y la pronunciación de cada forma están en verbos-meta.js. */
+VERBS.push(
+ ["agree","agrees","agreed","agreed","agreeing","estar de acuerdo","a-GRÍ","Estar de acuerdo con una persona o idea: agree with you.","I agree with you. / She agreed to the plan."],
+ ["answer","answers","answered","answered","answering","contestar o responder","ÁN-ser","Responder una pregunta, un mensaje o una llamada.","I answer the phone. / She answered my email."],
+ ["arrive","arrives","arrived","arrived","arriving","llegar","a-RÁIV","Llegar a un lugar: arrive at (lugar pequeño), arrive in (ciudad o país).","I arrive at work at eight. / They arrived in Mexico yesterday."],
+ ["ask","asks","asked","asked","asking","preguntar o pedir","ÁSK","Preguntar algo (ask a question) o pedir algo (ask for help).","Can I ask you something? / She asked for the bill."],
+ ["begin","begins","began","begun","beginning","empezar","bi-GÍN","Empezar algo. Es un poco más formal que start.","The class begins at nine. / We began the project."],
+ ["bring","brings","brought","brought","bringing","traer","BRING","Traer algo hacia quien habla: bring it here.","Bring your book tomorrow. / She brought cookies."],
+ ["build","builds","built","built","building","construir","BÍLD","Construir algo grande o crear algo: build a house, build a team.","They are building a school. / We built a new app."],
+ ["break","breaks","broke","broken","breaking","romper","BREIK","Romper algo. También tomar un descanso: take a break.","Don't break the glass. / He broke his arm."],
+ ["become","becomes","became","become","becoming","llegar a ser o volverse","bi-KÁM","Cambiar de estado: become a doctor, become famous.","She became a teacher. / It is becoming cold."],
+ ["borrow","borrows","borrowed","borrowed","borrowing","pedir prestado","BÓ-rou","Recibir algo prestado. Ojo: lend es prestar, borrow es pedir prestado.","Can I borrow your pen? / I borrowed a book from the library."],
+ ["catch","catches","caught","caught","catching","atrapar o alcanzar","KACH","Atrapar algo en movimiento, o alcanzar un transporte: catch the bus.","I'll catch the bus at six. / She caught the ball."],
+ ["change","changes","changed","changed","changing","cambiar","CHÉINDY","Cambiar algo o cambiarse de ropa. También cambiar dinero.","I want to change my appointment. / Can I change this?"],
+ ["choose","chooses","chose","chosen","choosing","elegir","CHÚS","Elegir entre opciones.","Choose one option. / She chose the red dress."],
+ ["clean","cleans","cleaned","cleaned","cleaning","limpiar","KLÍN","Limpiar un lugar o un objeto.","Clean your room. / We cleaned the kitchen."],
+ ["close","closes","closed","closed","closing","cerrar","KLÓUS","Cerrar algo. Ojo: el adjetivo close (cerca) se pronuncia KLÓS.","Close the door, please. / The store closes at nine."],
+ ["cook","cooks","cooked","cooked","cooking","cocinar","KÚK","Preparar comida en casa o en un restaurante.","I cook dinner every night. / She cooked pasta."],
+ ["cry","cries","cried","cried","crying","llorar","KRÁI","Derramar lágrimas. También pedir ayuda: cry for help.","The baby is crying. / He cried at the movie."],
+ ["cut","cuts","cut","cut","cutting","cortar","KÁT","Cortar algo con cuchillo o tijeras, o reducir: cut costs.","Cut the bread, please. / He cut his hair."],
+ ["dance","dances","danced","danced","dancing","bailar","DÁNS","Bailar.","Let's dance! / They danced all night."],
+ ["decide","decides","decided","decided","deciding","decidir","di-SÁID","Tomar una decisión: decide to + verbo, decide on algo.","I decided to study. / We decided on Friday."],
+ ["draw","draws","drew","drawn","drawing","dibujar","DRÓ","Dibujar o trazar. También atraer atención: draw attention.","Draw a picture. / She drew a house."],
+ ["dream","dreams","dreamed","dreamed","dreaming","soñar","DRÍM","Soñar mientras duermes o soñar con algo. En inglés británico también existe dreamt.","I dreamed about the sea. / She dreams of traveling."],
+ ["drive","drives","drove","driven","driving","manejar o conducir","DRÁIV","Manejar un carro. Ojo: en inglés manejar también significa administrar, que es manage.","I drive to work. / He drove us to the airport."],
+ ["drop","drops","dropped","dropped","dropping","dejar caer o dejar a alguien","DRÁP","Dejar caer algo o dejar a alguien en un lugar: drop me off.","Don't drop the phone. / I'll drop you at the station."],
+ ["enjoy","enjoys","enjoyed","enjoyed","enjoying","disfrutar","en-YÓI","Disfrutar algo. Después va -ing: enjoy reading.","I enjoy music. / We enjoyed the trip."],
+ ["explain","explains","explained","explained","explaining","explicar","ex-PLÉIN","Explicar algo a alguien: explain it to me.","Can you explain it again? / She explained the rules."],
+ ["fall","falls","fell","fallen","falling","caer","FÓL","Caer. También significa otoño (fall).","Be careful, don't fall. / The leaves fall in autumn."],
+ ["feed","feeds","fed","fed","feeding","dar de comer","FÍD","Dar de comer a personas o animales.","I feed the dog. / She fed the baby."],
+ ["fight","fights","fought","fought","fighting","pelear o luchar","FÁIT","Pelear físicamente o discutir. También luchar por algo.","The kids fight a lot. / They fought for their rights."],
+ ["finish","finishes","finished","finished","finishing","terminar","FÍ-nish","Acabar algo. Después va -ing: finish working.","Finish your homework. / We finished the report."],
+ ["fix","fixes","fixed","fixed","fixing","arreglar","FÍKS","Reparar algo roto o solucionar un problema.","Can you fix my phone? / They fixed the bug."],
+ ["fly","flies","flew","flown","flying","volar","FLÁI","Volar en avión o un pájaro; también pilotar.","We fly to Cancún tomorrow. / The bird flew away."],
+ ["follow","follows","followed","followed","following","seguir","FÁ-lou","Seguir a alguien o una instrucción. También seguir en redes.","Follow me. / She followed the instructions."],
+ ["forget","forgets","forgot","forgotten","forgetting","olvidar","for-GÉT","Olvidar algo o no acordarse de algo.","Don't forget your keys. / I forgot her name."],
+ ["forgive","forgives","forgave","forgiven","forgiving","perdonar","for-GÍV","Perdonar a alguien por un error.","I forgive you. / She forgave him."],
+ ["grow","grows","grew","grown","growing","crecer o cultivar","GROU","Crecer. También cultivar plantas.","Kids grow fast. / They grow corn."],
+ ["guess","guesses","guessed","guessed","guessing","adivinar o suponer","GÉS","Adivinar o suponer: I guess so (supongo que sí).","Guess the answer. / I guess you're right."],
+ ["happen","happens","happened","happened","happening","pasar o suceder","JÁ-pen","Suceder algo. Se usa mucho con what: What happened?","What happened? / It happens every day."],
+ ["hear","hears","heard","heard","hearing","oír","JÍR","Percibir un sonido sin poner atención. Para poner atención usa listen.","I can hear music. / Did you hear the news?"],
+ ["help","helps","helped","helped","helping","ayudar","JÉLP","Ayudar a alguien: help me, help with algo.","Can you help me? / She helped her mom."],
+ ["hide","hides","hid","hidden","hiding","esconder","JÁID","Esconder algo o esconderse.","Hide the gift! / They hid in the car."],
+ ["hit","hits","hit","hit","hitting","golpear","JÍT","Golpear algo o a alguien. También dar en el blanco.","Don't hit the ball too hard. / He hit the wall."],
+ ["hold","holds","held","held","holding","sostener","JOULD","Sostener algo con las manos. También mantener una reunión.","Hold my bag, please. / She held the baby."],
+ ["hope","hopes","hoped","hoped","hoping","esperar (desear)","JOUP","Desear que algo pase. Para esperar a alguien usa wait.","I hope you feel better. / We hoped for good news."],
+ ["hurt","hurts","hurt","hurt","hurting","lastimar o doler","JÉRT","Causar dolor o lastimar. También doler: my head hurts.","My head hurts. / He hurt his knee."],
+ ["introduce","introduces","introduced","introduced","introducing","presentar","in-tro-DÚS","Presentar a alguien o algo nuevo.","Let me introduce my friend. / She introduced the topic."],
+ ["invite","invites","invited","invited","inviting","invitar","in-VÁIT","Invitar a alguien a un evento: invite someone to dinner.","Can I invite you to dinner? / They invited us to the party."],
+ ["join","joins","joined","joined","joining","unirse o participar","YÓIN","Unirse a un grupo o a un lugar.","Join us for lunch. / She joined the team."],
+ ["jump","jumps","jumped","jumped","jumping","saltar","YÁMP","Saltar o brincar.","Jump high! / The kids jumped in the pool."],
+ ["keep","keeps","kept","kept","keeping","guardar o mantener","KÍP","Guardar algo o mantener un estado: keep calm (mantén la calma).","Keep the receipt. / She kept her promise."],
+ ["kill","kills","killed","killed","killing","matar","KÍL","Matar. En lenguaje cotidiano: it kills me (me mata de risa o de aburrimiento).","The frost killed the plants. / It kills me to wait."],
+ ["kiss","kisses","kissed","kissed","kissing","besar","KÍS","Dar un beso.","She kissed her son. / They kissed at the airport."],
+ ["knock","knocks","knocked","knocked","knocking","tocar (la puerta)","NÁK","Tocar una puerta. La k inicial no se pronuncia.","Please knock before you enter. / Someone knocked on the door."],
+ ["laugh","laughs","laughed","laughed","laughing","reír","LÁF","Reírse de algo o de alguien. Va con at: laugh at the joke.","He laughed at the joke. / Don't laugh!"],
+ ["lead","leads","led","led","leading","liderar o guiar","LÍD","Guiar a un grupo o llevar a un lugar. El pasado se pronuncia LÉD.","She leads the team. / The road leads to the beach."],
+ ["learn","learns","learned","learned","learning","aprender","LÉRN","Adquirir conocimiento o una habilidad. Usa learn to + verbo.","I learn English every day. / She learned to swim."],
+ ["leave","leaves","left","left","leaving","salir o dejar","LÍV","Irse de un lugar o dejar algo atrás.","I leave at six. / I left my phone at home."],
+ ["lend","lends","lent","lent","lending","prestar","LÉND","Dar algo prestado a alguien. Ojo: borrow es pedir prestado.","Can you lend me a pen? / She lent me her car."],
+ ["let","lets","let","let","letting","dejar o permitir","LÉT","Permitir algo: let me help you. Let's = vamos a.","Let me help you. / Let's go to the park."],
+ ["lift","lifts","lifted","lifted","lifting","levantar","LÍFT","Levantar algo pesado.","Lift the box carefully. / He lifted the child."],
+ ["listen","listens","listened","listened","listening","escuchar","LÍ-sen","Poner atención a un sonido. Va con to: listen to music.","Listen to me. / She listened to the radio."],
+ ["lock","locks","locked","locked","locking","cerrar con llave","LÁK","Cerrar con llave o seguro.","Lock the door. / I locked the car."],
+ ["look","looks","looked","looked","looking","mirar","LÚK","Mirar algo. Con at o for: look at, look for (buscar).","Look at this! / I'm looking for my keys."],
+ ["lose","loses","lost","lost","losing","perder","LÚS","Perder algo o un juego. Ojo: loose (suelto) se pronuncia LÚS también, pero se escribe distinto.","Don't lose your ticket. / We lost the game."],
+ ["love","loves","loved","loved","loving","amar o encantar","LÁV","Amar a alguien o encantar algo.","I love tacos. / They loved the movie."],
+ ["manage","manages","managed","managed","managing","administrar o lograr","MÁ-nidy","Administrar algo o lograr hacer algo con esfuerzo. Manejar un carro es drive.","She manages a team. / I managed to finish on time."],
+ ["marry","marries","married","married","marrying","casarse","MÁ-ri","Casarse con alguien. Va sin preposición: she married him.","They married in June. / She married a doctor."],
+ ["meet","meets","met","met","meeting","conocer o reunirse","MÍT","Conocer a alguien por primera vez o encontrarse con alguien.","Nice to meet you. / We met at school."],
+ ["miss","misses","missed","missed","missing","extrañar o perder (un evento)","MÍS","Extrañar a alguien. También perder un transporte o una cita.","I miss my family. / I missed the bus."],
+ ["mix","mixes","mixed","mixed","mixing","mezclar","MÍKS","Combinar ingredientes o cosas distintas.","Mix the eggs and flour. / She mixed the colors."],
+ ["move","moves","moved","moved","moving","mover o mudarse","MÚV","Mover algo o cambiarse de casa.","Please move your car. / We moved to Monterrey."],
+ ["notice","notices","noticed","noticed","noticing","notar o fijarse","NÓ-tis","Darse cuenta de algo.","I noticed a mistake. / Did you notice the change?"],
+ ["open","opens","opened","opened","opening","abrir","Ó-pen","Abrir algo. También decir que un lugar abre.","Open the window. / The store opens at ten."],
+ ["order","orders","ordered","ordered","ordering","pedir (comida) u ordenar","Ó-der","Pedir comida o un producto. También poner en orden.","I'd like to order a coffee. / They ordered pizza."],
+ ["paint","paints","painted","painted","painting","pintar","PÉINT","Pintar un cuadro, una pared o una casa.","I paint on weekends. / They painted the house blue."],
+ ["pass","passes","passed","passed","passing","pasar o aprobar","PÁS","Pasar a un lado de algo, o aprobar un examen.","Pass me the salt. / She passed the test."],
+ ["pay","pays","paid","paid","paying","pagar","PÉI","Pagar algo. Va con for: pay for lunch.","I'll pay the bill. / She paid in cash."],
+ ["pick","picks","picked","picked","picking","elegir o recoger","PÍK","Elegir algo. Con up: recoger a alguien o algo.","Pick a card. / I'll pick you up at five."],
+ ["plan","plans","planned","planned","planning","planear","PLÁN","Organizar algo para el futuro.","We plan to travel. / They planned the party."],
+ ["plant","plants","planted","planted","planting","sembrar o plantar","PLÁNT","Sembrar una planta o colocarla en la tierra.","We planted a tree. / She plants flowers in spring."],
+ ["pour","pours","poured","poured","pouring","servir o verter","PÓR","Verter un líquido, como servir café.","Pour me some water. / She poured the tea."],
+ ["prefer","prefers","preferred","preferred","preferring","preferir","pri-FÉR","Preferir una cosa a otra: prefer X to Y, o prefer + verbo + -ing.","I prefer tea to coffee. / She prefers walking."],
+ ["prepare","prepares","prepared","prepared","preparing","preparar","pri-PÉR","Preparar algo para un fin.","Prepare for the exam. / I prepared dinner."],
+ ["press","presses","pressed","pressed","pressing","presionar o apretar","PRÉS","Presionar un botón o algo con fuerza.","Press the button. / She pressed the bell."],
+ ["promise","promises","promised","promised","promising","prometer","PRÁ-mis","Hacer una promesa. Va con to + verbo.","I promise I'll call. / He promised to come."],
+ ["protect","protects","protected","protected","protecting","proteger","pro-TÉCT","Cuidar de algo o alguien de un daño.","Protect your data. / The law protects workers."],
+ ["pull","pulls","pulled","pulled","pulling","jalar","PÚL","Jalar algo hacia ti. Lo contrario es push.","Pull the door. / She pulled the box."],
+ ["push","pushes","pushed","pushed","pushing","empujar","PÚSH","Empujar algo lejos de ti.","Push the door. / He pushed the cart."],
+ ["quit","quits","quit","quit","quitting","renunciar o dejar","KUÍT","Dejar un trabajo, un hábito o una actividad.","I quit smoking. / She quit her job."],
+ ["rain","rains","rained","rained","raining","llover","RÉIN","Caer lluvia. Se usa con it: it rains.","It's raining now. / It rained all day."],
+ ["read","reads","read","read","reading","leer","RÍD","En presente se pronuncia RÍD. En pasado y participio se pronuncia RÉD.","I read every night. / She read the book."],
+ ["realize","realizes","realized","realized","realizing","darse cuenta","RÍ-a-láiz","Entender algo de repente.","I realized my mistake. / She realized the truth."],
+ ["receive","receives","received","received","receiving","recibir","ri-SÍV","Recibir algo.","I received your email. / We received a gift."],
+ ["reach","reaches","reached","reached","reaching","alcanzar o llegar a","RÍCH","Alcanzar algo o llegar a un punto. También contactar a alguien.","I can't reach the shelf. / Reach me at home."],
+ ["relax","relaxes","relaxed","relaxed","relaxing","relajarse","ri-LÁKS","Descansar y calmarse.","Relax and breathe. / We relaxed at the beach."],
+ ["remember","remembers","remembered","remembered","remembering","recordar","ri-MÉM-ber","Acordarse de algo o de alguien.","I remember you. / She remembered the date."],
+ ["rent","rents","rented","rented","renting","rentar","RÉNT","Pagar por usar algo que no es tuyo.","We rent an apartment. / They rented a car."],
+ ["repeat","repeats","repeated","repeated","repeating","repetir","ri-PÍT","Decir o hacer algo otra vez.","Can you repeat that? / She repeated the word."],
+ ["rest","rests","rested","rested","resting","descansar","RÉST","Descansar y no hacer esfuerzo.","Rest for a while. / He rested after lunch."],
+ ["return","returns","returned","returned","returning","regresar o devolver","ri-TÉRN","Regresar a un lugar o devolver algo.","I return home at six. / Please return the book."],
+ ["ride","rides","rode","ridden","riding","montar (bici, caballo o moto)","RÁID","Montar en bici, moto o caballo. Con carro se usa drive.","I ride my bike. / She rode a horse."],
+ ["ring","rings","rang","rung","ringing","sonar (timbre o teléfono)","RÍNG","Sonar un timbre o un teléfono.","The phone is ringing. / The bell rang."],
+ ["rise","rises","rose","risen","rising","subir o elevarse","RÁIS","Subir de nivel o aumentar: prices rise.","The sun rises at six. / Prices rose."],
+ ["rob","robs","robbed","robbed","robbing","robar (a una persona o lugar)","RÁB","Robar algo a una persona o a un lugar. Para cosas se usa steal.","They robbed the bank. / Someone robbed me."],
+ ["run","runs","ran","run","running","correr","RÁN","Correr. También dirigir un negocio: run a shop.","I run every morning. / She ran a shop."],
+ ["save","saves","saved","saved","saving","guardar o ahorrar","SÉIV","Guardar dinero, archivos o tiempo.","Save the file. / I save money every month."],
+ ["say","says","said","said","saying","decir","SÉI","Decir algo. Recuerda: say va con algo; tell va con alguien.","Say hello! / She said she was tired."],
+ ["scream","screams","screamed","screamed","screaming","gritar de miedo","SKRÍM","Gritar muy fuerte por miedo o emoción.","Don't scream! / The kids screamed with joy."],
+ ["search","searches","searched","searched","searching","buscar","SÉRCH","Buscar en un lugar o en internet. Va con for o through.","I searched the web. / She searched the room."],
+ ["seem","seems","seemed","seemed","seeming","parecer","SÍM","Dar la impresión de algo. Va con to + verbo o like.","You seem tired. / It seemed easy."],
+ ["sell","sells","sold","sold","selling","vender","SÉL","Vender algo a alguien.","I sell tacos. / They sold their house."],
+ ["send","sends","sent","sent","sending","mandar o enviar","SÉND","Enviar algo a alguien: send a message.","Send me the file. / She sent a message."],
+ ["serve","serves","served","served","serving","servir","SÉRV","Servir comida o atender a clientes.","Serve the soup. / He served us dinner."],
+ ["set","sets","set","set","setting","poner o fijar","SÉT","Colocar algo en un lugar. También fijar una hora.","Set the table. / I set the alarm."],
+ ["shake","shakes","shook","shaken","shaking","sacudir o agitar","SHÉIK","Mover algo de un lado a otro. También dar la mano: shake hands.","Shake the bottle. / She shook my hand."],
+ ["share","shares","shared","shared","sharing","compartir","SHÉR","Dar una parte de algo a otros.","Share your food. / We shared the room."],
+ ["shine","shines","shone","shone","shining","brillar","SHÁIN","Dar luz o destacar.","The sun shines. / The moon shone."],
+ ["shop","shops","shopped","shopped","shopping","ir de compras","SHÁP","Ir de compras a una tienda o al mercado.","I shop on Sundays. / She shopped for shoes."],
+ ["shout","shouts","shouted","shouted","shouting","gritar","SHÁUT","Hablar muy fuerte para que te escuchen.","Don't shout! / He shouted my name."],
+ ["show","shows","showed","shown","showing","mostrar","SHÓU","Enseñar algo a alguien: show me.","Show me your photo. / She showed us the way."],
+ ["shut","shuts","shut","shut","shutting","cerrar (puerta o ventana)","SHÁT","Cerrar algo que se abre, como una puerta o una ventana.","Shut the window. / He shut the book."],
+ ["sing","sings","sang","sung","singing","cantar","SÍNG","Cantar una canción.","I sing in the shower. / She sang a song."],
+ ["sit","sits","sat","sat","sitting","sentarse","SÍT","Sentarse o estar sentado en una silla.","Sit down, please. / They sat by the window."],
+ ["sleep","sleeps","slept","slept","sleeping","dormir","SLÍP","Dormir.","I sleep eight hours. / She slept well."],
+ ["smile","smiles","smiled","smiled","smiling","sonreír","SMÁIL","Sonreír.","Smile! / He smiled at me."],
+ ["spend","spends","spent","spent","spending","gastar o pasar (tiempo)","SPÉND","Gastar dinero o pasar tiempo en algo.","I spend a lot on food. / We spent a week in Oaxaca."],
+ ["spill","spills","spilled","spilled","spilling","derramar","SPÍL","Derramar un líquido sin querer.","Don't spill the milk. / I spilled my coffee."],
+ ["split","splits","split","split","splitting","dividir","SPLÍT","Partir algo en partes.","Split the bill. / They split the cake."],
+ ["stand","stands","stood","stood","standing","estar de pie o soportar","STÁND","Estar de pie. También soportar: I can't stand it.","Stand up, please. / She stood at the door."],
+ ["start","starts","started","started","starting","empezar","STÁRT","Empezar algo. Es parecido a begin.","Let's start now. / The movie started at eight."],
+ ["stay","stays","stayed","stayed","staying","quedarse u hospedarse","STÉI","Quedarse en un lugar. También hospedarse en un hotel.","Stay here. / We stayed at a hotel."],
+ ["steal","steals","stole","stolen","stealing","robar (cosas)","STÍL","Tomar algo ajeno sin permiso.","Someone stole my bag. / He stole a car."],
+ ["stop","stops","stopped","stopped","stopping","parar o dejar de","STÁP","Detener algo. Con -ing significa dejar de hacer algo.","Stop talking! / I stopped smoking."],
+ ["suggest","suggests","suggested","suggested","suggesting","sugerir","sa-YÉST","Proponer una idea o una opción.","I suggest a walk. / She suggested going out."],
+ ["swim","swims","swam","swum","swimming","nadar","SUÍM","Nadar en agua.","I swim on Saturdays. / They swam in the lake."],
+ ["talk","talks","talked","talked","talking","hablar (conversar)","TÓK","Conversar con alguien. Va con to o with.","Let's talk later. / She talked to her boss."],
+ ["teach","teaches","taught","taught","teaching","enseñar","TÍCH","Enseñar un tema o una habilidad.","I teach English. / She taught me to cook."],
+ ["thank","thanks","thanked","thanked","thanking","agradecer","ZÁNK","Dar las gracias a alguien.","Thank you for the gift. / I thanked him."],
+ ["throw","throws","threw","thrown","throwing","tirar o lanzar","ZRÓ","Lanzar algo al aire o a otra persona.","Throw me the ball. / She threw away the trash."],
+ ["touch","touches","touched","touched","touching","tocar","TÁCH","Poner la mano sobre algo o alguien.","Don't touch that! / He touched my arm."],
+ ["translate","translates","translated","translated","translating","traducir","trans-LÉIT","Pasar un texto a otro idioma.","Can you translate this? / I translated the email."],
+ ["travel","travels","traveled","traveled","traveling","viajar","TRÁ-vel","Viajar a otros lugares. En inglés británico se escribe travelled.","I travel a lot. / We traveled to Peru."],
+ ["trust","trusts","trusted","trusted","trusting","confiar","TRÁST","Creer en alguien o algo y sentirse seguro con ello.","I trust you. / She trusted her friend."],
+ ["turn","turns","turned","turned","turning","girar o convertirse","TÉRN","Girar. Con into significa convertirse en algo.","Turn left. / The leaves turned red."],
+ ["understand","understands","understood","understood","understanding","entender","an-der-STÁND","Comprender algo o a alguien.","I understand you. / She understood the lesson."],
+ ["visit","visits","visited","visited","visiting","visitar","VÍ-sit","Ir a ver un lugar o a una persona.","I visit my grandma. / We visited the museum."],
+ ["wait","waits","waited","waited","waiting","esperar","UÉIT","Esperar a que algo pase. Va con for: wait for the bus.","Wait for me! / We waited an hour."],
+ ["wake","wakes","woke","woken","waking","despertar","UÉIK","Despertarse o despertar a alguien. Con up se usa más.","Wake up at seven. / She woke the kids."],
+ ["wash","washes","washed","washed","washing","lavar","UÁSH","Lavar algo o lavarse.","Wash your hands. / I washed the car."],
+ ["wear","wears","wore","worn","wearing","llevar puesto","UÉR","Llevar puesta una prenda o un accesorio.","She wears glasses. / He wore a suit."],
+ ["win","wins","won","won","winning","ganar","UÍN","Ganar una competencia o un premio.","We won the game. / She wins every race."],
+ ["wish","wishes","wished","wished","wishing","desear","UÍSH","Desear algo que no pasa o no tienes. I wish + pasado = deseo.","I wish I had more time. / She wished him luck."],
+ ["withdraw","withdraws","withdrew","withdrawn","withdrawing","retirar (dinero)","uiz-DRÓ","Sacar dinero de una cuenta del banco.","I want to withdraw cash. / She withdrew her money."],
+ ["wipe","wipes","wiped","wiped","wiping","limpiar frotando","UÁIP","Limpiar una superficie frotando.","Wipe the table. / He wiped his hands."],
+ ["wonder","wonders","wondered","wondered","wondering","preguntarse","UÁN-der","Preguntarse algo en la mente. Es menos directo que ask.","I wonder why. / She wondered about it."],
+ ["worry","worries","worried","worried","worrying","preocuparse","UÉ-ri","Sentir preocupación por algo. Va con about.","Don't worry! / I worry about you."],
+ ["write","writes","wrote","written","writing","escribir","RÁIT","Escribir algo en papel o en una pantalla.","Write your name. / She wrote a letter."],
+ ["yell","yells","yelled","yelled","yelling","gritar (enojado)","YÉL","Gritar enojado o para llamar la atención.","Don't yell at me. / He yelled for help."]
+);
+
+/* ---- js/data/verbos-meta.js ---- */
+/* Datos visuales y de pronunciación de cada verbo, por base.
+   e: emoji que sirve de imagen · t: R (regular) o I (irregular)
+   p: pronunciación MX de [3ª persona, pasado, participio, -ing]
+   s: escena que ayuda a imaginar el verbo (la "imagen mental") */
+const VERB_META = {
+ be:{e:"🧍",t:"I",p:["IS","UÓS / UÉR","BIN","BÍ-in"],s:"Una persona de pie, mostrando quién es o dónde está."},
+ have:{e:"🎒",t:"I",p:["JAS","JAD","JAD","JÁ-vin"],s:"Una mochila llena de cosas que tienes."},
+ do:{e:"🧹",t:"I",p:["DÁS","DID","DÁN","DÚ-in"],s:"Alguien barriendo el piso."},
+ go:{e:"🚶",t:"I",p:["GOUS","UÉNT","GÓN","GÓ-in"],s:"Una persona caminando hacia la puerta."},
+ come:{e:"🙋",t:"I",p:["KÁMS","KÉIM","KÁM","KÁ-min"],s:"Alguien que levanta la mano para acercarse."},
+ want:{e:"🙏",t:"R",p:["UÁNTS","UÁN-tid","UÁN-tid","UÁN-tin"],s:"Una persona con las manos juntas pidiendo algo."},
+ like:{e:"👍",t:"R",p:["LÁIKS","LÁIKT","LÁIKT","LÁI-kin"],s:"Un pulgar arriba."},
+ eat:{e:"🍽️",t:"I",p:["ÍTS","ÁT","ÍT-en","Í-tin"],s:"Un plato de comida frente a una persona."},
+ drink:{e:"🥤",t:"I",p:["DRÍNKS","DRÁNK","DRÓNK","DRÍN-kin"],s:"Un vaso con popote y agua."},
+ see:{e:"👀",t:"I",p:["SÍS","SÓ","SÍN","SÍ-in"],s:"Unos ojos mirando un paisaje."},
+ know:{e:"🧠",t:"I",p:["NÓUS","NIÚ","NÓN","NÓ-in"],s:"Un cerebro con un foco encendido."},
+ think:{e:"💭",t:"I",p:["ZÍNKS","ZÓT","ZÓT","ZÍN-kin"],s:"Una burbuja de pensamiento sobre una cabeza."},
+ make:{e:"🛠️",t:"I",p:["MÉIKS","MÉID","MÉID","MÉI-kin"],s:"Una mesa de madera que se construye."},
+ take:{e:"✋",t:"I",p:["TÉIKS","TÚK","TÉI-ken","TÉI-kin"],s:"Una mano tomando un libro de la mesa."},
+ get:{e:"📦",t:"I",p:["GÉTS","GÓT","GÓT","GÉ-tin"],s:"Una persona recibiendo un paquete."},
+ work:{e:"💼",t:"R",p:["UÖRKS","UÖRKT","UÖRKT","UÖR-kin"],s:"Una persona frente a su laptop en la oficina."},
+ live:{e:"🏠",t:"R",p:["LÍVS","LÍVD","LÍVD","LÍ-vin"],s:"Una casa con una familia adentro."},
+ study:{e:"📚",t:"R",p:["STÓ-dis","STÓ-did","STÓ-did","STÓ-din"],s:"Alguien con libros abiertos sobre una mesa."},
+ speak:{e:"🗣️",t:"I",p:["SPÍKS","SPOK","SPÓ-ken","SPÍ-kin"],s:"Una persona con una burbuja de diálogo."},
+ play:{e:"🎮",t:"R",p:["PLÉIS","PLÉID","PLÉID","PLÉI-in"],s:"Un control de videojuego en las manos."},
+ buy:{e:"🛒",t:"I",p:["BÁIS","BÓT","BÓT","BÁI-in"],s:"Un carrito de compras lleno de productos."},
+ find:{e:"🔎",t:"I",p:["FÁINDS","FAUND","FAUND","FÁIN-din"],s:"Una lupa sobre una llave perdida."},
+ give:{e:"🎁",t:"I",p:["GUÍVS","GUEIV","GUÍV-en","GÍ-vin"],s:"Una persona entregando un regalo."},
+ tell:{e:"📢",t:"I",p:["TÉLS","TOLD","TOLD","TÉ-lin"],s:"Una persona con megáfono contando una historia."},
+ put:{e:"📍",t:"I",p:["PÚTS","PÚT","PÚT","PÚ-tin"],s:"Un libro colocado sobre la mesa."},
+ try:{e:"🧪",t:"R",p:["TRÁIS","TRÁID","TRÁID","TRÁI-in"],s:"Un científico probando una mezcla en un tubo."},
+ feel:{e:"❤️",t:"I",p:["FÍIS","FÉLT","FÉLT","FÍ-lin"],s:"Una mano sobre el corazón."},
+ need:{e:"🆘",t:"R",p:["NÍDS","NÍ-did","NÍ-did","NÍ-din"],s:"Una persona pidiendo ayuda con un letrero."},
+ call:{e:"📞",t:"R",p:["KÓLS","KÓLD","KÓLD","KÓ-lin"],s:"Un teléfono sonando en la mano."},
+ use:{e:"🧰",t:"R",p:["YÚ-sis","YÚST","YÚST","YÚ-sin"],s:"Una caja de herramientas abierta."},
+
+ agree:{e:"🤝",t:"R",p:["a-GRÍS","a-GRÍD","a-GRÍD","a-GRÍ-in"],s:"Dos personas dándose la mano porque están de acuerdo."},
+ answer:{e:"💬",t:"R",p:["ÁN-sers","ÁN-serd","ÁN-serd","ÁN-se-rin"],s:"Un teléfono que suena y alguien responde."},
+ arrive:{e:"🚉",t:"R",p:["a-RÁIVS","a-RÁIVD","a-RÁIVD","a-RÁI-vin"],s:"Una persona bajando de un tren en la estación."},
+ ask:{e:"🙋‍♀️",t:"R",p:["ÁSKS","ÁSKT","ÁSKT","ÁS-kin"],s:"Una mano levantada en un salón de clases."},
+ begin:{e:"🏁",t:"I",p:["bi-GÍNS","bi-GÁN","bi-GÁN","bi-GÍ-nin"],s:"Una bandera que da la salida de una carrera."},
+ bring:{e:"🎒",t:"I",p:["BRINGS","BRÓT","BRÓT","BRÍ-nin"],s:"Una persona llevando una bolsa a un amigo."},
+ build:{e:"🧱",t:"I",p:["BÍLDS","BÍLT","BÍLT","BÍL-din"],s:"Un albañil levantando una pared de ladrillos."},
+ break:{e:"💔",t:"I",p:["BREIKS","BROUK","BRÓU-ken","BREI-kin"],s:"Un vaso que cae y se rompe en pedazos."},
+ become:{e:"🦋",t:"I",p:["bi-KÁMS","bi-KÉIM","bi-KÁM","bi-KÁ-min"],s:"Una oruga que se transforma en mariposa."},
+ borrow:{e:"📖",t:"R",p:["BÓ-rouz","BÓ-roud","BÓ-roud","BÓ-rou-in"],s:"Una persona que recibe un libro prestado."},
+ catch:{e:"🤾",t:"I",p:["KÁ-ches","KÓT","KÓT","KÁ-chin"],s:"Una persona atrapando una pelota en el aire."},
+ change:{e:"🔄",t:"R",p:["CHÉIN-dyis","CHÉIN-dyd","CHÉIN-dyd","CHÉIN-dyin"],s:"Una persona cambiando de ropa en un probador."},
+ choose:{e:"🍬",t:"I",p:["CHÚ-ses","CHÓUS","CHÓU-sen","CHÚ-sin"],s:"Una mano eligiendo entre tres caramelos."},
+ clean:{e:"🧽",t:"R",p:["KLÍNS","KLÍND","KLÍND","KLÍ-nin"],s:"Una persona con trapo limpiando un espejo."},
+ close:{e:"🚪",t:"R",p:["KLÓU-ses","KLÓUZD","KLÓUZD","KLÓU-sin"],s:"Una puerta que se cierra despacio."},
+ cook:{e:"🍳",t:"R",p:["KÚKS","KÚKT","KÚKT","KÚ-kin"],s:"Una persona revolviendo una olla en la estufa."},
+ cry:{e:"😢",t:"R",p:["KRÁIS","KRÁID","KRÁID","KRÁI-in"],s:"Una cara con lágrimas."},
+ cut:{e:"✂️",t:"I",p:["KÁTS","KÁT","KÁT","KÁ-tin"],s:"Unas tijeras cortando un papel."},
+ dance:{e:"💃",t:"R",p:["DÁN-ses","DÁNST","DÁNST","DÁN-sin"],s:"Personas bailando al ritmo de la música."},
+ decide:{e:"🤔",t:"R",p:["di-SÁIDS","di-SÁI-did","di-SÁI-did","di-SÁI-din"],s:"Una persona frente a dos caminos, eligiendo."},
+ draw:{e:"✏️",t:"I",p:["DRÓS","DRÚ","DRÓN","DRÓ-in"],s:"Una persona dibujando una casa con lápiz."},
+ dream:{e:"💤",t:"R",p:["DRÍMS","DRÍMD","DRÍMD","DRÍ-min"],s:"Una persona dormida con nubes de sueños arriba."},
+ drive:{e:"🚗",t:"I",p:["DRÁIVS","DRÓUV","DRÍ-ven","DRÁI-vin"],s:"Una persona manejando un carro por la calle."},
+ drop:{e:"📱",t:"R",p:["DRÁPS","DRÁPT","DRÁPT","DRÁ-pin"],s:"Un celular que se cae al suelo."},
+ enjoy:{e:"🍦",t:"R",p:["en-YÓIS","en-YÓID","en-YÓID","en-YÓI-in"],s:"Una persona sonriendo al comer un helado."},
+ explain:{e:"👩‍🏫",t:"R",p:["ex-PLÉINS","ex-PLÉIND","ex-PLÉIND","ex-PLÉI-nin"],s:"Una maestra señalando un pizarrón."},
+ fall:{e:"🍂",t:"I",p:["FÓLS","FÉL","FÓLN","FÓ-lin"],s:"Hojas que caen de un árbol en otoño."},
+ feed:{e:"🐶",t:"I",p:["FÍDS","FÉD","FÉD","FÍ-din"],s:"Una persona dando comida a un perro."},
+ fight:{e:"🥊",t:"I",p:["FÁITS","FÓT","FÓT","FÁI-tin"],s:"Dos personas peleando en un ring."},
+ finish:{e:"🏅",t:"R",p:["FÍ-nishes","FÍ-nisht","FÍ-nisht","FÍ-ni-shin"],s:"Un corredor cruzando la meta."},
+ fix:{e:"🔧",t:"R",p:["FÍK-ses","FÍKST","FÍKST","FÍK-sin"],s:"Una persona reparando un celular con desarmador."},
+ fly:{e:"✈️",t:"I",p:["FLÁIS","FLÚ","FLÓN","FLÁI-in"],s:"Un avión despegando hacia el cielo."},
+ follow:{e:"👣",t:"R",p:["FÁ-lous","FÁ-loud","FÁ-loud","FÁ-lo-in"],s:"Una persona caminando detrás de otra."},
+ forget:{e:"🤷",t:"I",p:["for-GÉTS","for-GÓT","for-GÓTN","for-GÉ-tin"],s:"Una persona con un signo de interrogación en la cabeza."},
+ forgive:{e:"🕊️",t:"I",p:["for-GÍVS","for-GÉIV","for-GÍ-ven","for-GÍ-vin"],s:"Dos personas que se dan la mano tras una pelea."},
+ grow:{e:"🌱",t:"I",p:["GROUS","GRÚ","GRÓN","GRÓ-in"],s:"Una planta que crece en una maceta."},
+ guess:{e:"❓",t:"R",p:["GÉ-ses","GÉST","GÉST","GÉ-sin"],s:"Una persona pensando con un signo de pregunta."},
+ happen:{e:"🎉",t:"R",p:["JÁ-pens","JÁ-pend","JÁ-pend","JÁ-pe-nin"],s:"Una fiesta sorpresa con confeti."},
+ hear:{e:"👂",t:"I",p:["JÍRS","JÉRD","JÉRD","JÍ-rin"],s:"Una persona con la mano en la oreja escuchando."},
+ help:{e:"🤲",t:"R",p:["JÉLPS","JÉLPT","JÉLPT","JÉL-pin"],s:"Una persona tendiendo la mano a alguien que se cayó."},
+ hide:{e:"🙈",t:"I",p:["JÁIDS","JÍD","JÍ-den","JÁI-din"],s:"Un niño escondido detrás de una cortina."},
+ hit:{e:"🏏",t:"I",p:["JÍTS","JÍT","JÍT","JÍ-tin"],s:"Un bate que golpea una pelota."},
+ hold:{e:"☕",t:"I",p:["JOULDS","JÉLD","JÉLD","JÓUL-din"],s:"Una persona sosteniendo una taza caliente."},
+ hope:{e:"🌠",t:"R",p:["JOUPS","JOUPT","JOUPT","JOU-pin"],s:"Una persona mirando una estrella fugaz."},
+ hurt:{e:"🤕",t:"I",p:["JÉRTS","JÉRT","JÉRT","JÉR-tin"],s:"Una persona con la mano en la rodilla lastimada."},
+ introduce:{e:"🤝",t:"R",p:["in-tro-DÚ-ses","in-tro-DÚST","in-tro-DÚST","in-tro-DÚ-sin"],s:"Dos personas presentándose con un saludo."},
+ invite:{e:"💌",t:"R",p:["in-VÁI-ts","in-VÁI-tid","in-VÁI-tid","in-VÁI-tin"],s:"Una tarjeta de invitación con moño."},
+ join:{e:"🫂",t:"R",p:["YÓINS","YÓIND","YÓIND","YÓI-nin"],s:"Una persona que entra a un círculo de amigos."},
+ jump:{e:"🤸",t:"R",p:["YÁMPS","YÁMPT","YÁMPT","YÁM-pin"],s:"Una persona saltando sobre un charco."},
+ keep:{e:"🔑",t:"I",p:["KÍPS","KÉPT","KÉPT","KÍ-pin"],s:"Una persona guardando una llave en el bolsillo."},
+ kill:{e:"🥀",t:"R",p:["KÍLS","KÍLD","KÍLD","KÍ-lin"],s:"Una planta marchita en su maceta."},
+ kiss:{e:"💋",t:"R",p:["KÍ-ses","KÍST","KÍST","KÍ-sin"],s:"Dos personas que se dan un beso."},
+ knock:{e:"🚪",t:"R",p:["NÁKS","NÁKT","NÁKT","NÁ-kin"],s:"Una mano tocando una puerta."},
+ laugh:{e:"😂",t:"R",p:["LÁFS","LÁFT","LÁFT","LÁ-fin"],s:"Una persona riéndose a carcajadas."},
+ lead:{e:"🧭",t:"I",p:["LÍDS","LÉD","LÉD","LÍ-din"],s:"Una persona al frente de un grupo que camina."},
+ learn:{e:"💡",t:"R",p:["LÉRNS","LÉRND","LÉRND","LÉR-nin"],s:"Un estudiante con un foco encendido sobre la cabeza."},
+ leave:{e:"🧳",t:"I",p:["LÍVS","LÉFT","LÉFT","LÍ-vin"],s:"Una persona saliendo por la puerta con maleta."},
+ lend:{e:"📗",t:"I",p:["LÉNDS","LÉNT","LÉNT","LÉN-din"],s:"Una persona que da un libro a un amigo."},
+ let:{e:"🚪",t:"I",p:["LÉTS","LÉT","LÉT","LÉ-tin"],s:"Una puerta abierta que deja pasar a alguien."},
+ lift:{e:"🏋️",t:"R",p:["LÍFTS","LÍF-tid","LÍF-tid","LÍF-tin"],s:"Una persona levantando una caja pesada."},
+ listen:{e:"🎧",t:"R",p:["LÍ-sens","LÍ-send","LÍ-send","LÍ-se-nin"],s:"Una persona con audífonos escuchando música."},
+ lock:{e:"🔒",t:"R",p:["LÁKS","LÁKT","LÁKT","LÁ-kin"],s:"Un candado cerrado con llave."},
+ look:{e:"🔍",t:"R",p:["LÚKS","LÚKT","LÚKT","LÚ-kin"],s:"Unos ojos con una lupa mirando algo."},
+ lose:{e:"🥈",t:"I",p:["LÚ-ses","LÁST","LÁST","LÚ-sin"],s:"Una persona que pierde una competencia y recibe medalla de plata."},
+ love:{e:"❤️",t:"R",p:["LÁVS","LÁVD","LÁVD","LÁ-vin"],s:"Un corazón rojo grande."},
+ manage:{e:"📋",t:"R",p:["MÁ-nidis","MÁ-nidyd","MÁ-nidyd","MÁ-ni-yin"],s:"Una persona organizando tareas en un pizarrón."},
+ marry:{e:"💍",t:"R",p:["MÁ-ris","MÁ-rid","MÁ-rid","MÁ-ri-in"],s:"Dos personas con anillos de boda."},
+ meet:{e:"🤜",t:"I",p:["MÍTS","MÉT","MÉT","MÍ-tin"],s:"Dos personas que se dan la mano por primera vez."},
+ miss:{e:"🖼️",t:"R",p:["MÍ-ses","MÍST","MÍST","MÍ-sin"],s:"Una persona que mira la foto de un amigo lejano."},
+ mix:{e:"🥣",t:"R",p:["MÍK-ses","MÍKST","MÍKST","MÍK-sin"],s:"Un tazón con huevos y harina mezclados."},
+ move:{e:"📦",t:"R",p:["MÚVS","MÚVD","MÚVD","MÚ-vin"],s:"Cajas de mudanza subidas a un camión."},
+ notice:{e:"🔬",t:"R",p:["NÓ-tises","NÓ-tist","NÓ-tist","NÓ-ti-sin"],s:"Una lupa que descubre un detalle pequeño."},
+ open:{e:"🪟",t:"R",p:["Ó-pens","Ó-pend","Ó-pend","Ó-pe-nin"],s:"Una ventana que se abre de par en par."},
+ order:{e:"🧾",t:"R",p:["Ó-ders","Ó-derd","Ó-derd","Ó-de-rin"],s:"Una persona señalando el menú del restaurante."},
+ paint:{e:"🎨",t:"R",p:["PÉINTS","PÉIN-tid","PÉIN-tid","PÉIN-tin"],s:"Una brocha pintando una pared de azul."},
+ pass:{e:"🤲",t:"R",p:["PÁ-ses","PÁST","PÁST","PÁ-sin"],s:"Una persona que pasa un vaso a otra."},
+ pay:{e:"💵",t:"I",p:["PÉIS","PÉID","PÉID","PÉI-in"],s:"Una persona entregando billetes en la caja."},
+ pick:{e:"🍎",t:"R",p:["PÍKS","PÍKT","PÍKT","PÍ-kin"],s:"Una mano escogiendo una manzana."},
+ plan:{e:"🗓️",t:"R",p:["PLÁNS","PLÁND","PLÁND","PLÁ-nin"],s:"Un calendario con planes marcados."},
+ plant:{e:"🌷",t:"R",p:["PLÁNTS","PLÁN-tid","PLÁN-tid","PLÁN-tin"],s:"Una persona sembrando una planta en la tierra."},
+ pour:{e:"🫖",t:"R",p:["PÓRS","PÓRD","PÓRD","PÓ-rin"],s:"Una persona sirviendo té en una taza."},
+ prefer:{e:"⚖️",t:"R",p:["pri-FÉRS","pri-FÉRD","pri-FÉRD","pri-FÉ-rin"],s:"Una persona que elige té en vez de café."},
+ prepare:{e:"📝",t:"R",p:["pri-PÉRS","pri-PÉRD","pri-PÉRD","pri-PÉ-rin"],s:"Una persona revisando una lista antes de un viaje."},
+ press:{e:"🛎️",t:"R",p:["PRÉ-ses","PRÉST","PRÉST","PRÉ-sin"],s:"Un dedo presionando un timbre."},
+ promise:{e:"🤙",t:"R",p:["PRÁ-mis","PRÁ-mist","PRÁ-mist","PRÁ-mi-sin"],s:"Dos meñiques entrelazados como promesa."},
+ protect:{e:"🛡️",t:"R",p:["pro-TÉCTS","pro-TÉC-tid","pro-TÉC-tid","pro-TÉC-tin"],s:"Un escudo que cubre a una persona."},
+ pull:{e:"🚪",t:"R",p:["PÚLS","PÚLD","PÚLD","PÚ-lin"],s:"Una persona jalando una puerta hacia sí."},
+ push:{e:"🛒",t:"R",p:["PÚ-shis","PÚSHT","PÚSHT","PÚ-shin"],s:"Una persona empujando un carrito de súper."},
+ quit:{e:"🚭",t:"I",p:["KUÍTS","KUÍT","KUÍT","KUÍ-tin"],s:"Un cigarro roto y un letrero de no fumar."},
+ rain:{e:"🌧️",t:"R",p:["RÉINS","RÉIND","RÉIND","RÉI-nin"],s:"Nubes que sueltan gotas de lluvia."},
+ read:{e:"📖",t:"I",p:["RÍDS","RÉD","RÉD","RÍ-din"],s:"Una persona leyendo un libro en una silla."},
+ realize:{e:"💡",t:"R",p:["RÍ-a-LÁI-ses","RÍ-a-LÁIZD","RÍ-a-LÁIZD","RÍ-a-LÁI-zin"],s:"Un foco que se enciende de golpe sobre la cabeza."},
+ receive:{e:"📨",t:"R",p:["ri-SÍVS","ri-SÍVD","ri-SÍVD","ri-SÍ-vin"],s:"Una persona que recibe un sobre con carta."},
+ reach:{e:"🍊",t:"R",p:["RÍ-ches","RÍCHT","RÍCHT","RÍ-chin"],s:"Una mano que se estira para alcanzar una fruta."},
+ relax:{e:"🏖️",t:"R",p:["ri-LÁKS","ri-LÁKST","ri-LÁKST","ri-LÁ-kin"],s:"Una persona en una hamaca con los ojos cerrados."},
+ remember:{e:"🧩",t:"R",p:["ri-MÉM-bers","ri-MÉM-berd","ri-MÉM-berd","ri-MÉM-be-rin"],s:"Una cabeza con una foto guardada adentro."},
+ rent:{e:"🔑",t:"R",p:["RÉNTS","RÉN-tid","RÉN-tid","RÉN-tin"],s:"Una llave de departamento que se entrega."},
+ repeat:{e:"🔁",t:"R",p:["ri-PÍTS","ri-PÍ-tid","ri-PÍ-tid","ri-PÍ-tin"],s:"Una flecha circular que vuelve a empezar."},
+ rest:{e:"🛌",t:"R",p:["RÉSTS","RÉS-tid","RÉS-tid","RÉS-tin"],s:"Una persona en la cama descansando."},
+ return:{e:"↩️",t:"R",p:["ri-TÉRNS","ri-TÉRND","ri-TÉRND","ri-TÉR-nin"],s:"Una flecha que regresa a su punto de origen."},
+ ride:{e:"🚴",t:"I",p:["RÁIDS","RÓUD","RÍ-den","RÁI-din"],s:"Una persona montando su bicicleta."},
+ ring:{e:"🔔",t:"I",p:["RÍNGS","RÁNG","RÁNG","RÍ-nin"],s:"Un teléfono con ondas de sonido alrededor."},
+ rise:{e:"🌅",t:"I",p:["RÁI-ses","RÓUS","RÍ-sen","RÁI-sin"],s:"El sol saliendo sobre las montañas."},
+ rob:{e:"🦹",t:"R",p:["RÁBS","RÁBD","RÁBD","RÁ-bin"],s:"Una persona con capucha que toma una bolsa ajena."},
+ run:{e:"🏃",t:"I",p:["RÁNS","RÁN","RÁN","RÁ-nin"],s:"Una persona corriendo en el parque."},
+ save:{e:"🐷",t:"R",p:["SÉIVS","SÉIVD","SÉIVD","SÉI-vin"],s:"Una alcancía con monedas adentro."},
+ say:{e:"🗨️",t:"I",p:["SÉIS","SÉD","SÉD","SÉI-in"],s:"Una burbuja de diálogo con palabras."},
+ scream:{e:"😱",t:"R",p:["SKRÍMS","SKRÍMD","SKRÍMD","SKRÍ-min"],s:"Una persona con la boca muy abierta gritando."},
+ search:{e:"🔎",t:"R",p:["SÉR-ches","SÉRCHT","SÉRCHT","SÉR-chin"],s:"Una lupa revisando un cajón con cosas."},
+ seem:{e:"🤨",t:"R",p:["SÍMS","SÍMD","SÍMD","SÍ-min"],s:"Una persona con cara pensativa."},
+ sell:{e:"🏷️",t:"I",p:["SÉLS","SÓLD","SÓLD","SÉ-lin"],s:"Un puesto con letrero de precio y mercancía."},
+ send:{e:"📤",t:"I",p:["SÉNDS","SÉNT","SÉNT","SÉN-din"],s:"Un sobre que vuela hacia otra persona."},
+ serve:{e:"🍲",t:"R",p:["SÉRVS","SÉRVD","SÉRVD","SÉR-vin"],s:"Una persona sirviendo sopa en un plato."},
+ set:{e:"🍽️",t:"I",p:["SÉTS","SÉT","SÉT","SÉ-tin"],s:"Una mesa puesta con platos y cubiertos."},
+ shake:{e:"🤝",t:"I",p:["SHÉIKS","SHÚK","SHÉI-ken","SHÉI-kin"],s:"Dos personas que se dan la mano con fuerza."},
+ share:{e:"🍰",t:"R",p:["SHÉRS","SHÉRD","SHÉRD","SHÉ-rin"],s:"Una persona que da una rebanada de pastel."},
+ shine:{e:"☀️",t:"I",p:["SHÁINS","SHÓN","SHÓN","SHÁI-nin"],s:"Un sol que brilla en un cielo despejado."},
+ shop:{e:"🛍️",t:"R",p:["SHÁPS","SHÁPT","SHÁPT","SHÁ-pin"],s:"Una persona con bolsas de compras."},
+ shout:{e:"📣",t:"R",p:["SHÁUTS","SHÁU-tid","SHÁU-tid","SHÁU-tin"],s:"Una persona con megáfono gritando."},
+ show:{e:"🖼️",t:"I",p:["SHÓUS","SHÓUD","SHÓN","SHÓU-in"],s:"Una persona enseñando una foto a otra."},
+ shut:{e:"🪟",t:"I",p:["SHÁTS","SHÁT","SHÁT","SHÁ-tin"],s:"Una ventana que se cierra por completo."},
+ sing:{e:"🎤",t:"I",p:["SÍNGS","SÁNG","SÁNG","SÍ-nin"],s:"Una persona cantando con micrófono."},
+ sit:{e:"🪑",t:"I",p:["SÍTS","SÁT","SÁT","SÍ-tin"],s:"Una persona sentada en una silla."},
+ sleep:{e:"😴",t:"I",p:["SLÍPS","SLÉPT","SLÉPT","SLÍ-pin"],s:"Una persona durmiendo en la cama."},
+ smile:{e:"😊",t:"R",p:["SMÁILS","SMÁILD","SMÁILD","SMÁI-lin"],s:"Una cara sonriente."},
+ spend:{e:"💳",t:"I",p:["SPÉNDS","SPÉNT","SPÉNT","SPÉN-din"],s:"Una persona pagando con tarjeta."},
+ spill:{e:"☕",t:"R",p:["SPÍLS","SPÍLD","SPÍLD","SPÍ-lin"],s:"Una taza de café volcada sobre la mesa."},
+ split:{e:"🍰",t:"I",p:["SPLÍTS","SPLÍT","SPLÍT","SPLÍ-tin"],s:"Un pastel partido en dos mitades."},
+ stand:{e:"🧍‍♂️",t:"I",p:["STÁNDS","STÚD","STÚD","STÁN-din"],s:"Una persona de pie en una fila."},
+ start:{e:"🚩",t:"R",p:["STÁRTS","STÁR-tid","STÁR-tid","STÁR-tin"],s:"Una bandera de salida en una carrera."},
+ stay:{e:"🏨",t:"R",p:["STÉIS","STÉID","STÉID","STÉI-in"],s:"Una persona en un hotel con maleta."},
+ steal:{e:"🥷",t:"I",p:["STÍLS","STÓL","STÓ-len","STÍ-lin"],s:"Una mano que saca una cartera de una bolsa."},
+ stop:{e:"🛑",t:"R",p:["STÁPS","STÁPT","STÁPT","STÁ-pin"],s:"Una señal de alto en la calle."},
+ suggest:{e:"💡",t:"R",p:["sa-YÉS-ts","sa-YÉS-tid","sa-YÉS-tid","sa-YÉS-tin"],s:"Una persona que levanta la mano con una idea."},
+ swim:{e:"🏊",t:"I",p:["SUÍMS","SUÉM","SUÓM","SUÍ-min"],s:"Una persona nadando en la alberca."},
+ talk:{e:"💬",t:"R",p:["TÓKS","TÓKT","TÓKT","TÓ-kin"],s:"Dos personas conversando con burbujas."},
+ teach:{e:"👨‍🏫",t:"I",p:["TÍ-ches","TÓT","TÓT","TÍ-chin"],s:"Un maestro explicando en el pizarrón."},
+ thank:{e:"🙏",t:"R",p:["ZÁNKS","ZÁNKT","ZÁNKT","ZÁN-kin"],s:"Una persona con la mano en el pecho agradeciendo."},
+ throw:{e:"🥎",t:"I",p:["ZRÓS","ZRÚ","ZRÓN","ZRÓ-in"],s:"Una persona lanzando una pelota."},
+ touch:{e:"📲",t:"R",p:["TÁ-ches","TÁCHT","TÁCHT","TÁ-chin"],s:"Un dedo que toca la pantalla del celular."},
+ translate:{e:"🌐",t:"R",p:["trans-LÉI-ts","trans-LÉI-tid","trans-LÉI-tid","trans-LÉI-tin"],s:"Un libro con dos idiomas abiertos al mismo tiempo."},
+ travel:{e:"🧭",t:"R",p:["TRÁ-vels","TRÁ-veld","TRÁ-veld","TRÁ-vlin"],s:"Una maleta, un mapa y un avión de fondo."},
+ trust:{e:"🤞",t:"R",p:["TRÁS-ts","TRÁS-tid","TRÁS-tid","TRÁS-tin"],s:"Dos personas con las manos entrelazadas."},
+ turn:{e:"↪️",t:"R",p:["TÉRNS","TÉRND","TÉRND","TÉR-nin"],s:"Una flecha que gira en la esquina."},
+ understand:{e:"💡",t:"I",p:["an-der-STÁNDS","an-der-STÓD","an-der-STÓD","an-der-STÁN-din"],s:"Un foco que se enciende cuando algo queda claro."},
+ visit:{e:"🏛️",t:"R",p:["VÍ-sits","VÍ-si-tid","VÍ-si-tid","VÍ-si-tin"],s:"Una persona tocando la puerta de un amigo."},
+ wait:{e:"⏳",t:"R",p:["UÉITS","UÉI-tid","UÉI-tid","UÉI-tin"],s:"Un reloj de arena que va cayendo."},
+ wake:{e:"⏰",t:"I",p:["UÉIKS","UÚK","UÓ-ken","UÉI-kin"],s:"Un despertador que suena por la mañana."},
+ wash:{e:"🧼",t:"R",p:["UÁ-ches","UÁSHT","UÁSHT","UÁ-shin"],s:"Una persona lavándose las manos con agua y jabón."},
+ wear:{e:"👓",t:"I",p:["UÉRS","UÓR","UÓRN","UÉ-rin"],s:"Una persona con lentes y un suéter puestos."},
+ win:{e:"🏆",t:"I",p:["UÍNS","UÓN","UÓN","UÍ-nin"],s:"Un trofeo de oro en un podio."},
+ wish:{e:"🎂",t:"R",p:["UÍ-shes","UÍSHT","UÍSHT","UÍ-shin"],s:"Una persona que sopla las velitas de un pastel."},
+ withdraw:{e:"🏧",t:"I",p:["uiz-DRÓS","uiz-DRÚ","uiz-DRÓN","uiz-DRÓ-in"],s:"Un cajero automático que entrega billetes."},
+ wipe:{e:"🧽",t:"R",p:["UÁI-pes","UÁIPT","UÁIPT","UÁI-pin"],s:"Un trapo que limpia una mesa."},
+ wonder:{e:"🌌",t:"R",p:["UÁN-ders","UÁN-derd","UÁN-derd","UÁN-de-rin"],s:"Una persona mirando el cielo con curiosidad."},
+ worry:{e:"😟",t:"R",p:["UÉ-ris","UÉ-rid","UÉ-rid","UÉ-rin"],s:"Una persona con cara preocupada."},
+ write:{e:"✍️",t:"I",p:["RÁITS","RÓT","RÍ-ten","RÁI-tin"],s:"Una persona escribiendo una carta con pluma."},
+ yell:{e:"📢",t:"R",p:["YÉLS","YÉLD","YÉLD","YÉ-lin"],s:"Una persona gritando desde un balcón."}
+};
+
 /* ---- js/data/tiempos-extra.js ---- */
 /* Situaciones de uso para los tiempos nuevos (se agregan a SITU de base.js). */
 SITU.push(
@@ -20685,6 +21087,197 @@ Object.assign(SONGS, {
    gist:"Un ratón sube por el reloj, el reloj da la una y el ratón baja corriendo.",
    aprende:"Pasado simple irregular (ran, struck) y direcciones con up y down."}
 });
+
+/* ---- js/data/contextos.js ---- */
+/* Situaciones de la vida real: escuela, trabajo, restaurante, hospital, negocios, tienda y banco.
+   Cada situación trae: verbos clave (deben existir en VERBS), un consejo sobre cómo cambia el verbo,
+   frases, vocabulario y un diálogo. Formato de frases y vocabulario: [inglés, español, pronunciación MX].
+   Formato del diálogo: [quién habla, inglés, español, pronunciación MX]. */
+const CONTEXTOS = [
+ {id:"escuela", titulo:"En la escuela", emo:"📚",
+  resumen:"Clases, tareas, exámenes y preguntas al maestro.",
+  verbos:["study","learn","teach","explain","ask","answer","read","write","listen","take"],
+  tip:"Learn significa aprender (tú adquieres conocimiento). Teach significa enseñar (el maestro lo transmite). No los confundas: The teacher teaches; I learn.",
+  frases:[
+   ["I study English every day.","Estudio inglés todos los días.","AI STÓ-di IN-glish EV-ri DÉI."],
+   ["Can you explain this word, please?","¿Puedes explicar esta palabra, por favor?","KAN IU ex-PLÉIN DIS UÖRD, PLIS?"],
+   ["I didn't understand the question.","No entendí la pregunta.","AI DÍ-dent an-der-STÁND de KUÉS-chon."],
+   ["Please write your name here.","Por favor escribe tu nombre aquí.","PLIS RÁIT YOR NÉIM JÍR."],
+   ["Listen and repeat, please.","Escucha y repite, por favor.","LÍ-sen and ri-PÍT, PLIS."],
+   ["The teacher teaches us on Mondays.","La maestra nos enseña los lunes.","de TÍ-cher TÍ-ches AS on MÁN-deis."],
+   ["I read the chapter at night.","Leo el capítulo de noche.","AI RÍD de CHÁP-ter at NAIT."]
+  ],
+  vocab:[
+   ["Homework","Tarea","JÓM-uerk"],["Exam","Examen","eg-ZÁM"],["Classroom","Salón de clases","KLÁS-rum"],
+   ["Question","Pregunta","KUÉS-chon"],["Answer","Respuesta","ÁN-ser"],["Grade","Calificación","GREID"],
+   ["Notebook","Cuaderno","NÓT-buk"],["Library","Biblioteca","LÁI-brer-i"]
+  ],
+  dialogo:[
+   ["Maestro","Good morning, class. Please open your books.","Buenos días, clase. Por favor abran sus libros.","GUD MÓR-ning, KLÁS. PLIS Ó-pen yor BÚKS."],
+   ["Alumno","Excuse me, can you repeat the question?","Disculpe, ¿puede repetir la pregunta?","ex-KYÚS mi, KAN IU ri-PÍT de KUÉS-chon?"],
+   ["Maestro","Of course. What is the capital of Mexico?","Claro. ¿Cuál es la capital de México?","OF KÓRS. UÁT IS de KÁ-pi-tal of MÉK-si-ko?"],
+   ["Alumno","I think it's Mexico City.","Creo que es la Ciudad de México.","AI ZÍNK ITS MÉK-si-ko SÍ-ti."],
+   ["Maestro","Correct! Now, please answer the next one.","¡Correcto! Ahora, responde la siguiente.","ko-RÉKT! NAU, PLIS ÁN-ser de NÉKST UÁN."],
+   ["Alumno","I will study harder for the exam.","Voy a estudiar más duro para el examen.","AI UIL STÓ-di JÁR-der for di eg-ZÁM."]
+  ]
+ },
+ {id:"trabajo", titulo:"En el trabajo", emo:"💼",
+  resumen:"Juntas, reportes, fechas límite y acuerdos con compañeros.",
+  verbos:["work","meet","send","finish","call","agree","help","suggest","explain","need"],
+  tip:"Work significa trabajar, pero también funcionar (The app works). Para hablar de un aparato o programa, work es funcionar; para hablar de tu empleo, es trabajar.",
+  frases:[
+   ["I work from nine to five.","Trabajo de nueve a cinco.","AI UÖRK from NÁIN tu FÁIV."],
+   ["Can we meet tomorrow morning?","¿Podemos reunirnos mañana por la mañana?","KAN UI MÍT tu-MÁ-ro MÓR-ning?"],
+   ["I'll send you the report today.","Te mando el reporte hoy.","AIL SÉND IU de ri-PÓRT tu-DÉI."],
+   ["I finished the project yesterday.","Terminé el proyecto ayer.","AI FÍ-nisht de PRÁ-yekt IÉS-ter-dei."],
+   ["Let me call you back.","Déjame devolverte la llamada.","LÉT MI KÓL IU BÁK."],
+   ["I agree with your idea.","Estoy de acuerdo con tu idea.","AI a-GRÍ UIT IUR AI-DÍA."],
+   ["Could you help me with this task?","¿Podrías ayudarme con esta tarea?","KUD IU JÉLP MI UÍZ DIS TÁSK?"]
+  ],
+  vocab:[
+   ["Meeting","Reunión","MÍ-tin"],["Deadline","Fecha límite","DÉD-lain"],["Office","Oficina","Á-fis"],
+   ["Schedule","Agenda","SKÉ-yul"],["Colleague","Compañero de trabajo","KÁ-lig"],["Salary","Salario","SÁ-la-ri"],
+   ["Report","Reporte","ri-PÓRT"],["Boss","Jefe","BÓS"]
+  ],
+  dialogo:[
+   ["Gerente","Good morning! Can you join the meeting at ten?","¡Buenos días! ¿Puedes unirte a la reunión a las diez?","GUD MÓR-ning! KAN IU YÓIN de MÍ-tin at TÉN?"],
+   ["Empleado","Yes, I can. I'll bring the report.","Sí puedo. Traeré el reporte.","IÉS, AI KAN. AIL BRING de ri-PÓRT."],
+   ["Gerente","Great. Did you finish the budget?","Excelente. ¿Terminaste el presupuesto?","GREIT. DID IU FÍ-nish de BÁ-yet?"],
+   ["Empleado","Almost. I'll send it by noon.","Casi. Te lo mando antes del mediodía.","ÓL-most. AIL SÉND it bai NÚN."],
+   ["Gerente","Perfect. Thanks for your help.","Perfecto. Gracias por tu ayuda.","PÉR-fekt. ZÁNKS for IUR JÉLP."]
+  ]
+ },
+ {id:"restaurante", titulo:"En el restaurante", emo:"🍽️",
+  resumen:"Pedir la comida, pedir la cuenta y preguntar por ingredientes.",
+  verbos:["order","bring","pay","eat","drink","want","like","serve","take","wait"],
+  tip:"En Estados Unidos la cuenta se llama check; en Reino Unido, bill. Pedir algo se dice order (o I'd like). Bring es traer, y take es llevar a otro lugar.",
+  frases:[
+   ["I'd like to order, please.","Quisiera pedir, por favor.","AID LÁIK tu Ó-der, PLIS."],
+   ["Can we have the check, please?","¿Nos trae la cuenta, por favor?","KAN UI JAV de CHÉK, PLIS?"],
+   ["I'll have the chicken.","Voy a pedir el pollo.","AIL JAV de CHÍ-kin."],
+   ["Could you bring some water?","¿Podría traer agua, por favor?","KUD IU BRING SÁM UÓ-ter?"],
+   ["I don't eat meat.","No como carne.","AI DOUNT ÍT MÍT."],
+   ["We're waiting for a table.","Estamos esperando una mesa.","UIR UÉI-tin for a TÉI-bol."],
+   ["Is it spicy?","¿Es picante?","IS it SPÁI-si?"]
+  ],
+  vocab:[
+   ["Waiter","Mesero","UÉI-ter"],["Menu","Menú","MÉ-niu"],["Bill","Cuenta","BÍL"],["Tip","Propina","TÍP"],
+   ["Table","Mesa","TÉI-bol"],["Spicy","Picante","SPÁI-si"],["Dish","Platillo","DÍSH"],["Dessert","Postre","di-SÉRT"]
+  ],
+  dialogo:[
+   ["Mesero","Hi! Are you ready to order?","¡Hola! ¿Están listos para pedir?","JAI! AR IU RÉ-di tu Ó-der?"],
+   ["Cliente","Yes. I'd like the soup, please.","Sí. Quisiera la sopa, por favor.","IÉS. AID LÁIK de SÚP, PLIS."],
+   ["Mesero","Would you like something to drink?","¿Le gustaría algo para tomar?","UÚD IU LÁIK SÁM-zing tu DRINK?"],
+   ["Cliente","Just water, thank you.","Solo agua, gracias.","YÁST UÓ-ter, ZÁNK IU."],
+   ["Mesero","Here is your bill. Take your time.","Aquí tiene la cuenta. Tómese su tiempo.","JÍR IS IUR BÍL. TÉIK IUR TÁIM."]
+  ]
+ },
+ {id:"hospital", titulo:"En el hospital", emo:"🏥",
+  resumen:"Explicar síntomas, pedir ayuda y entender indicaciones.",
+  verbos:["feel","hurt","need","take","call","help","wait","tell","have","be"],
+  tip:"Feel significa sentirte (I feel dizzy). Hurt puede ser doler (My head hurts) o lastimar. Para explicar síntomas, usa have y feel; para indicaciones, take (tomar medicina).",
+  frases:[
+   ["I feel dizzy.","Me siento mareado.","AI FÍL DÍ-si."],
+   ["My stomach hurts.","Me duele el estómago.","MAI STÁ-mak JÉRTS."],
+   ["I need to see a doctor.","Necesito ver a un doctor.","AI NÍD tu SÍ a DÁK-ter."],
+   ["Do I have to take medicine?","¿Tengo que tomar medicina?","DU AI JAV tu TÉIK MÉ-di-sin?"],
+   ["Please call the nurse.","Por favor llame a la enfermera.","PLIS KÓL de NÉRS."],
+   ["How long do I have to wait?","¿Cuánto tiempo tengo que esperar?","JAU LONG DU AI JAV tu UÉIT?"],
+   ["I'm allergic to penicillin.","Soy alérgico a la penicilina.","AIM a-LÉR-yik tu pe-ni-SÍ-lin."],
+   ["Can you tell me what happened?","¿Puede decirme qué pasó?","KAN IU TEL MI UÁT JÁ-pend?"]
+  ],
+  vocab:[
+   ["Doctor","Doctor","DÁK-ter"],["Nurse","Enfermera","NÉRS"],["Emergency","Emergencia","i-MÉR-yen-si"],
+   ["Prescription","Receta","pres-KRÍP-shon"],["Pain","Dolor","PÉIN"],["Fever","Fiebre","FÍ-ver"],
+   ["Appointment","Cita","a-POINT-ment"],["Allergy","Alergia","Á-ler-yi"]
+  ],
+  dialogo:[
+   ["Enfermera","Hello. What's the problem today?","Hola. ¿Cuál es el problema hoy?","JÉ-lou. UÁTS de PRÁ-blem tu-DÉI?"],
+   ["Paciente","I have a fever and my head hurts.","Tengo fiebre y me duele la cabeza.","AI JAV a FÍ-ver and MAI JÉD JÉRTS."],
+   ["Enfermera","How long have you felt this way?","¿Desde hace cuánto te sientes así?","JAU LONG JAV IU FÍLT DIS UÉI?"],
+   ["Paciente","Since yesterday. I need some help.","Desde ayer. Necesito un poco de ayuda.","SÍNS IÉS-ter-dei. AI NÍD SÁM JÉLP."],
+   ["Enfermera","The doctor will see you soon. Please wait here.","El doctor lo verá pronto. Por favor espere aquí.","de DÁK-ter UIL SÍ IU SÚN. PLIS UÉIT JÍR."]
+  ]
+ },
+ {id:"negocios", titulo:"En negocios", emo:"📈",
+  resumen:"Reuniones comerciales, propuestas, contratos y cierres de trato.",
+  verbos:["agree","suggest","send","sell","buy","meet","pay","finish","explain","receive"],
+  tip:"Agree with es estar de acuerdo con una persona; agree to es aceptar una propuesta o condiciones. Suggest va seguido de -ing o de una idea: I suggest reviewing it.",
+  frases:[
+   ["We agree to the proposal.","Aceptamos la propuesta.","UI a-GRÍ tu de pro-PÓ-sal."],
+   ["I suggest we review the contract.","Sugiero que revisemos el contrato.","AI sa-YÉS-ts UI ri-VIÚ de KÁN-trakt."],
+   ["We sell our products to Canada.","Vendemos nuestros productos a Canadá.","UI SÉL AUR PRÁ-dakts tu KÁ-na-da."],
+   ["Please send me the invoice.","Por favor envíame la factura.","PLIS SÉND MI de ÍN-vois."],
+   ["Let's meet to discuss the budget.","Reunámonos para hablar del presupuesto.","LETS MÍT tu dis-KÁS de BÁ-yet."],
+   ["We bought new equipment.","Compramos equipo nuevo.","UI BÓT NIU i-KÍP-ment."],
+   ["The deal is finished.","El trato está cerrado.","de DÍL IS FÍ-nisht."]
+  ],
+  vocab:[
+   ["Client","Cliente","KLÁI-ent"],["Contract","Contrato","KÁN-trakt"],["Invoice","Factura","ÍN-vois"],
+   ["Profit","Ganancia","PRÓ-fit"],["Proposal","Propuesta","pro-PÓ-sal"],["Partner","Socio","PÁRT-ner"],
+   ["Sales","Ventas","SÉILS"],["Negotiate","Negociar","ni-GÓ-shi-eit"]
+  ],
+  dialogo:[
+   ["Cliente","Good afternoon. Thank you for meeting with us.","Buenas tardes. Gracias por reunirse con nosotros.","GUD AF-ter-NÚN. ZÁNK IU for MÍ-tin UÍZ AS."],
+   ["Socio","Of course. We'd like to talk about the price.","Claro. Nos gustaría hablar del precio.","OF KÓRS. UID LÁIK tu TÓK a-BÁUT de PRÁIS."],
+   ["Cliente","We can pay in thirty days. Does that work?","Podemos pagar en treinta días. ¿Funciona?","UI KAN PÉI IN ZÉR-ti DÉIS. DÁS DAT UÖRK?"],
+   ["Socio","I'll check with my team and send you an answer.","Lo consulto con mi equipo y te mando una respuesta.","AIL CHÉCK UÍZ MAI TÍM and SÉND IU an ÁN-ser."],
+   ["Cliente","Perfect. I agree to the terms.","Perfecto. Acepto las condiciones.","PÉR-fekt. AI a-GRÍ tu de TÉRMS."]
+  ]
+ },
+ {id:"tienda", titulo:"En la tienda", emo:"🛍️",
+  resumen:"Probarse ropa, preguntar precios y pagar.",
+  verbos:["buy","pay","pick","try","wear","change","look","want","need","save"],
+  tip:"Try on es probarte una prenda; try solo es intentar. Pick es elegir o escoger algo; look for es buscar algo.",
+  frases:[
+   ["I'd like to try this on.","Quisiera probarme esto.","AID LÁIK tu TRÁI DIS ON."],
+   ["Do you have this in medium?","¿Tiene esto en talla mediana?","DU IU JAV DIS IN MÍ-dium?"],
+   ["How much does it cost?","¿Cuánto cuesta?","JAU MÁCH DÁS it KÓST?"],
+   ["Can I pay by card?","¿Puedo pagar con tarjeta?","KAN AI PÉI BAI KARD?"],
+   ["I'm looking for shoes.","Estoy buscando zapatos.","AIM LÚ-kin for SHÚS."],
+   ["Can I change it, please?","¿Puedo cambiarlo, por favor?","KAN AI CHÉIN-dy it, PLIS?"],
+   ["I'll take it.","Me lo llevo.","AIL TÉIK it."]
+  ],
+  vocab:[
+   ["Fitting room","Probador","FÍ-tin RÚM"],["Size","Talla","SÁIS"],["Receipt","Recibo","ri-SÍT"],
+   ["Discount","Descuento","DÍS-kaunt"],["Cash","Efectivo","KÁSH"],["Sale","Rebajas","SÉIL"],
+   ["Price","Precio","PRÁIS"],["Cashier","Cajero","ka-SHÍR"]
+  ],
+  dialogo:[
+   ["Vendedor","Hi! Can I help you find something?","¡Hola! ¿Le ayudo a encontrar algo?","JAI! KAN AI JÉLP IU FAIND SÁM-zing?"],
+   ["Cliente","Yes, I'm looking for a jacket in medium.","Sí, busco una chamarra en talla mediana.","IÉS, AIM LÚ-kin for a YÁ-ket IN MÍ-dium."],
+   ["Vendedor","Here you go. The fitting room is over there.","Aquí tiene. El probador está allá.","JÍR IU GÓ. de FÍ-tin RÚM IS ÓU-ver DÉR."],
+   ["Cliente","Great. How much does it cost?","Excelente. ¿Cuánto cuesta?","GREIT. JAU MÁCH DÁS it KÓST?"],
+   ["Vendedor","It's on sale. Would you like a receipt?","Está en rebaja. ¿Quiere el recibo?","ITS ON SÉIL. UÚD IU LÁIK a ri-SÍT?"]
+  ]
+ },
+ {id:"banco", titulo:"En el banco", emo:"🏦",
+  resumen:"Abrir cuentas, retirar efectivo y resolver problemas con la tarjeta.",
+  verbos:["open","withdraw","pay","save","spend","send","lose","call","wait","need"],
+  tip:"Withdraw es retirar dinero (sacar efectivo). Deposit es depositar. Spend es gastar, y save es ahorrar. Lose es perder algo, y lost es el pasado.",
+  frases:[
+   ["I'd like to open an account.","Quisiera abrir una cuenta.","AID LÁIK tu Ó-pen an a-KÁUNT."],
+   ["I want to withdraw some cash.","Quiero retirar efectivo.","AI UÁNT tu uiz-DRÓ SÁM KÁSH."],
+   ["Can I pay this bill here?","¿Puedo pagar esta factura aquí?","KAN AI PÉI DIS BÍL JÍR?"],
+   ["I save money every month.","Ahorro dinero cada mes.","AI SÉIV MÁ-ni EV-ri MÁNTH."],
+   ["I spent too much this week.","Gasté demasiado esta semana.","AI SPÉNT TÚ MÁCH DIS UÍK."],
+   ["I lost my card.","Perdí mi tarjeta.","AI LÓST MAI KARD."],
+   ["Please call the bank.","Por favor llame al banco.","PLIS KÓL de BÁNK."]
+  ],
+  vocab:[
+   ["Account","Cuenta","a-KÁUNT"],["Balance","Saldo","BÁ-lans"],["Loan","Préstamo","LÓN"],
+   ["Interest","Interés","ÍN-trest"],["Deposit","Depósito","di-PÁ-sit"],["Password","Contraseña","PÁS-uord"],
+   ["Card","Tarjeta","KÁRD"],["Statement","Estado de cuenta","STÉIT-ment"]
+  ],
+  dialogo:[
+   ["Ejecutivo","Good morning. How can I help you?","Buenos días. ¿En qué le puedo ayudar?","GUD MÓR-ning. JAU KAN AI JÉLP IU?"],
+   ["Cliente","I want to check my balance and open a savings account.","Quiero revisar mi saldo y abrir una cuenta de ahorro.","AI UÁNT tu CHÉK MAI BÁ-lans and Ó-pen a SÉI-vings a-KÁUNT."],
+   ["Ejecutivo","Please show me your ID and sign here.","Por favor muéstreme su identificación y firme aquí.","PLIS SHÓU MI IUR ÁI-DÍ and SÁIN JÍR."],
+   ["Cliente","Here it is. Can I withdraw cash today?","Aquí está. ¿Puedo retirar efectivo hoy?","JÍR IT IS. KAN AI uiz-DRÓ KÁSH tu-DÉI?"],
+   ["Ejecutivo","Yes, you can. Your card will be ready tomorrow.","Sí, puede. Su tarjeta estará lista mañana.","IÉS, IU KAN. IUR KARD UIL BI RÉ-di tu-MÁ-ro."]
+  ]
+ }
+];
 
 /* ---- js/practica.js ---- */
 /* =========================================================
@@ -20946,7 +21539,7 @@ document.addEventListener("click", e => {
 const RENDER = {
   inicio: renderInicio, ruta: renderRuta, vocabulario: renderVocab, verbos: renderVerbos,
   pronunciacion: renderPron, estrategias: renderEst, canciones: renderSongs,
-  ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica
+  ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica, contextos: renderContextos
 };
 function route(){
   let h = (location.hash || "#inicio").slice(1);
@@ -21239,11 +21832,24 @@ function conjFull(v, t){
   return out;
 }
 
+/* Cada verbo es una tupla. Índices:
+   0 base · 1 3ª persona · 2 pasado · 3 participio · 4 -ing · 5 español · 6 pronunciación base
+   7 uso · 8 ejemplo · 9 emoji · 10 pronunciación de [3ª, pasado, participio, -ing]
+   11 imagen mental · 12 tipo: R (regular) o I (irregular)
+   Aquí se unen los datos visuales (verbos-meta.js) y se ordena todo alfabéticamente. */
+VERBS.forEach(v => {
+  const m = VERB_META[v[0]] || {e:"•", t:"R", p:["","","",""], s:""};
+  v[9] = m.e; v[10] = m.p; v[11] = m.s; v[12] = m.t;
+});
+VERBS.sort((a, b) => a[0].localeCompare(b[0], "en"));
+
+let pendingVerb = null;   // verbo que hay que mostrar al entrar desde una situación
+
 function initVerbs(){
-  if ($("#vbSel").options.length) return;
-  $("#vbSel").innerHTML = VERBS.map((v,i) => `<option value="${i}">${v[0]} · ${v[5]}</option>`).join("");
-  $("#vbTense").innerHTML = TENSES.map((t,i) => `<option value="${i}">${t[0]}</option>`).join("");
-  $("#vbTable").innerHTML = VERBS.map(v => `<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td>${v[4]}</td><td>${v[5]}</td><td class="mx" style="color:var(--teal);font-weight:800">${v[6]}</td></tr>`).join("");
+  initVerbs.done = true;
+  $("#vbTense").innerHTML = TENSES.map((t,i) => `<option value="${i}">${esc(t[0])}</option>`).join("");
+  $("#vbSuj").innerHTML = PERSONS.map(x => `<option value="${x}">${esc(PERSON_LABEL[x])}</option>`).join("");
+  $("#vbSuj").value = "I";
   $("#situ").innerHTML = SITU.map(s => `<div class="card">
       <span class="tag">${s[0]}</span>
       <h3>${s[1]}</h3>
@@ -21253,15 +21859,89 @@ function initVerbs(){
     </div>`).join("");
 }
 
+function verbEncaja(v, q, f){
+  if (f !== "todos" && v[12] !== f) return false;
+  return !q || norm(v[0] + " " + v[5]).includes(q);
+}
+
+function filaCatalogo(v){
+  const celda = (w, p) => `<td><b>${esc(w)}</b><br><span class="mx">${esc(p)}</span></td>`;
+  return `<tr>
+    <td class="emo-c" aria-hidden="true">${v[9]}</td>
+    ${celda(v[0], v[6])}
+    <td><span class="tag ${v[12] === "I" ? "" : "t"}">${v[12] === "I" ? "Irregular" : "Regular"}</span></td>
+    ${celda(v[1], v[10][0])}${celda(v[2], v[10][1])}${celda(v[3], v[10][2])}${celda(v[4], v[10][3])}
+    <td>${esc(v[5])}</td>
+  </tr>`;
+}
+
+/* Aplica la búsqueda y el filtro: llena la lista de verbos, el catálogo y la tarjeta. */
+function verbFiltrar(){
+  const q = norm($("#vbBuscar").value || "");
+  const f = $("#vbFiltro").value || "todos";
+  const idx = VERBS.map((_, i) => i).filter(i => verbEncaja(VERBS[i], q, f));
+  let cur = pendingVerb !== null ? pendingVerb : (+$("#vbSel").value || 0);
+  pendingVerb = null;
+  if (!idx.includes(cur)) cur = idx[0];
+  $("#vbSel").innerHTML = idx.map(i => `<option value="${i}">${esc(VERBS[i][0])} · ${esc(VERBS[i][5])}</option>`).join("");
+  if (cur !== undefined) $("#vbSel").value = String(cur);
+  $("#vbCuenta").textContent = `Mostrando ${idx.length} de ${VERBS.length} verbos`;
+  $("#vbTable").innerHTML = idx.length
+    ? idx.map(i => filaCatalogo(VERBS[i])).join("")
+    : `<tr><td colspan="8">Ningún verbo coincide con la búsqueda.</td></tr>`;
+  renderVerbos();
+}
+
+/* Abre la sección de verbos con un verbo ya elegido (desde una situación). */
+function irVerbo(base){
+  const idx = VERBS.findIndex(v => v[0] === base);
+  if (idx < 0) return;
+  $("#vbBuscar").value = "";
+  $("#vbFiltro").value = "todos";
+  pendingVerb = idx;
+  const antes = location.hash;
+  location.hash = "#verbos";
+  if (antes === "#verbos") route();
+}
+
+function formasHTML(v){
+  const palabras = [v[0], v[1], v[2], v[3], v[4]];
+  const pron = [v[6], ...v[10]];
+  return `<div class="tablewrap"><table class="mini">
+    <thead><tr><th>Base</th><th>3ª persona</th><th>Pasado</th><th>Participio</th><th>-ing</th></tr></thead>
+    <tbody>
+      <tr>${palabras.map(w => `<td><b>${esc(w)}</b></td>`).join("")}</tr>
+      <tr>${palabras.map((w, i) => `<td><span class="mx">${esc(pron[i])}</span> <button class="sl-say" data-say="${esc(w)}" aria-label="Escuchar ${esc(w)}">▶</button></td>`).join("")}</tr>
+    </tbody>
+  </table></div>`;
+}
+
 function renderVerbos(){
-  initVerbs();
-  const vi = +$("#vbSel").value || 0;
-  const ti = +$("#vbTense").value || 0;
-  const v = VERBS[vi], t = TENSES[ti];
+  if (!initVerbs.done) { initVerbs(); verbFiltrar(); return; }
+  if (pendingVerb !== null) { verbFiltrar(); return; }
+  const vi = $("#vbSel").value;
+  if (vi === "") {
+    $("#vbOut").innerHTML = `<p>Ningún verbo coincide con la búsqueda. Cambia el texto o el filtro.</p>`;
+    $("#vbTodos").innerHTML = ""; $("#vbTodosTit").textContent = "";
+    return;
+  }
+  const v = VERBS[+vi], ti = +$("#vbTense").value || 0, t = TENSES[ti];
   const c = conjFull(v, ti);
+  const irr = v[12] === "I";
   $("#vbOut").innerHTML = `
-    <h3 style="margin-top:0">${v[0]} · ${v[5]} <span class="small" style="font-family:var(--body)">(pronunciación: ${v[6]})</span></h3>
-    <p class="small"><b>${t[0]}:</b> ${t[1]}</p>
+    <div class="vb-head">
+      <div class="vb-emo" aria-hidden="true">${v[9]}</div>
+      <div>
+        <h3 style="margin:0">${esc(v[0])} · ${esc(v[5])}</h3>
+        <span class="tag ${irr ? "" : "t"}">${irr ? "Irregular" : "Regular"}</span>
+        <p class="small mx" style="margin:4px 0 0">Pronunciación: <b>${esc(v[6])}</b>
+          <button class="sl-say" data-say="${esc(v[0])}" aria-label="Escuchar ${esc(v[0])}">▶</button></p>
+      </div>
+    </div>
+    <p><b>Imagen mental:</b> ${esc(v[11])}</p>
+    ${formasHTML(v)}
+    <h3 style="margin-top:18px">Conjugación: ${esc(t[0])}</h3>
+    <p class="small"><b>${esc(t[0])}:</b> ${esc(t[1])}</p>
     ${v[0]==="be" && (ti===5||ti===9) ? `<p class="small">El verbo <b>be</b> no tiene esta forma en inglés: usa el tiempo simple que le corresponde (has been, will be).</p>` : ""}
     <div class="tablewrap" style="margin-top:10px"><table class="mini conj">
       <thead><tr><th>Sujeto</th><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr></thead>
@@ -21270,6 +21950,62 @@ function renderVerbos(){
     <p style="margin-top:12px"><b>Cuándo usarlo con este verbo:</b> ${esc(v[7])}</p>
     <p><b>Ejemplo:</b> <i>${esc(v[8])}</i></p>
     <div class="row"><button class="say" data-say="${esc(v[8])}">Escuchar ejemplo</button></div>`;
+  renderTodos();
+}
+
+/* Los 11 tiempos del verbo elegido, para el sujeto que se elija. */
+function renderTodos(){
+  const vi = $("#vbSel").value;
+  if (vi === "") return;
+  const v = VERBS[+vi], x = $("#vbSuj").value || "I";
+  $("#vbTodosTit").textContent = `Verbo: ${v[0]} · ${v[5]} (para ${PERSON_LABEL[x]})`;
+  $("#vbTodos").innerHTML = TENSES.map((t, ti) => {
+    const c = conjFull(v, ti);
+    return `<tr><td><b>${esc(t[0])}</b></td><td><b class="cf">${esc(c.aff[x])}</b></td><td>${esc(c.neg[x])}</td><td>${c.q[x] === "—" ? "—" : esc(c.q[x]) + "?"}</td></tr>`;
+  }).join("");
+}
+
+/* =========================================================
+   SITUACIONES (escuela, trabajo, restaurante, hospital...)
+   ========================================================= */
+let ctxCur = "escuela";
+function ctxSel(id){ ctxCur = id; renderContextos(); }
+
+function renderContextos(){
+  const c = CONTEXTOS.find(x => x.id === ctxCur) || CONTEXTOS[0];
+  $("#ctxTabs").innerHTML = CONTEXTOS.map(x => `<button class="chip ${x.id === c.id ? "on" : ""}" onclick="ctxSel('${x.id}')">${x.emo} ${esc(x.titulo)}</button>`).join("");
+  const botonVerbo = (b) => {
+    const v = VERBS.find(x => x[0] === b);
+    return v ? `<button class="chip" onclick="irVerbo('${b}')">${esc(b)} · ${esc(v[5])}</button>` : "";
+  };
+  const boton = (w) => `<button class="sl-say" data-say="${esc(w)}" aria-label="Escuchar ${esc(w)}">▶</button>`;
+  $("#ctxOut").innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0">${c.emo} ${esc(c.titulo)}</h3>
+      <p>${esc(c.resumen)}</p>
+      <p class="small"><b>Verbos clave</b> (toca uno para ver sus formas y sus tiempos):</p>
+      <div>${c.verbos.map(botonVerbo).join("")}</div>
+      <p style="margin-top:12px"><b>Consejo:</b> ${esc(c.tip)}</p>
+    </div>
+    <h3>Frases que más vas a usar</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Inglés</th><th>Español</th><th>Pronunciación MX</th><th></th></tr></thead>
+      <tbody>${c.frases.map(([en, es, pr]) => `<tr><td><b>${esc(en)}</b></td><td>${esc(es)}</td><td class="mx">${esc(pr)}</td><td>${boton(en)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <h3>Vocabulario</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Inglés</th><th>Español</th><th>Pronunciación MX</th><th></th></tr></thead>
+      <tbody>${c.vocab.map(([en, es, pr]) => `<tr><td><b>${esc(en)}</b></td><td>${esc(es)}</td><td class="mx">${esc(pr)}</td><td>${boton(en)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <h3>Diálogo corto</h3>
+    <div class="card">${c.dialogo.map(([quien, en, es, pr]) => `<div class="sl">
+        <button class="say sl-say" data-say="${esc(en)}" aria-label="Escuchar línea">▶</button>
+        <div>
+          <span class="tag">${esc(quien)}</span>
+          <div class="sl-en">${esc(en)}</div>
+          <div class="sl-es">${esc(es)}</div>
+          <div class="sl-pr">${esc(pr)}</div>
+        </div></div>`).join("")}</div>`;
 }
 
 /* =========================================================
