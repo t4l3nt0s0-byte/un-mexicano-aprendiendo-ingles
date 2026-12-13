@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Bloque 9 terminado: lecciones 1 a 900)
+> Última actualización: 2026-12-13 (Bloque 10 terminado: lecciones 1 a 1000, curso completo)
 
 ---
 
@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 900 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 9 terminados) |
+| Lecciones 1 a 1000 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 10 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,6 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 901 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -194,16 +193,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 10 · Maestría (niveles 901 a 1000) · C2
 
-- [ ] 901 a 910 · Escritura académica
-- [ ] 911 a 920 · Ensayo argumentativo
-- [ ] 921 a 930 · Presentaciones orales avanzadas
-- [ ] 931 a 940 · Pronunciación fina y entonación
-- [ ] 941 a 950 · Variantes: inglés de EE. UU. y Reino Unido
-- [ ] 951 a 960 · Lectura de literatura corta
-- [ ] 961 a 970 · Traducción y mediación
-- [ ] 971 a 980 · Escritura creativa
-- [ ] 981 a 990 · Entrevistas profesionales avanzadas
-- [ ] 991 a 1000 · Examen final
+- [x] 901 a 910 · Escritura académica: hedging, nominalización, conectores, citas, tesis, limitaciones
+- [x] 911 a 920 · Ensayo argumentativo: balance, concesión, refutación, falacias, conclusiones
+- [x] 921 a 930 · Presentaciones orales avanzadas: gancho, transiciones, preguntas difíciles, gráficas, persuasión
+- [x] 931 a 940 · Pronunciación fina: acento, entonación, unión, schwa, formas reducidas, pares mínimos, TH
+- [x] 941 a 950 · Variantes EE. UU. y Reino Unido: ortografía, casa, ropa, auto, vacaciones, restaurante, escuela
+- [x] 951 a 960 · Lectura de literatura corta: narrador, tema, tono, conflicto, poesía, figuras retóricas, crítica
+- [x] 961 a 970 · Traducción y mediación: literal y sentido, falsos amigos, modismos, registro, subtítulos
+- [x] 971 a 980 · Escritura creativa: escena, diálogo, punto de vista, imágenes, final abierto
+- [x] 981 a 990 · Entrevistas profesionales avanzadas: método STAR, salario, errores, liderazgo, seguimiento
+- [x] 991 a 1000 · Examen final: lectura, gramática, vocabulario de precisión, escritura, pronunciación, modismos, escucha
 
 ---
 
@@ -220,7 +219,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 901 a 1000 · Bloque 10, Maestría (C2). Es el último bloque.
+- **Estado:** las 1000 lecciones están escritas, validadas y probadas. Falta la revisión manual de Kevin y subir los archivos a GitHub (sección 2).
 - **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-901-925.js`, `lecciones-926-950.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
@@ -247,6 +246,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
 | 2026-12-13 | Bloque 5 completo (lecciones 401 a 500): condicionales tipo 2 y 3, relativos, voz pasiva, estilo indirecto, phrasal verbs, conectores y gerundio o infinitivo, con repasos y examen del bloque. Total: 500 lecciones, 2001 ejercicios. |
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
+| 2026-12-13 | Bloque 10 completo (lecciones 901 a 1000, Maestría C2): escritura académica, ensayo argumentativo, presentaciones avanzadas, pronunciación fina, variantes EE. UU. y Reino Unido, lectura literaria, traducción y mediación, escritura creativa, entrevistas profesionales y examen final. Total: 1000 lecciones, 4001 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). Curso completo. |
 | 2026-12-13 | Bloque 9 completo (lecciones 801 a 900): idioms, phrasal verbs avanzados, registro formal e informal, collocations, modales perfectos, inversión y énfasis, subjuntivo, estructuras formales, lectura de artículos y examen del bloque. Total: 900 lecciones, 3601 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Bloque 8 completo (lecciones 701 a 800): acuerdo y desacuerdo, argumentos, hipótesis, presentaciones, anécdotas, gráficas y datos, resúmenes, debate, noticias y examen del bloque. Total: 800 lecciones, 3201 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Bloque 7 completo (lecciones 601 a 700): aeropuerto, migración, hotel, renta de auto, banco, trámites, emergencias, restaurante, lugares turísticos, problemas en viaje, y examen del bloque. Total: 700 lecciones, 2801 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
