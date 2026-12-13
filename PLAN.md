@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 200 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 y 2 terminados) |
+| Lecciones 1 a 300 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1, 2 y 3 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 201 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 301 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -102,16 +102,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 3 · Pasado y futuro (niveles 201 a 300) · A1 → A2
 
-- [ ] 201 a 210 · Pasado simple regular (ampliado)
-- [ ] 211 a 220 · Pasado simple irregular (lista de 50 verbos)
-- [ ] 221 a 230 · Pasado continuo (was/were + -ing)
-- [ ] 231 a 240 · Presente perfecto con for y since
-- [ ] 241 a 250 · Futuro con will: promesas y predicciones
-- [ ] 251 a 260 · Condicional tipo 1 (if + presente, will)
-- [ ] 261 a 270 · Planes y agenda: going to y futuro con presente
-- [ ] 271 a 280 · Used to (solía)
-- [ ] 281 a 290 · Contar historias personales
-- [ ] 291 a 300 · Repaso del bloque 3 y examen de bloque
+- [x] 201 a 210 · Pasado regular: -ed, ortografía, sonidos t/d/id, did/didn't, respuestas cortas, marcadores de tiempo, wh- en pasado, repaso
+- [x] 211 a 220 · Pasado irregular: 50 verbos en 10 grupos de 5
+- [x] 221 a 230 · Pasado continuo: forma, when/while, negativos y preguntas, describir escenas, interrupciones
+- [x] 231 a 240 · Presente perfecto: have/has, for y since, participios, ever/never, just/already/yet, been to y gone to
+- [x] 241 a 250 · Futuro con will: promesas, predicciones, decisiones, negativos, shall, expresiones de tiempo
+- [x] 251 a 260 · Condicional tipo 1: if, unless, when frente a if, preguntas y repaso
+- [x] 261 a 270 · Going to, be about to, presente simple para horarios, used to y sus contrastes, historias de la infancia
+- [x] 271 a 280 · Historias de viajes, familia, personales y conectores de orden (first, then, after that, finally)
+- [x] 281 a 290 · Historias de trabajo, viajes, cambios de vida, anécdotas, noticias, planes, lecciones y personas importantes
+- [x] 291 a 300 · Repaso por tiempos (pasado, presente perfecto, futuro, condicional, used to) y examen del bloque 3
 
 ### Bloque 4 · Conversación diaria (niveles 301 a 400) · A2
 
@@ -219,7 +219,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 201 a 300 · Bloque 3, Pasado y futuro (A1 → A2).
+- **Siguiente bloque:** niveles 301 a 400 · Bloque 4, Conversación diaria (A2).
 - **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-201-225.js`, `lecciones-226-250.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
@@ -242,3 +242,4 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Se prepararon `LICENSE` (MIT) y `LICENSE-CONTENIDO.md` (CC BY-NC-SA 4.0). README actualizado con la licencia. |
 | 2026-12-13 | Lotes 61 a 100 (transporte, ciudad, hora, fechas, meses, calendario, verbos de la vida diaria, repasos y examen del Bloque 1). Total: 100 lecciones, 401 ejercicios. Bloque 1 terminado. |
 | 2026-12-13 | Bloque 2 completo (lecciones 101 a 200): presente simple y continuo, agenda, adverbios, fechas, cantidades, preposiciones, movimiento, deportes e invitaciones, y examen del bloque. Total: 200 lecciones, 801 ejercicios. |
+| 2026-12-13 | Bloque 3 completo (lecciones 201 a 300): pasado regular e irregular, pasado continuo, presente perfecto, futuro con will, condicional tipo 1, going to, used to, historias y examen del bloque. Total: 300 lecciones, 1201 ejercicios. |

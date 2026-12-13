@@ -24,8 +24,8 @@ Todo lo hecho y lo pendiente está en [`PLAN.md`](PLAN.md): checklist por bloque
 
 | Niveles | Estado |
 |---|---|
-| 1 a 200 | Lección completa: explicación, vocabulario, ejercicios y canción cuando aplica |
-| 201 a 1000 | Estructura y bloque listos; falta el contenido de cada lección |
+| 1 a 300 | Lección completa: explicación, vocabulario, ejercicios y canción cuando aplica |
+| 301 a 1000 | Estructura y bloques listos; falta el contenido de cada lección |
 
 El progreso (lecciones completadas, ejercicios, cajas de tarjetas) se guarda en el
 `localStorage` del navegador. No hay cuentas ni sincronización entre dispositivos.
