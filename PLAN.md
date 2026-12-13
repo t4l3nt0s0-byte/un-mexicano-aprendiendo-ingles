@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 300 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1, 2 y 3 terminados) |
+| Lecciones 1 a 400 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 4 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 301 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 401 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -115,16 +115,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 4 · Conversación diaria (niveles 301 a 400) · A2
 
-- [ ] 301 a 310 · Small talk y preguntas sociales
-- [ ] 311 a 320 · Opiniones: I think, I believe, I agree
-- [ ] 321 a 330 · Compras, devoluciones y cambios
-- [ ] 331 a 340 · Restaurante avanzado: alergias, recomendaciones
-- [ ] 341 a 350 · Teléfono y mensajes
-- [ ] 351 a 360 · Citas médicas básicas
-- [ ] 361 a 370 · Vecindario y servicios: banco, correo, reparaciones
-- [ ] 371 a 380 · Pedir favores y disculpas
-- [ ] 381 a 390 · Dar consejos: should, had better
-- [ ] 391 a 400 · Repaso del bloque 4 y examen de bloque
+- [x] 301 a 310 · Small talk: clima, preguntas sociales, familia, trabajo, cierre, invitaciones y repaso
+- [x] 311 a 320 · Opiniones: I think, I believe, I agree, desacuerdo con respeto, because y repaso
+- [x] 321 a 330 · Compras, pagos, devoluciones, cambios, envíos, probador y descuentos
+- [x] 331 a 340 · Restaurante: reservas, alergias, recomendaciones, ajustes, cuenta, quejas, bebidas y para llevar
+- [x] 341 a 350 · Teléfono y mensajes: contestar, dejar y tomar recados, deletrear, abreviaturas y agendar
+- [x] 351 a 360 · Citas médicas: síntomas, partes del cuerpo, alergias, recepción, recetas y urgencias
+- [x] 361 a 370 · Vecindario y servicios: banco, cajero, correo, reparaciones, tienda, internet y recibos
+- [x] 371 a 380 · Favores, aceptar o declinar, disculpas, aceptar disculpas y repaso
+- [x] 381 a 390 · Consejos con should y had better: salud, trabajo, viaje, amigos, advertencias y pedir consejo
+- [x] 391 a 400 · Exámenes prácticos (charla, compras, salud, viajes, opiniones, teléfono, consejos) y examen del bloque 4
 
 ### Bloque 5 · Gramática sólida (niveles 401 a 500) · B1
 
@@ -219,8 +219,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 301 a 400 · Bloque 4, Conversación diaria (A2).
-- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-201-225.js`, `lecciones-226-250.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
+- **Siguiente bloque:** niveles 401 a 500 · Bloque 5, Gramática sólida (B1).
+- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-401-425.js`, `lecciones-426-450.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -243,3 +243,4 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Lotes 61 a 100 (transporte, ciudad, hora, fechas, meses, calendario, verbos de la vida diaria, repasos y examen del Bloque 1). Total: 100 lecciones, 401 ejercicios. Bloque 1 terminado. |
 | 2026-12-13 | Bloque 2 completo (lecciones 101 a 200): presente simple y continuo, agenda, adverbios, fechas, cantidades, preposiciones, movimiento, deportes e invitaciones, y examen del bloque. Total: 200 lecciones, 801 ejercicios. |
 | 2026-12-13 | Bloque 3 completo (lecciones 201 a 300): pasado regular e irregular, pasado continuo, presente perfecto, futuro con will, condicional tipo 1, going to, used to, historias y examen del bloque. Total: 300 lecciones, 1201 ejercicios. |
+| 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
