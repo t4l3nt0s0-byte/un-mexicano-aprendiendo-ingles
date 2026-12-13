@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 100 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloque 1 terminado) |
+| Lecciones 1 a 200 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 y 2 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 101 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 201 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -89,16 +89,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 2 · Tiempo y rutina (niveles 101 a 200) · A1
 
-- [ ] 101 a 110 · Presente simple: preguntas y negativos (repaso profundo)
-- [ ] 111 a 120 · Horarios, citas y agenda
-- [ ] 121 a 130 · Presente continuo en conversación
-- [ ] 131 a 140 · Adverbios y frecuencia (repaso)
-- [ ] 141 a 150 · Estaciones, meses y fechas completas
-- [ ] 151 a 160 · How often, how long, how many
-- [ ] 161 a 170 · Preposiciones de tiempo y lugar (repaso)
-- [ ] 171 a 180 · Verbos de movimiento: go, come, leave, arrive
-- [ ] 181 a 190 · Fin de semana, pasatiempos y deportes
-- [ ] 191 a 200 · Repaso del bloque 2 y examen de bloque
+- [x] 101 a 110 · Preguntas y negativos del presente simple, wh-, rutina y repaso profundo
+- [x] 111 a 120 · Horarios, agenda, cita médica, reuniones y planes (ajustado: los meses y las estaciones ya estaban en 75 a 80)
+- [x] 121 a 130 · Presente continuo: forma, ortografía, ahora mismo, planes y conversación
+- [x] 131 a 140 · Adverbios de frecuencia, manera, grado, tiempo y lugar
+- [x] 141 a 150 · Fechas completas, formatos de México y EE. UU., años, festivos (ajustado para no repetir meses y estaciones)
+- [x] 151 a 160 · How often, how long, how many, how far, more y less
+- [x] 161 a 170 · Preposiciones de lugar, tiempo y movimiento
+- [x] 171 a 180 · Verbos de movimiento: go, come, leave, arrive, take, bring, climb, enter
+- [x] 181 a 190 · Pasatiempos, deportes, música, juegos e invitaciones
+- [x] 191 a 200 · Repaso del bloque 2 y examen de bloque (lotes de 10, todo en un turno)
 
 ### Bloque 3 · Pasado y futuro (niveles 201 a 300) · A1 → A2
 
@@ -219,8 +219,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente lote:** niveles 101 a 140 · Bloque 2, Tiempo y rutina (cuatro lotes de 10 del checklist, en un solo turno).
-- **Dónde se escriben las lecciones:** en un archivo nuevo `js/data/lecciones-101-140.js` (el generador lo detecta solo). Si la lista es muy larga, partirla en dos archivos está bien.
+- **Siguiente bloque:** niveles 201 a 300 · Bloque 3, Pasado y futuro (A1 → A2).
+- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-201-225.js`, `lecciones-226-250.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -241,3 +241,4 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Lote 51 a 60 (comidas, alimentos, frutas, restaurante, bebidas, cocina, utensilios, sabores, compras, repaso). Total: 60 lecciones. |
 | 2026-12-13 | Se prepararon `LICENSE` (MIT) y `LICENSE-CONTENIDO.md` (CC BY-NC-SA 4.0). README actualizado con la licencia. |
 | 2026-12-13 | Lotes 61 a 100 (transporte, ciudad, hora, fechas, meses, calendario, verbos de la vida diaria, repasos y examen del Bloque 1). Total: 100 lecciones, 401 ejercicios. Bloque 1 terminado. |
+| 2026-12-13 | Bloque 2 completo (lecciones 101 a 200): presente simple y continuo, agenda, adverbios, fechas, cantidades, preposiciones, movimiento, deportes e invitaciones, y examen del bloque. Total: 200 lecciones, 801 ejercicios. |

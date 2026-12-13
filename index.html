@@ -785,6 +785,1043 @@ const EST = [
  ["Inteligibilidad antes que acento","Jennifer Jenkins y el enfoque de inglés como lengua franca","Lo importante es que te entiendan otros hablantes. Eso pide claridad en vocales, consonantes y ritmo, no imitar un acento.","Practica los cinco sonidos de la lección 13 y la tabla de Pronunciación.","10 min"]
 ];
 
+/* ---- js/data/lecciones-101-125.js ---- */
+/* Lecciones 101 a 125 (Bloque 2 · Tiempo y rutina · A1).
+   vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
+   ex:    [tipo, pregunta, respuesta(s) separadas por |, pista] */
+LESSONS.push(
+{
+ n:101, title:"Preguntas con do y does",
+ goal:"Hacer preguntas en presente simple con do y does.",
+ explain:`<p>Para preguntar en presente simple usa <b>Do</b> con I, you, we y they, y <b>Does</b> con he, she e it. El verbo va en forma base, sin -s:</p>
+<ul><li><i>Do you work on Saturday?</i> (¿Trabajas los sábados?)</li><li><i>Does she live here?</i> (¿Ella vive aquí?)</li></ul>
+<p><span class="tag p">Recuerda</span> La -s pasa al auxiliar: <i>Does she live</i>, no <i>Does she lives</i>.</p>`,
+ vocab:[
+  ["🏠","Live","Vivir","LÍV","Do you live here?"],
+  ["💼","Work","Trabajar","UÉRK","Does he work on Sunday?"],
+  ["📍","Where","Dónde","UÉR","Where do you live?"],
+  ["⏰","When","Cuándo","UÉN","When do you work?"],
+  ["🗣️","Speak","Hablar","SPÍK","Do you speak English?"],
+  ["👤","Who","Quién","JÚ","Who does the shopping?"]
+ ],
+ ex:[
+  ["fill","___ you work on Saturday? (¿Trabajas los sábados?)","do","Do con I, you, we, they."],
+  ["fill","Does she ___ here? (¿Ella vive aquí?)","live","Verbo base con does."],
+  ["tr","¿Hablas inglés?","do you speak english","Pregunta con do."],
+  ["tr","¿Dónde vives?","where do you live","Where + do + sujeto."]
+ ],
+ song:null
+},
+{
+ n:102, title:"Negativos con don't y doesn't",
+ goal:"Negar acciones de rutina en presente simple.",
+ explain:`<p>Para negar usa <b>don't</b> (do not) con I, you, we y they, y <b>doesn't</b> (does not) con he, she e it. El verbo queda en forma base:</p>
+<ul><li><i>I don't like rain.</i> (No me gusta la lluvia.)</li><li><i>She doesn't eat meat.</i> (Ella no come carne.)</li></ul>`,
+ vocab:[
+  ["🚫","Not","No","NÓT","I am not tired."],
+  ["🥩","Meat","Carne","MÍT","I don't eat meat."],
+  ["🍟","Fast food","Comida rápida","FÁST FÚD","He doesn't eat fast food."],
+  ["📱","Phone","Teléfono","FÓN","I don't use my phone at night."],
+  ["🚗","Own","Tener en propiedad","ÓN","We don't own a car."],
+  ["🎵","Like","Gustar","LÁIK","She doesn't like jazz."]
+ ],
+ ex:[
+  ["fill","I ___ like coffee. (No me gusta el café)","don't|do not","Don't con I."],
+  ["fill","She ___ eat meat. (Ella no come carne)","doesn't|does not","Doesn't con she."],
+  ["tr","No tengo auto","i don't own a car|i do not own a car","Negativo con don't."],
+  ["tr","Él no vive aquí","he doesn't live here|he does not live here","Doesn't con he."]
+ ],
+ song:null
+},
+{
+ n:103, title:"Respuestas cortas",
+ goal:"Responder sí o no sin repetir el verbo principal.",
+ explain:`<p>En inglés no respondemos solo con <i>yes</i> o <i>no</i>. Repetimos el auxiliar:</p>
+<ul><li><i>Do you like tea?</i> → <i>Yes, I do.</i> / <i>No, I don't.</i></li><li><i>Does he work here?</i> → <i>Yes, he does.</i> / <i>No, he doesn't.</i></li></ul>`,
+ vocab:[
+  ["✅","Yes","Sí","YÉS","Yes, I do."],
+  ["❌","No","No","NÓ","No, I don't."],
+  ["🤷","Maybe","Quizás","MÉI-bi","Maybe tomorrow."],
+  ["👍","Sure","Claro","SHÚR","Sure, I can help."],
+  ["🔁","Also","También","ÓL-so","I also speak Spanish."]
+ ],
+ ex:[
+  ["tr","Sí, lo hago","yes i do","Respuesta corta con do."],
+  ["fill","Do you like tea? No, I ___. (No, no me gusta)","don't|do not","Negativa corta."],
+  ["tr","Sí, ella vive aquí","yes she does","Respuesta corta con does."],
+  ["fill","Does he work here? Yes, he ___. (Sí, trabaja aquí)","does","Afirmativa corta."]
+ ],
+ song:null
+},
+{
+ n:104, title:"Preguntas con wh-",
+ goal:"Preguntar qué, por qué, cómo y cuál en presente simple.",
+ explain:`<p>Las palabras <b>wh-</b> van primero, y luego el auxiliar:</p>
+<ul><li><i>What do you want?</i> (¿Qué quieres?)</li><li><i>Why do you study?</i> (¿Por qué estudias?)</li><li><i>How do you cook rice?</i> (¿Cómo cocinas el arroz?)</li><li><i>Which bus do you take?</i> (¿Qué camión tomas?)</li></ul>`,
+ vocab:[
+  ["❓","What","Qué","UÁT","What do you want?"],
+  ["🤔","Why","Por qué","UÁI","Why do you study?"],
+  ["🛠️","How","Cómo","JÁU","How do you cook rice?"],
+  ["🔢","Which","Cuál o qué","UÍCH","Which bus do you take?"],
+  ["🫵","Whose","De quién","JÚS","Whose bag is this?"],
+  ["🕐","What time","A qué hora","UÁT TÁIM","What time do you wake up?"]
+ ],
+ ex:[
+  ["fill","___ do you work? (¿Dónde trabajas?)","where","Where = dónde."],
+  ["tr","¿Por qué estudias?","why do you study","Why + do."],
+  ["fill","What ___ you want? (¿Qué quieres?)","do","What do + sujeto."],
+  ["tr","¿A qué hora duermes?","what time do you sleep","What time + do."]
+ ],
+ song:null
+},
+{
+ n:105, title:"Preguntas sobre tu rutina",
+ goal:"Preguntar y responder sobre la rutina diaria y las actividades.",
+ explain:`<p>Preguntas útiles para la rutina:</p>
+<ul><li><i>What time do you get up?</i> (¿A qué hora te levantas?)</li><li><i>How often do you exercise?</i> (¿Qué tan seguido haces ejercicio?)</li><li><i>What do you do on Sundays?</i> (¿Qué haces los domingos?)</li></ul>`,
+ vocab:[
+  ["🏋️","Exercise","Hacer ejercicio","ÉK-ser-sáis","I exercise on Monday."],
+  ["🏃","Run","Correr","RÁN","I run in the park."],
+  ["🛒","Shop","Hacer compras","SHÁP","We shop on Saturday."],
+  ["🧹","Clean","Limpiar","KLÍN","I clean on Sunday."],
+  ["🧑‍🏫","Teach","Enseñar","TÍCH","He teaches math."],
+  ["🧘","Yoga","Yoga","IÓ-ga","She does yoga at six."]
+ ],
+ ex:[
+  ["tr","¿A qué hora te levantas?","what time do you get up","Get up = levantarse."],
+  ["fill","How often do you ___? (¿Qué tan seguido haces ejercicio?)","exercise","Verbo base."],
+  ["tr","¿Qué haces los domingos?","what do you do on sundays|what do you do on sunday","Do = hacer."],
+  ["fill","She ___ math. (Ella enseña matemáticas)","teaches","Tercera persona: -es."]
+ ],
+ song:null
+},
+{
+ n:106, title:"Trabajo, estudio y tareas",
+ goal:"Hablar de tu trabajo, tus estudios y tus tareas en presente simple.",
+ explain:`<p>Con <b>until</b> indicas hasta qué hora trabajas: <i>I work until six</i>. Para tareas y cursos usa <i>do my homework</i> y <i>take a course</i>.</p>`,
+ vocab:[
+  ["🎓","Student","Estudiante","STIÚ-dent","I am a student."],
+  ["📘","Course","Curso","KÓRS","I take an English course."],
+  ["📝","Homework","Tarea","JÓM-uérk","I do my homework at night."],
+  ["🧑‍🏫","Teacher","Maestro o maestra","TÍ-cher","My teacher is kind."],
+  ["📚","Class","Clase","KLÁS","The class starts at nine."],
+  ["📋","Exam","Examen","ÉG-zám","The exam is on Monday."]
+ ],
+ ex:[
+  ["fill","I ___ English at night. (Estudio inglés de noche)","study","Verbo base con I."],
+  ["tr","Trabajo hasta las seis","i work until six|i work till six","Until = hasta."],
+  ["fill","My ___ is hard. (Mi tarea es difícil)","homework","Sustantivo incontable en singular."],
+  ["tr","¿Tomas un curso?","do you take a course","Do + take."]
+ ],
+ song:null
+},
+{
+ n:107, title:"Preguntar por gustos",
+ goal:"Preguntar qué te gusta y qué le gusta a alguien.",
+ explain:`<p>Para preguntar si a alguien le gusta algo: <i>Do you like...?</i> o <i>Does he like...?</i> Respuesta: <i>Yes, I do.</i> / <i>No, she doesn't.</i></p>`,
+ vocab:[
+  ["🎬","Movie","Película","MÚ-vi","Do you like movies?"],
+  ["🎶","Music","Música","MIÚ-sik","What music do you like?"],
+  ["🍦","Ice cream","Helado","ÁIS KRÍM","Does he like ice cream?"],
+  ["🐶","Dog","Perro","DÁG","Do you like dogs?"],
+  ["🏖️","Beach","Playa","BÍCH","We like the beach."],
+  ["🎨","Art","Arte","ÁRT","She likes art."]
+ ],
+ ex:[
+  ["fill","Do you ___ music? (¿Te gusta la música?)","like","Like con do."],
+  ["tr","¿Le gusta el helado?","does he like ice cream","Does + like."],
+  ["fill","Does he ___ dogs? (¿Le gustan los perros?)","like","Like sin -s."],
+  ["tr","A nosotros nos gusta la playa","we like the beach","We + like."]
+ ],
+ song:null
+},
+{
+ n:108, title:"Preguntas con quién como sujeto",
+ goal:"Preguntar quién hace algo, sin usar do ni does.",
+ explain:`<p>Cuando <b>who</b> es el sujeto de la pregunta, no usamos do ni does:</p>
+<ul><li><i>Who lives here?</i> (¿Quién vive aquí?)</li><li><i>Who does the shopping?</i> (¿Quién hace las compras?)</li></ul>
+<p>En <i>Who does the shopping?</i>, <i>does</i> está porque la pregunta es sobre la persona que hace la acción, no el sujeto directo.</p>`,
+ vocab:[
+  ["🧺","Laundry","Ropa para lavar","LÓN-dri","Who does the laundry?"],
+  ["🛍️","Shopping","Compras","SHÁP-in","Who does the shopping?"],
+  ["🙋","Help","Ayudar","JÉLP","Can you help me?"],
+  ["🗝️","Key","Llave","KÍ","Who has the key?"],
+  ["👥","Everyone","Todos","ÉV-ri-uán","Everyone is here."]
+ ],
+ ex:[
+  ["fill","___ lives here? (¿Quién vive aquí?)","who","Who como sujeto."],
+  ["tr","¿Quién hace las compras?","who does the shopping","Who + does."],
+  ["fill","Who ___ the key? (¿Quién tiene la llave?)","has","Tercera persona: has."],
+  ["tr","¿Quién puede ayudarme?","who can help me","Who + can."]
+ ],
+ song:null
+},
+{
+ n:109, title:"Make, take, do, have y go",
+ goal:"Usar los verbos básicos con sus combinaciones más comunes.",
+ explain:`<p>En inglés cada verbo tiene combinaciones fijas:</p>
+<ul><li><b>make</b> breakfast (preparar el desayuno)</li><li><b>take</b> a bath (tomar un baño)</li><li><b>have</b> a shower (bañarse con regadera)</li><li><b>do</b> the dishes (lavar los platos)</li><li><b>go to bed</b> (irse a dormir)</li></ul>`,
+ vocab:[
+  ["🍳","Make","Preparar o hacer","MÉIK","I make breakfast."],
+  ["🛁","Bath","Baño de tina","BÁZ","I take a bath at night."],
+  ["🔁","Do","Hacer","DÚ","I do the dishes."],
+  ["🛌","Go to bed","Irse a dormir","GÓ TU BÉD","I go to bed at ten."],
+  ["🚿","Have","Tener o tomar","JÁV","I have a shower in the morning."],
+  ["☕","Take a break","Tomar un descanso","TÉIK A BRÉIK","Let's take a break."]
+ ],
+ ex:[
+  ["fill","I ___ breakfast at eight. (Preparo el desayuno a las ocho)","make","Make breakfast."],
+  ["tr","Me doy un baño","i take a bath","Take a bath."],
+  ["fill","I ___ the dishes. (Lavo los platos)","do","Do the dishes."],
+  ["tr","Me voy a dormir","i go to bed","Go to bed."]
+ ],
+ song:null
+},
+{
+ n:110, title:"Repaso profundo del presente simple",
+ goal:"Repasar afirmativo, negativo y preguntas del presente simple en un solo lugar.",
+ explain:`<p>Resumen del presente simple:</p>
+<ul><li><b>Afirmativo:</b> I work. She works.</li><li><b>Negativo:</b> I don't work. She doesn't work.</li><li><b>Pregunta:</b> Do you work? Does she work?</li><li><b>Con wh-:</b> Where do you work? Where does she work?</li></ul>`,
+ vocab:[
+  ["📐","Grammar","Gramática","GRÉ-mar","Grammar helps me speak."],
+  ["🔊","Sentence","Oración","SÉN-tens","Write one sentence."],
+  ["✅","Correct","Correcto","ko-RÉKT","Your answer is correct."],
+  ["❌","Wrong","Incorrecto","RÓNG","That is wrong."],
+  ["🧩","Pattern","Patrón","PÁ-tern","Learn the pattern."]
+ ],
+ ex:[
+  ["fill","She ___ English well. (Ella habla bien inglés)","speaks","Tercera persona: -s."],
+  ["tr","Ellos no trabajan aquí","they don't work here|they do not work here","Negativo con don't."],
+  ["fill","Does he ___ coffee? (¿Él toma café?)","drink","Forma base después de does."],
+  ["tr","¿Dónde vive tu hermano?","where does your brother live","Where + does."]
+ ],
+ song:null
+},
+{
+ n:111, title:"Horarios de clase y trabajo",
+ goal:"Decir cuándo empieza y termina algo, con from y to.",
+ explain:`<p>Para dar un horario usa <b>from... to</b> (de... a) o <b>start</b> y <b>end</b>:</p>
+<ul><li><i>I work from nine to five.</i> (Trabajo de nueve a cinco.)</li><li><i>The class starts at nine and ends at ten.</i> (La clase empieza a las nueve y termina a las diez.)</li></ul>`,
+ vocab:[
+  ["🕘","Start","Empezar","STÁRT","The class starts at nine."],
+  ["🔚","End","Terminar","ÉND","Work ends at six."],
+  ["🕒","Break","Descanso","BRÉIK","We have a break at noon."],
+  ["🔔","Bell","Campana o timbre","BÉL","The bell rings at two."],
+  ["⏱️","Hour","Hora","ÁUR","The class is one hour."]
+ ],
+ ex:[
+  ["tr","Trabajo de nueve a cinco","i work from nine to five|i work from 9 to 5","From... to."],
+  ["fill","The class ___ at nine. (La clase empieza a las nueve)","starts|starts at|begins","Start con he, she, it."],
+  ["tr","El trabajo termina a las seis","work ends at six|the work ends at six|the job ends at six","End."],
+  ["fill","We have a ___ at noon. (Tenemos un descanso al mediodía)","break","Descanso."]
+ ],
+ song:null
+},
+{
+ n:112, title:"Día y hora en la agenda",
+ goal:"Decir el día y la hora de una cita con on y at.",
+ explain:`<p>Regla básica de la agenda:</p>
+<ul><li><b>on</b> + día: <i>on Monday</i></li><li><b>at</b> + hora: <i>at nine</i></li><li><b>in</b> + parte del día: <i>in the morning</i></li></ul>
+<p>Ejemplo: <i>The meeting is on Monday at nine.</i> (La reunión es el lunes a las nueve.)</p>`,
+ vocab:[
+  ["📆","Day","Día","DÉI","What day is it?"],
+  ["📝","Note","Nota","NÓT","Write a note."],
+  ["🔔","Reminder","Recordatorio","ri-MÁIN-der","Set a reminder for nine."],
+  ["🗂️","Agenda","Agenda","a-JÉN-da","Check your agenda."],
+  ["🗒️","List","Lista","LÍST","Make a list."]
+ ],
+ ex:[
+  ["tr","¿Qué día es hoy?","what day is it|what day is it today","Day = día."],
+  ["fill","The meeting is ___ Monday. (La reunión es el lunes)","on","On + día."],
+  ["fill","Class is ___ nine. (La clase es a las nueve)","at","At + hora."],
+  ["tr","Pon un recordatorio","set a reminder|set a reminder please","Reminder."]
+ ],
+ song:null
+},
+{
+ n:113, title:"At, on e in en el tiempo",
+ goal:"Distinguir at, on e in para horas, días, meses y años.",
+ explain:`<p>Cuadro rápido:</p>
+<ul><li><b>at</b>: horas y momentos (<i>at nine</i>, <i>at noon</i>, <i>at night</i>)</li><li><b>on</b>: días y fechas (<i>on Friday</i>, <i>on May 5</i>)</li><li><b>in</b>: meses, años y partes del día (<i>in June</i>, <i>in 2026</i>, <i>in the evening</i>)</li></ul>`,
+ vocab:[
+  ["🌄","Dawn","Amanecer","DÓN","We leave at dawn."],
+  ["🌇","Dusk","Anochecer","DÁSK","Come home at dusk."],
+  ["📅","Weekday","Día laboral","UÍK-dei","Weekday mornings are busy."],
+  ["🎈","Holiday","Día festivo","JÓ-li-dei","Monday is a holiday."],
+  ["🌓","Midday","Mediodía","MÍD-dei","We meet at midday."]
+ ],
+ ex:[
+  ["fill","We leave ___ six. (Salimos a las seis)","at","Hora: at."],
+  ["fill","The party is ___ Friday. (La fiesta es el viernes)","on","Día: on."],
+  ["fill","We travel ___ June. (Viajamos en junio)","in","Mes: in."],
+  ["tr","Salimos al amanecer","we leave at dawn","At + dawn."]
+ ],
+ song:null
+},
+{
+ n:114, title:"Cita con el médico",
+ goal:"Pedir una cita médica y entender las indicaciones básicas del consultorio.",
+ explain:`<p>Frases útiles en la clínica:</p>
+<ul><li><i>I have an appointment with the doctor.</i> (Tengo una cita con el doctor.)</li><li><i>I need a check-up.</i> (Necesito una revisión.)</li><li><i>Please wait here.</i> (Por favor espere aquí.)</li></ul>`,
+ vocab:[
+  ["🩺","Doctor","Doctor o doctora","DÁK-ter","The doctor is in."],
+  ["🏥","Clinic","Clínica","KLÍ-nik","The clinic opens at eight."],
+  ["📋","Check-up","Revisión médica","CHÉK-ÁP","I have a check-up today."],
+  ["🧾","Form","Formato o formulario","FÓRM","Fill out this form."],
+  ["⏳","Wait","Esperar","UÉIT","Please wait here."],
+  ["📞","Call","Llamar","KÓL","Call the clinic."]
+ ],
+ ex:[
+  ["fill","I have a ___-up tomorrow. (Tengo una revisión mañana)","check","Check-up."],
+  ["tr","Tengo una cita con el doctor","i have an appointment with the doctor","Appointment with."],
+  ["fill","Please ___ here. (Por favor espere aquí)","wait","Wait = esperar."],
+  ["tr","Llame a la clínica","call the clinic","Call = llamar."]
+ ],
+ song:null
+},
+{
+ n:115, title:"Confirmar por teléfono",
+ goal:"Llamar para confirmar, dejar mensaje y pedir que te devuelvan la llamada.",
+ explain:`<p>Frases para una llamada:</p>
+<ul><li><i>I'm calling to confirm my appointment.</i> (Llamo para confirmar mi cita.)</li><li><i>Can you call me back?</i> (¿Me puede devolver la llamada?)</li><li><i>Hold on, please.</i> (Espere, por favor.)</li></ul>`,
+ vocab:[
+  ["✔️","Confirm","Confirmar","kon-FÉRM","Please confirm your time."],
+  ["🔁","Call back","Devolver la llamada","KÓL BÁK","I will call back soon."],
+  ["💬","Message","Mensaje","MÉ-sish","Leave a message."],
+  ["📼","Voicemail","Buzón de voz","VÓIS-meil","Leave a voicemail."],
+  ["⏸️","Hold on","Espere (en la línea)","JÓLD ÓN","Hold on, please."]
+ ],
+ ex:[
+  ["tr","Llamo para confirmar mi cita","i am calling to confirm my appointment|im calling to confirm my appointment","Calling to confirm."],
+  ["fill","Can you ___ me back? (¿Me puede devolver la llamada?)","call","Call back."],
+  ["tr","Espere, por favor","hold on please|hold on, please","Hold on."],
+  ["fill","Leave a ___ after the tone. (Deje un mensaje después del tono)","message","Message."]
+ ],
+ song:null
+},
+{
+ n:116, title:"Puntualidad y anticipación",
+ goal:"Hablar de la puntualidad y de llegar o reservar con anticipación.",
+ explain:`<p>Palabras para la puntualidad:</p>
+<ul><li><b>punctual</b>: que llega a la hora.</li><li><b>reliable</b>: que cumple lo que promete.</li><li><b>in advance</b>: con anticipación. <i>Please book in advance.</i></li></ul>`,
+ vocab:[
+  ["⏰","Punctual","Puntual","PÚNK-chu-al","Be punctual, please."],
+  ["🤝","Reliable","Confiable","ri-LÁI-a-bol","She is very reliable."],
+  ["⚡","Promptly","Puntualmente","PRÁMPT-li","The bus left promptly."],
+  ["📅","In advance","Con anticipación","in ad-VÁNS","Book in advance."],
+  ["🏃","Hurry","Apurarse","JÉ-ri","Hurry up, we are late!"]
+ ],
+ ex:[
+  ["fill","Please be ___. (Por favor sea puntual)","punctual","Punctual."],
+  ["tr","Date prisa","hurry up|hurry","Hurry up."],
+  ["fill","Please book ___ advance. (Reserve con anticipación)","in","In advance."],
+  ["tr","Eres muy confiable","you are very reliable|you're very reliable|youre very reliable","Reliable."]
+ ],
+ song:null
+},
+{
+ n:117, title:"Reuniones de trabajo",
+ goal:"Hablar de reuniones: discutir, decidir y pedir informes y fechas límite.",
+ explain:`<p>Frases para una reunión:</p>
+<ul><li><i>We need to discuss the budget.</i> (Necesitamos discutir el presupuesto.)</li><li><i>What is the deadline?</i> (¿Cuál es la fecha límite?)</li><li><i>Please send the report.</i> (Por favor envíe el informe.)</li></ul>`,
+ vocab:[
+  ["📄","Minutes","Minuta","MÍ-nits","Send the minutes today."],
+  ["🎤","Presentation","Presentación","pre-sen-TÉI-shon","The presentation is at ten."],
+  ["💬","Discuss","Discutir","dis-KÁS","Let's discuss the plan."],
+  ["✔️","Decide","Decidir","di-SÁID","We decide tomorrow."],
+  ["📊","Report","Informe","ri-PÓRT","Send me the report."],
+  ["⏰","Deadline","Fecha límite","DÉD-láin","The deadline is Friday."]
+ ],
+ ex:[
+  ["fill","We need to ___ the budget. (Necesitamos discutir el presupuesto)","discuss","Discuss."],
+  ["tr","¿Cuál es la fecha límite?","what is the deadline|whats the deadline","Deadline."],
+  ["fill","Please send the ___. (Por favor envíe el informe)","report","Report."],
+  ["tr","Decidimos mañana","we decide tomorrow|we will decide tomorrow","Decide."]
+ ],
+ song:null
+},
+{
+ n:118, title:"Planear la semana",
+ goal:"Hablar de tus planes, prioridades y tiempo libre.",
+ explain:`<p>Para planear la semana:</p>
+<ul><li><i>I plan my week on Sunday.</i> (Planeo mi semana el domingo.)</li><li><i>What is your priority?</i> (¿Cuál es tu prioridad?)</li><li><i>I have free time on Friday.</i> (Tengo tiempo libre el viernes.)</li></ul>`,
+ vocab:[
+  ["📋","Plan","Planear o plan","PLÁN","I plan my day."],
+  ["⭐","Priority","Prioridad","prai-ÓR-i-ti","My priority is health."],
+  ["🆓","Free time","Tiempo libre","FRÍ TÁIM","I have free time on Friday."],
+  ["✅","Tasks","Tareas","TÁSKS","I finish my tasks first."],
+  ["🎯","Goal","Meta","GÓL","My goal is to speak English."],
+  ["🗄️","Organize","Organizar","ÓR-ga-náis","I organize my week."]
+ ],
+ ex:[
+  ["fill","I ___ my week on Sunday. (Planeo mi semana el domingo)","plan","Plan."],
+  ["tr","¿Cuál es tu prioridad?","what is your priority|whats your priority","Priority."],
+  ["fill","I have ___ time on Friday. (Tengo tiempo libre el viernes)","free","Free time."],
+  ["tr","Organizo mis tareas","i organize my tasks|i organise my tasks","Organize."]
+ ],
+ song:null
+},
+{
+ n:119, title:"La escuela y los estudios",
+ goal:"Hablar de tus estudios: materias, calificaciones y lugares de estudio.",
+ explain:`<p>Palabras de estudios:</p>
+<ul><li><b>university</b> (universidad), <b>subject</b> (materia), <b>grade</b> (calificación).</li><li><b>I study at the university.</b> Se usa <b>at</b> con la institución.</li></ul>`,
+ vocab:[
+  ["🏛️","University","Universidad","yu-ni-VÉR-si-ti","I study at the university."],
+  ["📚","Subject","Materia","SÁB-yékt","Math is my favorite subject."],
+  ["🎓","Grade","Calificación","GRÉID","I get a good grade."],
+  ["📖","Library","Biblioteca","LÁI-bre-ri","The library is near."],
+  ["📅","Semester","Semestre","se-MÉS-ter","This semester is hard."]
+ ],
+ ex:[
+  ["tr","Estudio en la universidad","i study at the university|i study at university","At the university."],
+  ["fill","Math is my favorite ___. (Las matemáticas son mi materia favorita)","subject","Subject."],
+  ["fill","I get a good ___. (Saco buena calificación)","grade","Grade."],
+  ["tr","La biblioteca está cerca","the library is near|the library is nearby","Near."]
+ ],
+ song:null
+},
+{
+ n:120, title:"Repaso de agenda y eventos",
+ goal:"Hablar de la agenda de la semana y de eventos personales.",
+ explain:`<p>Un diálogo sobre la agenda:</p>
+<p><i>A: What do you have on Monday?</i> (¿Qué tienes el lunes?)<br>
+<i>B: I have a meeting at ten and a class at two.</i> (Tengo una reunión a las diez y una clase a las dos.)<br>
+<i>A: Great. Let's celebrate on Friday!</i> (¡Qué bien! ¡Celebremos el viernes!)</p>`,
+ vocab:[
+  ["🎟️","Event","Evento","i-VÉNT","The event is on Friday."],
+  ["🎉","Party","Fiesta","PÁR-ti","I have a party on Saturday."],
+  ["🏖️","Trip","Viaje","TRÍP","We have a trip next month."],
+  ["🥳","Celebrate","Celebrar","SÉ-li-breit","We celebrate on Friday."],
+  ["🎁","Gift","Regalo","GÍFT","I need a gift for my mom."]
+ ],
+ ex:[
+  ["fill","I have a ___ on Saturday. (Tengo una fiesta el sábado)","party","Party."],
+  ["tr","¿Qué tienes el lunes?","what do you have on monday","On + día."],
+  ["fill","We ___ my birthday. (Celebramos mi cumpleaños)","celebrate","Celebrate."],
+  ["tr","Tengo una reunión a las diez","i have a meeting at ten","At + hora."]
+ ],
+ song:null
+},
+{
+ n:121, title:"Presente continuo: la forma",
+ goal:"Formar el presente continuo con am, is, are y -ing.",
+ explain:`<p>El presente continuo describe lo que pasa <b>ahora</b>. Se forma con <b>am / is / are</b> + verbo + <b>-ing</b>:</p>
+<ul><li><i>I am reading.</i> (Estoy leyendo.)</li><li><i>She is singing.</i> (Ella está cantando.)</li><li><i>They are eating.</i> (Ellos están comiendo.)</li></ul>`,
+ vocab:[
+  ["🧘","Stretch","Estirarse","STRÉTCH","I am stretching."],
+  ["🎤","Sing","Cantar","SÍNG","She is singing."],
+  ["💬","Talk","Hablar","TÓK","We are talking."],
+  ["🧠","Think","Pensar","THÍNK","I am thinking about it."],
+  ["💃","Dance","Bailar","DÁNS","They are dancing."]
+ ],
+ ex:[
+  ["fill","I ___ reading now. (Estoy leyendo ahora)","am","Am con I."],
+  ["tr","Ella está cantando","she is singing","Is + -ing."],
+  ["fill","They ___ eating. (Ellos están comiendo)","are","Are con they."],
+  ["tr","Estamos hablando","we are talking","Are + -ing."]
+ ],
+ song:null
+},
+{
+ n:122, title:"Escribir los verbos con -ing",
+ goal:"Escribir correctamente la forma -ing de los verbos.",
+ explain:`<p>Reglas al agregar <b>-ing</b>:</p>
+<ul><li>Si termina en <b>e</b>, quítala: <i>make → making</i>, <i>write → writing</i>.</li><li>Si es una vocal corta + consonante, duplica la consonante: <i>run → running</i>, <i>sit → sitting</i>.</li><li>Si no, solo agrega -ing: <i>play → playing</i>.</li></ul>`,
+ vocab:[
+  ["✍️","Writing","Escribiendo","RÁI-tin","I am writing a letter."],
+  ["🏃","Running","Corriendo","RÁ-nin","She is running."],
+  ["🍳","Making","Haciendo o preparando","MÉI-kin","He is making lunch."],
+  ["🪑","Sitting","Sentándose","SÍ-tin","We are sitting here."],
+  ["😴","Sleeping","Durmiendo","SLÍ-pin","The baby is sleeping."],
+  ["🏊","Swimming","Nadando","SUÍ-min","I am swimming."]
+ ],
+ ex:[
+  ["fill","She is ___. (Ella está corriendo — run)","running","Duplica la n."],
+  ["tr","Estoy escribiendo","i am writing|im writing","Quita la e."],
+  ["fill","We are ___ lunch. (Estamos haciendo la comida — make)","making","Quita la e."],
+  ["tr","Él está nadando","he is swimming","Swim + -ming."]
+ ],
+ song:null
+},
+{
+ n:123, title:"Presente continuo: ahora mismo",
+ goal:"Usar now, right now, at the moment y still con el presente continuo.",
+ explain:`<p>Palabras que indican que la acción pasa en este momento:</p>
+<ul><li><i>now</i> (ahora) · <i>right now</i> (ahora mismo)</li><li><i>at the moment</i> (en este momento)</li><li><i>still</i> (todavía, aún)</li></ul>`,
+ vocab:[
+  ["⏱️","Now","Ahora","NÁU","I am working now."],
+  ["⏸️","Moment","Momento","MÓ-ment","At the moment, I am busy."],
+  ["🔴","Right now","Ahora mismo","RÁIT NÁU","Call me right now."],
+  ["🌐","Currently","Actualmente","KÓ-ren-tli","He is currently studying."],
+  ["🛌","Still","Todavía","STÍL","She is still sleeping."]
+ ],
+ ex:[
+  ["fill","I am working ___. (Estoy trabajando ahora mismo)","right now|now","Right now."],
+  ["tr","En este momento estoy ocupado","at the moment i am busy|at the moment im busy","At the moment."],
+  ["fill","She is ___ sleeping. (Todavía está durmiendo)","still","Still."],
+  ["tr","Estoy estudiando ahora","i am studying now|im studying now","Now."]
+ ],
+ song:null
+},
+{
+ n:124, title:"Presente continuo para planes",
+ goal:"Hablar de planes cercanos con el presente continuo.",
+ explain:`<p>El presente continuo también habla del futuro cercano cuando ya hay un plan:</p>
+<ul><li><i>I am meeting my friend tomorrow.</i> (Veo a mi amigo mañana.)</li><li><i>We are leaving at six.</i> (Salimos a las seis.)</li></ul>`,
+ vocab:[
+  ["🎫","Reserve","Reservar","ri-SÉRV","I'm reserving a table."],
+  ["🏨","Hotel","Hotel","JO-TÉL","We are staying in a hotel."],
+  ["🛫","Fly","Volar","FLÁI","She is flying to Cancún."],
+  ["🛬","Land","Aterrizar","LÁND","The plane is landing."],
+  ["🧳","Pack","Empacar","PÁK","I am packing my bags."]
+ ],
+ ex:[
+  ["fill","We are ___ at six. (Salimos a las seis)","leaving","Leaving."],
+  ["tr","Veo a mi amigo mañana","i am meeting my friend tomorrow|im meeting my friend tomorrow","Plan cercano."],
+  ["fill","She is ___ to Cancún. (Ella vuela a Cancún)","flying","Flying."],
+  ["tr","Estamos reservando una mesa","we are reserving a table|we are booking a table","Reserve."]
+ ],
+ song:null
+},
+{
+ n:125, title:"Negativos y preguntas en continuo",
+ goal:"Negar y preguntar con el presente continuo.",
+ explain:`<p>Negativo: <b>am / is / are + not + -ing</b>: <i>I am not eating now.</i><br>
+Pregunta: invierte el verbo: <i>Are you coming?</i> (¿Vienes?)</p>`,
+ vocab:[
+  ["🚶","Coming","Viniendo","KÁM-in","Are you coming?"],
+  ["🏠","Staying","Quedándose","STÉI-in","Are you staying home?"],
+  ["🗣️","Speaking","Hablando","SPÍ-kin","She is speaking now."],
+  ["📺","Watching","Viendo","UÁCH-in","Are you watching TV?"],
+  ["🍽️","Eating","Comiendo","Í-tin","I'm not eating now."],
+  ["🎵","Playing","Tocando","PLÉI-in","He is playing the piano."]
+ ],
+ ex:[
+  ["tr","¿Vienes?","are you coming","Pregunta con are."],
+  ["fill","I am not ___ now. (No estoy comiendo ahora)","eating","Not + -ing."],
+  ["fill","___ she waiting? (¿Ella está esperando?)","is","Is + sujeto."],
+  ["tr","No estoy viendo la tele","i am not watching tv|i am not watching television","Negativo continuo."]
+ ],
+ song:null
+}
+);
+
+/* ---- js/data/lecciones-126-150.js ---- */
+/* Lecciones 126 a 150 (Bloque 2 · Tiempo y rutina · A1).
+   vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
+   ex:    [tipo, pregunta, respuesta(s) separadas por |, pista] */
+LESSONS.push(
+{
+ n:126, title:"Verbos de estado",
+ goal:"Reconocer los verbos que no se usan en presente continuo.",
+ explain:`<p>Algunos verbos describen estados, no acciones, así que no se usan en <i>-ing</i>. Di <i>I know</i> (sé), no <i>I am knowing</i>.</p>
+<ul><li><b>know</b> (saber, conocer) · <b>understand</b> (entender)</li><li><b>want</b> (querer) · <b>need</b> (necesitar)</li><li><b>seem</b> (parecer)</li></ul>`,
+ vocab:[
+  ["🧠","Know","Saber o conocer","NÓU","I know the answer."],
+  ["💭","Understand","Entender","AN-der-STÁND","I understand you."],
+  ["🎯","Want","Querer","UÓNT","I want a coffee."],
+  ["📏","Need","Necesitar","NÍD","We need more time."],
+  ["🧩","Seem","Parecer","SÍM","It seems easy."]
+ ],
+ ex:[
+  ["fill","I ___ you. (Te entiendo)","understand","Verbo de estado: sin -ing."],
+  ["tr","No sé la respuesta","i do not know the answer|i dont know the answer","Know, no knowing."],
+  ["fill","She ___ a new car. (Ella necesita un auto nuevo)","needs","Tercera persona."],
+  ["tr","Quiero ir","i want to go","Want + to."]
+ ],
+ song:null
+},
+{
+ n:127, title:"Describir una escena",
+ goal:"Describir personas y objetos de una imagen con el presente continuo.",
+ explain:`<p>Para describir una foto usa <b>There is / There are</b> para presentar y el presente continuo para la acción:</p>
+<p><i>There is a man. He is holding a bag.</i> (Hay un hombre. Está sosteniendo una bolsa.)</p>`,
+ vocab:[
+  ["🧍","Man","Hombre","MÁN","The man is tall."],
+  ["👩","Woman","Mujer","UÚM-an","The woman is smiling."],
+  ["🧒","Child","Niño o niña","CHÁIL","The child is playing."],
+  ["🌳","Tree","Árbol","TRÍ","The tree is big."],
+  ["🚪","Door","Puerta","DÓR","The door is open."]
+ ],
+ ex:[
+  ["fill","The ___ is smiling. (La mujer está sonriendo)","woman","Woman."],
+  ["tr","El niño está jugando","the child is playing","Presente continuo."],
+  ["fill","The door is ___. (La puerta está abierta)","open","Adjetivo."],
+  ["tr","Hay un árbol grande","there is a big tree|there is a large tree","There is."]
+ ],
+ song:null
+},
+{
+ n:128, title:"Hablar por teléfono",
+ goal:"Decir dónde estás y qué haces cuando llamas o contestas el teléfono.",
+ explain:`<p>Frases de llamada:</p>
+<ul><li><i>I'm calling from work.</i> (Llamo desde el trabajo.)</li><li><i>I'm waiting for the bus.</i> (Estoy esperando el camión.)</li><li><i>Please speak louder.</i> (Por favor, habla más fuerte.)</li></ul>`,
+ vocab:[
+  ["📞","Phone call","Llamada","FÓN KÓL","I got a phone call."],
+  ["🤫","Quiet","Silencioso o callado","KUÁI-et","Please be quiet."],
+  ["📶","Signal","Señal","SÍG-nal","The signal is weak."],
+  ["🔋","Battery","Batería","BÁ-te-ri","My battery is low."],
+  ["🔊","Loud","Fuerte (sonido)","LÁUD","Please speak louder."]
+ ],
+ ex:[
+  ["tr","Estoy llamando desde el trabajo","i am calling from work|im calling from work","Calling from."],
+  ["fill","My ___ is low. (Mi batería está baja)","battery","Battery."],
+  ["tr","Hay mala señal","there is a bad signal|there is a poor signal","Signal."],
+  ["fill","Please speak ___. (Por favor habla más fuerte)","louder|more loudly","Loud."]
+ ],
+ song:null
+},
+{
+ n:129, title:"Conversación con presente continuo",
+ goal:"Preguntar y responder qué estás haciendo en este momento.",
+ explain:`<p>Preguntas clásicas:</p>
+<ul><li><i>What are you doing?</i> (¿Qué estás haciendo?)</li><li><i>I'm cooking dinner.</i> (Estoy cocinando la cena.)</li><li><i>We are resting.</i> (Estamos descansando.)</li></ul>`,
+ vocab:[
+  ["🔧","Doing","Haciendo","DÚ-in","What are you doing?"],
+  ["😌","Relaxing","Relajándose","ri-LÁX-in","I am relaxing today."],
+  ["🛌","Resting","Descansando","RÉS-tin","We are resting now."],
+  ["🍳","Cooking","Cocinando","KÚ-kin","I am cooking dinner."],
+  ["🚗","Driving","Manejando","DRÁI-vin","I am driving now."]
+ ],
+ ex:[
+  ["tr","¿Qué estás haciendo?","what are you doing","What + are + sujeto + -ing."],
+  ["fill","I am ___ dinner. (Estoy cocinando la cena)","cooking","Cooking."],
+  ["tr","Estoy manejando ahora","i am driving now|im driving now","Driving."],
+  ["fill","We are ___. (Estamos descansando)","resting","Resting."]
+ ],
+ song:null
+},
+{
+ n:130, title:"Repaso: presente simple contra continuo",
+ goal:"Elegir entre presente simple y presente continuo según el contexto.",
+ explain:`<p>Regla rápida:</p>
+<ul><li><b>Presente simple</b>: rutinas y hechos. <i>I work every day.</i></li><li><b>Presente continuo</b>: algo que pasa ahora o temporal. <i>I am working from home this week.</i></li></ul>`,
+ vocab:[
+  ["🌟","Every day","Todos los días","ÉV-ri DÉI","I work every day."],
+  ["🕰️","Lately","Últimamente","LÉIT-li","I have been busy lately."],
+  ["⏳","Temporary","Temporal","TÉM-po-re-ri","This job is temporary."],
+  ["🔒","Permanent","Permanente","PÉR-ma-nent","I have a permanent job."],
+  ["🎓","Learning","Aprendiendo","LÉR-nin","I am learning a lot."]
+ ],
+ ex:[
+  ["fill","I ___ in Mexico. (Vivo en México — dato fijo)","live","Presente simple."],
+  ["tr","Ahora estoy trabajando desde casa","i am working from home now|im working from home now","Continuo: pasa ahora."],
+  ["fill","She ___ English every day. (Ella estudia inglés todos los días)","studies","Rutina: simple."],
+  ["tr","Estoy aprendiendo mucho","i am learning a lot|im learning a lot","Continuo."]
+ ],
+ song:null
+},
+{
+ n:131, title:"Escala de frecuencia",
+ goal:"Ordenar la frecuencia de lo que haces, de siempre a nunca.",
+ explain:`<p>De más frecuente a menos: <b>always</b> (siempre), <b>usually</b> (normalmente), <b>often</b> (a menudo), <b>sometimes</b> (a veces), <b>rarely</b> (rara vez), <b>never</b> (nunca).</p>
+<p>Pregunta: <i>How often do you go to the gym?</i> Respuesta: <i>Sometimes.</i></p>`,
+ vocab:[
+  ["🔢","Frequently","Frecuentemente","FRÍ-kuent-li","I frequently travel."],
+  ["🔄","Occasionally","De vez en cuando","o-KÉI-shon-a-li","I occasionally cook."],
+  ["🌗","Sometimes","A veces","SÁM-taims","Sometimes I walk."],
+  ["🙅","Rarely","Rara vez","RÉR-li","I rarely drink soda."],
+  ["🚫","Seldom","Casi nunca","SÉL-dom","She seldom calls."]
+ ],
+ ex:[
+  ["tr","¿Qué tan seguido vas al gimnasio?","how often do you go to the gym","How often."],
+  ["fill","I exercise ___. (Hago ejercicio de vez en cuando)","occasionally","Occasionally."],
+  ["tr","A veces camino","i sometimes walk|sometimes i walk","Sometimes."],
+  ["fill","I ___ drink soda. (Casi nunca tomo refresco)","rarely|seldom","Rarely."]
+ ],
+ song:null
+},
+{
+ n:132, title:"Posición de los adverbios de frecuencia",
+ goal:"Colocar los adverbios de frecuencia en la oración correcta.",
+ explain:`<p>Reglas de posición:</p>
+<ul><li>Con verbos normales, van <b>antes</b>: <i>I always walk.</i></li><li>Con <b>to be</b>, van <b>después</b>: <i>I am always late.</i></li><li>Con <b>can</b>, van <b>entre can y el verbo</b>: <i>I can often help.</i></li></ul>`,
+ vocab:[
+  ["📍","Position","Posición","pu-ZÍSH-on","Check the position."],
+  ["🧭","Order","Orden","ÓR-der","The order is important."],
+  ["⏰","Late","Tarde","LÉIT","I am often late."],
+  ["✅","Correct","Correcto","ko-RÉKT","The order is correct."],
+  ["🔁","Again","Otra vez","a-GÉN","Say it again, please."]
+ ],
+ ex:[
+  ["tr","Siempre camino al trabajo","i always walk to work","Antes del verbo."],
+  ["fill","I am ___ late. (Siempre llego tarde)","always","Después de to be."],
+  ["fill","I ___ help you. (A veces puedo ayudarte)","sometimes can|can sometimes","Entre can y el verbo."],
+  ["tr","Casi nunca llego tarde","i seldom am late|i am seldom late","Con to be, después."]
+ ],
+ song:null
+},
+{
+ n:133, title:"Adverbios de manera",
+ goal:"Describir cómo se hace algo con adverbios de manera.",
+ explain:`<p>Para decir <i>cómo</i> algo se hace, usa el adverbio después del verbo: <i>She speaks slowly.</i> (Ella habla despacio.)</p>
+<ul><li><b>well</b> (bien) · <b>badly</b> (mal)</li><li><b>fast</b> o <b>quickly</b> (rápido) · <b>slowly</b> (despacio)</li><li><b>hard</b> (duro, con esfuerzo)</li></ul>`,
+ vocab:[
+  ["🐢","Slowly","Despacio","SLÓ-li","Please speak slowly."],
+  ["🐇","Quickly","Rápido","KUÍK-li","Eat quickly, the bus is here."],
+  ["👍","Well","Bien","UÉL","She cooks well."],
+  ["👎","Badly","Mal","BÁD-li","I slept badly."],
+  ["💪","Hard","Duro o con esfuerzo","JÁRD","I work hard."]
+ ],
+ ex:[
+  ["tr","Habla despacio, por favor","speak slowly please|please speak slowly","Adverbio después del verbo."],
+  ["fill","She cooks ___. (Ella cocina bien)","well","Well."],
+  ["fill","I slept ___. (Dormí mal)","badly","Badly."],
+  ["tr","Trabajo duro","i work hard","Hard."]
+ ],
+ song:null
+},
+{
+ n:134, title:"Adverbios terminados en -ly",
+ goal:"Formar adverbios de manera agregando -ly.",
+ explain:`<p>Muchos adverbios se forman con <b>-ly</b>: <i>happy → happily</i>, <i>easy → easily</i>. Si termina en -y, cambia la y por i: <i>easy → easily</i>.</p>
+<ul><li><i>She sings happily.</i> (Ella canta felizmente.)</li><li><i>I finished easily.</i> (Terminé fácilmente.)</li></ul>`,
+ vocab:[
+  ["😊","Happily","Felizmente","JÁPI-li","They live happily."],
+  ["✨","Easily","Fácilmente","Í-si-li","I learn easily."],
+  ["🤫","Quietly","Tranquilamente","KUÁI-et-li","Speak quietly, please."],
+  ["🙂","Nicely","Amablemente","NÁI-sli","She talks nicely."],
+  ["🍀","Luckily","Por suerte","LÁKI-li","Luckily, it did not rain."]
+ ],
+ ex:[
+  ["fill","They live ___. (Viven felizmente)","happily","Y cambia a i."],
+  ["tr","Aprendo fácilmente","i learn easily|i learn easy","Easily."],
+  ["fill","Speak ___, please. (Habla tranquilo, por favor)","quietly","Quietly."],
+  ["tr","Por suerte llegué","luckily i arrived|luckily i got there","Luckily."]
+ ],
+ song:null
+},
+{
+ n:135, title:"Adverbios de grado",
+ goal:"Decir qué tan intenso es algo con very, too, quite y enough.",
+ explain:`<p>Los adverbios de grado van antes del adjetivo:</p>
+<ul><li><i>very</i> (muy): <i>very good</i></li><li><i>too</i> (demasiado): <i>too expensive</i></li><li><i>quite</i> (bastante): <i>quite easy</i></li><li><i>enough</i> (suficiente), va después del adjetivo: <i>good enough</i></li></ul>`,
+ vocab:[
+  ["🔥","Very","Muy","VÉ-ri","It is very hot."],
+  ["💸","Too","Demasiado","TÚ","It is too expensive."],
+  ["👌","Quite","Bastante","KUÁIT","The test was quite easy."],
+  ["✔️","Enough","Suficiente","i-NÁF","Is there enough food?"],
+  ["😄","Really","De verdad","RÍ-li","I really like it."]
+ ],
+ ex:[
+  ["tr","Está muy caliente","it is very hot|its very hot","Very antes del adjetivo."],
+  ["fill","This is ___ expensive. (Esto es demasiado caro)","too","Too."],
+  ["fill","There is ___ time. (Hay suficiente tiempo)","enough","Enough."],
+  ["tr","La prueba fue bastante fácil","the test was quite easy|the exam was quite easy","Quite."]
+ ],
+ song:null
+},
+{
+ n:136, title:"Muy y mucho",
+ goal:"Elegir entre very, much, a lot y a little.",
+ explain:`<p>Reglas:</p>
+<ul><li><b>very</b> va antes de un adjetivo o adverbio: <i>very tired</i>.</li><li><b>much</b> va en preguntas y negativas con incontables: <i>How much money?</i></li><li><b>a lot</b> (mucho) va al final: <i>I like it a lot.</i></li><li><b>a little</b> (un poco): <i>a little salt</i>.</li></ul>`,
+ vocab:[
+  ["📈","Much","Mucho (incontable)","MÁCH","Do you have much time?"],
+  ["🔝","A lot","Mucho","Á LÓT","I like it a lot."],
+  ["🤏","A little","Un poco","Á LÍ-tol","A little salt, please."],
+  ["🧂","Salt","Sal","SÓLT","Add a little salt."],
+  ["😌","Tired","Cansado","TÁIRD","I am very tired."]
+ ],
+ ex:[
+  ["tr","Me gusta mucho","i like it a lot|i like it very much","A lot."],
+  ["fill","Do you have ___ time? (¿Tienes mucho tiempo?)","much","Much en preguntas."],
+  ["tr","Un poco de sal, por favor","a little salt please|a little salt, please","A little."],
+  ["fill","I am ___ tired. (Estoy muy cansado)","very","Very antes del adjetivo."]
+ ],
+ song:null
+},
+{
+ n:137, title:"Still, just, already y yet",
+ goal:"Usar still, just, already y yet para hablar del momento de una acción.",
+ explain:`<p>Adverbios de tiempo:</p>
+<ul><li><b>still</b> (todavía, sigue): <i>She is still here.</i></li><li><b>just</b> (acabo de): <i>I just arrived.</i></li><li><b>already</b> (ya): <i>I already ate.</i></li><li><b>yet</b> (todavía, en negativas y preguntas): <i>Have you eaten yet?</i></li></ul>`,
+ vocab:[
+  ["⏳","Still","Todavía","STÍL","He is still at work."],
+  ["⏱️","Just","Acabo de","YÁST","I just arrived."],
+  ["✅","Already","Ya","ol-RÉ-di","I already ate."],
+  ["❓","Yet","Todavía (negativa o pregunta)","IÉT","Have you eaten yet?"],
+  ["🚪","Arrived","Llegó","a-RÁIVD","We have arrived."]
+ ],
+ ex:[
+  ["tr","Acabo de llegar","i just arrived|i have just arrived","Just."],
+  ["fill","He is ___ at work. (Todavía está en el trabajo)","still","Still."],
+  ["fill","Have you eaten ___? (¿Ya comiste?)","yet","Yet en preguntas."],
+  ["tr","Ya terminé","i already finished|i have already finished","Already."]
+ ],
+ song:null
+},
+{
+ n:138, title:"Adverbios para el futuro cercano",
+ goal:"Hablar de lo que pasará pronto con soon, later y recently.",
+ explain:`<p>Adverbios útiles para hablar del futuro cercano o del pasado reciente:</p>
+<ul><li><i>See you soon.</i> (Nos vemos pronto.)</li><li><i>I'll call you later.</i> (Te llamo más tarde.)</li><li><i>I finished recently.</i> (Terminé hace poco.)</li></ul>`,
+ vocab:[
+  ["🔜","Soon","Pronto","SÚN","See you soon."],
+  ["🕓","Later","Más tarde","LÉI-ter","I'll call you later."],
+  ["🆕","Recently","Hace poco","RÍ-sent-li","I started recently."],
+  ["⏭️","Next","Siguiente","NÉKST","See you next week."],
+  ["🏁","Eventually","Con el tiempo","i-VÉN-chu-a-li","Eventually, I will finish."]
+ ],
+ ex:[
+  ["tr","Nos vemos pronto","see you soon","Soon."],
+  ["fill","I'll call you ___. (Te llamo más tarde)","later","Later."],
+  ["tr","Empecé hace poco","i started recently|i recently started","Recently."],
+  ["fill","See you ___ week. (Nos vemos la próxima semana)","next","Next week."]
+ ],
+ song:null
+},
+{
+ n:139, title:"Adverbios de lugar",
+ goal:"Hablar de lugares generales con here, there, somewhere y everywhere.",
+ explain:`<p>Adverbios de lugar generales:</p>
+<ul><li><i>here</i> (aquí) · <i>there</i> (allí)</li><li><i>somewhere</i> (en algún lugar) · <i>anywhere</i> (en cualquier lugar)</li><li><i>everywhere</i> (en todas partes) · <i>nowhere</i> (en ningún lugar)</li></ul>`,
+ vocab:[
+  ["📍","Here","Aquí","JÍR","Come here, please."],
+  ["🧭","There","Allí","DÉR","The bank is over there."],
+  ["🗺️","Somewhere","En algún lugar","SÓM-uer","I left my keys somewhere."],
+  ["🌎","Everywhere","En todas partes","ÉV-ri-uer","I look everywhere."],
+  ["🚫","Nowhere","En ningún lugar","NÓ-uer","There is nowhere to park."]
+ ],
+ ex:[
+  ["tr","Ven aquí","come here","Here."],
+  ["fill","I left my keys ___. (Dejé mis llaves en algún lugar)","somewhere","Somewhere."],
+  ["fill","I look ___. (Busco en todas partes)","everywhere","Everywhere."],
+  ["tr","El banco está allí","the bank is there|the bank is over there","There."]
+ ],
+ song:null
+},
+{
+ n:140, title:"Repaso de adverbios",
+ goal:"Combinar adverbios de frecuencia, manera, grado y tiempo en una conversación.",
+ explain:`<p>Un diálogo con varios adverbios:</p>
+<p><i>A: How often do you cook?</i> (¿Qué tan seguido cocinas?)<br>
+<i>B: Usually at home. I cook quite well, but I always go slowly.</i> (Normalmente en casa. Cocino bastante bien, pero siempre voy despacio.)<br>
+<i>A: Do you still study English?</i> (¿Todavía estudias inglés?)<br>
+<i>B: Yes, I study it every day, and I already speak a little.</i> (Sí, lo estudio todos los días y ya hablo un poco.)</p>`,
+ vocab:[
+  ["💬","Conversation","Conversación","kon-ver-SÉI-shon","Let's have a conversation."],
+  ["🗨️","Speak","Hablar","SPÍK","I speak a little English."],
+  ["🍽️","Cook well","Cocinar bien","KÚK UÉL","She cooks well."],
+  ["🏡","At home","En casa","AT JÓM","We eat at home."],
+  ["🎯","Clearly","Claramente","KLÍR-li","Speak clearly, please."]
+ ],
+ ex:[
+  ["tr","¿Qué tan seguido cocinas?","how often do you cook","How often."],
+  ["fill","I ___ cook at home. (Casi siempre cocino en casa)","usually","Usually."],
+  ["tr","Todavía estudio inglés","i still study english|i still study english","Still."],
+  ["fill","Speak ___, please. (Habla claramente, por favor)","clearly","Clearly."]
+ ],
+ song:null
+},
+{
+ n:141, title:"Fechas largas",
+ goal:"Decir una fecha completa con el mes, el día ordinal y el año.",
+ explain:`<p>La fecha completa en inglés escrita o hablada:</p>
+<ul><li><i>December 13, 2026</i> → <i>December thirteenth, two thousand twenty-six</i></li><li><i>The thirteenth of December</i> (forma británica, muy usada también en México)</li></ul>`,
+ vocab:[
+  ["📆","Thirteenth","Decimotercero","zer-TÍNZ","The thirteenth is Sunday."],
+  ["📅","Twentieth","Vigésimo","TUÉN-ti-eth","My birthday is the twentieth."],
+  ["🗓️","Thirtieth","Trigésimo","ZÉR-ti-eth","Pay on the thirtieth."],
+  ["🔢","Twenty-first","Vigésimo primero","TUÉN-ti-FÉRST","Born on the twenty-first."],
+  ["🎉","Anniversary","Aniversario","a-ni-VÉR-sa-ri","Our anniversary is in June."]
+ ],
+ ex:[
+  ["tr","El trece de diciembre","the thirteenth of december|december thirteenth","Ordinal + of."],
+  ["fill","The ___ of May. (El segundo de mayo)","second","Ordinal de segundo."],
+  ["tr","Dos mil veintiséis","two thousand twenty six|two thousand twenty-six","Año en partes."],
+  ["fill","Our ___ is in June. (Nuestro aniversario es en junio)","anniversary","Anniversary."]
+ ],
+ song:null
+},
+{
+ n:142, title:"Formatos de fecha: México y Estados Unidos",
+ goal:"Entender la diferencia entre escribir la fecha en México y en Estados Unidos.",
+ explain:`<p>Es una trampa común. En México escribimos <b>día/mes/año</b>, y en Estados Unidos <b>mes/día/año</b>:</p>
+<ul><li>13/12/2026 en México = <i>December 13, 2026</i></li><li>12/13/2026 en Estados Unidos = <i>December 13, 2026</i></li></ul>
+<p>Cuando hay duda, escribe el mes con letras: <i>13 December 2026</i>.</p>`,
+ vocab:[
+  ["🔁","Order","Orden","ÓR-der","The order is day, month, year."],
+  ["⚖️","Difference","Diferencia","DÍ-fe-rens","There is a difference."],
+  ["📝","Abbreviation","Abreviatura","a-bri-vi-EÍ-shon","Jan. is an abbreviation."],
+  ["🧾","Format","Formato","FÓR-mat","The date format is different."],
+  ["🇺🇸","United States","Estados Unidos","yu-NÁI-ted STÉITS","In the United States, we write the month first."]
+ ],
+ ex:[
+  ["fill","In the US, the ___ comes first. (En EE. UU. el mes va primero)","month","Mes primero."],
+  ["tr","En México escribimos el día primero","in mexico we write the day first|in mexico we write day first","Día primero."],
+  ["fill","The order is day, month, ___. (El orden es día, mes, año)","year","Año al final."],
+  ["tr","Hay una diferencia","there is a difference","Difference."]
+ ],
+ song:null
+},
+{
+ n:143, title:"Leer los años",
+ goal:"Decir años como 1990 o 2005 en inglés.",
+ explain:`<p>Los años se leen en dos partes: <i>1990</i> = <i>nineteen ninety</i>. <i>2005</i> = <i>two thousand five</i>. <i>2026</i> = <i>twenty twenty-six</i>.</p>
+<p>La década se dice <i>the nineties</i> (los noventa), <i>the eighties</i> (los ochenta).</p>`,
+ vocab:[
+  ["🕰️","Decade","Década","DÉ-keid","The eighties were a fun decade."],
+  ["🔢","Nineteen","Diecinueve","NÁIN-TÍN","Nineteen eighty."],
+  ["💯","Hundred","Cien","JÁN-dred","One hundred."],
+  ["🔢","Thousand","Mil","TÁU-zand","Two thousand."],
+  ["8️⃣","Eighty","Ochenta","ÉI-ti","Nineteen eighty."]
+ ],
+ ex:[
+  ["tr","Mil novecientos noventa","nineteen ninety","Año en dos partes."],
+  ["fill","Two ___ five. (Dos mil cinco)","thousand","Thousand."],
+  ["tr","Cien","one hundred|a hundred|hundred","Hundred."],
+  ["fill","The eighties were a fun ___. (Los ochenta fueron una década divertida)","decade","Decade."]
+ ],
+ song:null
+},
+{
+ n:144, title:"Fecha de nacimiento",
+ goal:"Preguntar y decir cuándo y dónde naciste.",
+ explain:`<p>Preguntas comunes:</p>
+<ul><li><i>When were you born?</i> (¿Cuándo naciste?)</li><li><i>Where were you born?</i> (¿Dónde naciste?)</li><li><i>What is your date of birth?</i> (¿Cuál es tu fecha de nacimiento?)</li></ul>
+<p>Para responder: <i>I was born in Toluca.</i></p>`,
+ vocab:[
+  ["👶","Born","Nacido o nacida","BÓRN","I was born in Mexico."],
+  ["📍","Place","Lugar","PLÉIS","What is your birth place?"],
+  ["🪪","Name","Nombre","NÉIM","What is your name?"],
+  ["🏙️","City","Ciudad","SÍ-ti","I live in a big city."],
+  ["📅","Date of birth","Fecha de nacimiento","DÉIT OV BÉRZ","What is your date of birth?"]
+ ],
+ ex:[
+  ["tr","¿Cuándo naciste?","when were you born","Were born."],
+  ["fill","I was ___ in Toluca. (Nací en Toluca)","born","Born."],
+  ["tr","¿Cuál es tu nombre?","what is your name|whats your name","Name."],
+  ["fill","What is your ___ of birth? (¿Cuál es tu fecha de nacimiento?)","date","Date of birth."]
+ ],
+ song:null
+},
+{
+ n:145, title:"Hablar de la edad",
+ goal:"Preguntar y decir la edad, y comparar quién es mayor o menor.",
+ explain:`<p>Para la edad usa <b>How old are you?</b> y responde con <b>I am</b> + número + <i>years old</i>: <i>I am thirty years old.</i></p>
+<p>Para comparar: <i>My brother is older.</i> (Mi hermano es mayor.) <i>My sister is younger.</i> (Mi hermana es menor.)</p>`,
+ vocab:[
+  ["🧓","Old","Viejo o de edad","ÓLD","How old are you?"],
+  ["👶","Young","Joven","YÁNG","She is young."],
+  ["🧑","Adult","Adulto","A-DÁLT","I am an adult."],
+  ["👴","Older","Mayor","ÓL-der","My brother is older."],
+  ["🧒","Younger","Menor","YÁNG-guer","My sister is younger."]
+ ],
+ ex:[
+  ["tr","¿Cuántos años tienes?","how old are you","How old."],
+  ["fill","I am thirty ___ old. (Tengo treinta años)","years","Years old."],
+  ["tr","Mi hermano es mayor","my brother is older","Older."],
+  ["fill","She is ___. (Ella es joven)","young","Young."]
+ ],
+ song:null
+},
+{
+ n:146, title:"Festivos mexicanos",
+ goal:"Nombrar los días festivos de México en inglés.",
+ explain:`<p>Algunos festivos mexicanos en inglés:</p>
+<ul><li><i>Independence Day</i> (Día de la Independencia, 16 de septiembre)</li><li><i>Day of the Dead</i> (Día de Muertos, 1 y 2 de noviembre)</li><li><i>Christmas</i> (Navidad) · <i>New Year's Eve</i> (Víspera de Año Nuevo)</li></ul>`,
+ vocab:[
+  ["🎆","Independence","Independencia","in-di-PÉN-dens","Independence Day is in September."],
+  ["💀","Day of the Dead","Día de Muertos","DÉI OV ZE DÉD","We visit the cemetery on Day of the Dead."],
+  ["🎄","Christmas","Navidad","KRÍS-mas","Christmas is in December."],
+  ["🥳","New Year's Eve","Víspera de Año Nuevo","nu YÍRS ÍV","We celebrate New Year's Eve."],
+  ["🎪","Festival","Festival","FÉS-ti-vol","There is a festival in town."]
+ ],
+ ex:[
+  ["tr","La Navidad es en diciembre","christmas is in december","In + mes."],
+  ["fill","Independence Day is in ___. (El Día de la Independencia es en septiembre)","september","September."],
+  ["tr","Celebramos el Día de Muertos","we celebrate day of the dead","Celebrate."],
+  ["fill","We celebrate New ___ Eve. (Celebramos la víspera de Año Nuevo)","year|years","New Year's Eve."]
+ ],
+ song:null
+},
+{
+ n:147, title:"Festivos de Estados Unidos",
+ goal:"Reconocer los festivos estadounidenses que aparecen en series, películas y trabajo.",
+ explain:`<p>Festivos de Estados Unidos que verás mucho:</p>
+<ul><li><i>Thanksgiving</i> (Día de Acción de Gracias, cuarto jueves de noviembre)</li><li><i>Halloween</i> (31 de octubre)</li><li><i>Labor Day</i> (Día del Trabajo, primer lunes de septiembre)</li><li><i>Fourth of July</i> (4 de julio)</li></ul>`,
+ vocab:[
+  ["🦃","Thanksgiving","Día de Acción de Gracias","tanks-GÍ-ving","We eat turkey on Thanksgiving."],
+  ["🎃","Halloween","Halloween","JÁ-lo-uín","Halloween is in October."],
+  ["🛠️","Labor Day","Día del Trabajo","LÉI-bor DÉI","Labor Day is a holiday."],
+  ["🎆","Fourth of July","Cuatro de julio","FÓRTH OV yu-LÁI","We watch fireworks on the Fourth of July."],
+  ["🎖️","Memorial Day","Día de los Caídos","me-MÓ-rial DÉI","Memorial Day is in May."]
+ ],
+ ex:[
+  ["tr","Halloween es en octubre","halloween is in october","In + mes."],
+  ["fill","___ is in November. (Thanksgiving es en noviembre)","thanksgiving","Thanksgiving."],
+  ["tr","Día del Trabajo","labor day|labour day","Labor Day."],
+  ["fill","The Fourth of ___. (El cuatro de julio)","july","July."]
+ ],
+ song:null
+},
+{
+ n:148, title:"Hace mucho tiempo",
+ goal:"Decir cuánto tiempo hace que pasó algo con ago, last y next.",
+ explain:`<p>Para hablar del pasado usa:</p>
+<ul><li><i>two years ago</i> (hace dos años), <i>long ago</i> (hace mucho)</li><li><i>last year</i> (el año pasado), <i>next year</i> (el próximo año)</li></ul>
+<p>Con <b>ago</b>, el tiempo va primero: <i>five minutes ago</i>. Con <b>last</b> y <b>next</b> no usamos <i>the</i>.</p>`,
+ vocab:[
+  ["⌛","Years ago","Hace años","YÍRS a-GÓ","I met him years ago."],
+  ["🗓️","Last year","El año pasado","LÁST YÍR","I started last year."],
+  ["🔜","Next year","El próximo año","NÉKST YÍR","I will travel next year."],
+  ["🕰️","Long ago","Hace mucho tiempo","LÓNG a-GÓ","That was long ago."],
+  ["📆","This year","Este año","DÍS YÍR","This year is going well."]
+ ],
+ ex:[
+  ["tr","Llegué hace dos años","i arrived two years ago|i came two years ago","Ago al final."],
+  ["fill","I started ___ year. (Empecé el año pasado)","last","Last year."],
+  ["tr","El próximo año","next year","Next year."],
+  ["fill","We moved here a ___ time ago. (Nos mudamos hace mucho tiempo)","long","Long ago."]
+ ],
+ song:null
+},
+{
+ n:149, title:"For y since: desde y durante",
+ goal:"Usar for con duraciones y since con puntos en el tiempo.",
+ explain:`<p>Dos reglas clave:</p>
+<ul><li><b>for</b> + duración: <i>for two hours</i>, <i>for three years</i>.</li><li><b>since</b> + punto de inicio: <i>since 2020</i>, <i>since Monday</i>.</li></ul>
+<p>Ejemplo: <i>I have lived here since 2020.</i> (Vivo aquí desde 2020.)</p>`,
+ vocab:[
+  ["⏳","Duration","Duración","dú-RÉI-shon","What is the duration?"],
+  ["📅","Period","Periodo","PÍ-ri-od","It was a short period."],
+  ["♾️","Forever","Para siempre","fo-RÉV-er","I will love you forever."],
+  ["▶️","Started","Empezó","STÁR-ted","It started in May."],
+  ["🔚","Ended","Terminó","ÉN-ded","The class ended at noon."]
+ ],
+ ex:[
+  ["fill","I have lived here ___ 2020. (Vivo aquí desde 2020)","since","Since + punto."],
+  ["tr","Estudié durante dos horas","i studied for two hours|i studied for 2 hours","For + duración."],
+  ["fill","I have worked here ___ three years. (Trabajo aquí desde hace tres años)","for","For + duración."],
+  ["tr","Empezó en mayo","it started in may|it started in may","Started."]
+ ],
+ song:null
+},
+{
+ n:150, title:"Repaso de fechas y tiempo",
+ goal:"Repasar fechas, años y expresiones de tiempo del pasado y del futuro.",
+ explain:`<p>Un repaso breve de tiempo:</p>
+<ul><li><b>past</b> (pasado), <b>present</b> (presente), <b>future</b> (futuro)</li></ul>
+<p><i>In the past, I lived in Puebla.</i> (En el pasado viví en Puebla.) <i>Now, I live in Toluca.</i> (Ahora vivo en Toluca.)</p>`,
+ vocab:[
+  ["🕰️","Past","Pasado","PÁST","In the past, I lived in Puebla."],
+  ["🔮","Future","Futuro","FIÚ-cher","In the future, I want to travel."],
+  ["📜","History","Historia","JÍS-to-ri","I like history."],
+  ["🏛️","Museum","Museo","miu-SÍ-um","The museum is closed."],
+  ["⏺️","Present","Presente","PRÉ-sent","The present is now."]
+ ],
+ ex:[
+  ["tr","Nací en mil novecientos noventa","i was born in nineteen ninety","Año en dos partes."],
+  ["fill","In the ___, I lived in Puebla. (En el pasado viví en Puebla)","past","Past."],
+  ["tr","Me gusta la historia","i like history","History."],
+  ["fill","The ___ is now. (El presente es ahora)","present","Present."]
+ ],
+ song:null
+}
+);
+
 /* ---- js/data/lecciones-15-30.js ---- */
 /* Lecciones 15 a 30. Se agregan al arreglo LESSONS definido en base.js.
    vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
@@ -1146,6 +2183,1012 @@ LESSONS.push(
   ["fill","Can I leave a ___? (¿Puedo dejar un mensaje?)","message","Sustantivo."],
   ["fill","I have an ___ at ten. (Tengo una cita a las diez)","appointment","Cita."],
   ["tr","Espere, por favor","hold on please|hold on, please","Hold on = espere."]
+ ],
+ song:null
+}
+);
+
+/* ---- js/data/lecciones-151-175.js ---- */
+/* Lecciones 151 a 175 (Bloque 2 · Tiempo y rutina · A1).
+   vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
+   ex:    [tipo, pregunta, respuesta(s) separadas por |, pista] */
+LESSONS.push(
+{
+ n:151, title:"Qué tan seguido: how often",
+ goal:"Preguntar y responder con qué frecuencia haces algo.",
+ explain:`<p>Para preguntar la frecuencia usa <b>How often do you...?</b> Para responder, usa un adverbio o una frase de tiempo:</p>
+<ul><li><i>Once a week.</i> (Una vez a la semana.)</li><li><i>Every day.</i> (Todos los días.)</li><li><i>Regularly.</i> (Regularmente.)</li></ul>`,
+ vocab:[
+  ["🔁","Repeat","Repetir","ri-PÍT","Repeat after me."],
+  ["🔢","Frequency","Frecuencia","FRÍ-kuen-si","What is the frequency?"],
+  ["🌀","Regularly","Regularmente","RÉG-yu-lar-li","I exercise regularly."],
+  ["⏱️","Constantly","Constantemente","KÁN-stant-li","My phone rings constantly."],
+  ["🔂","Repeatedly","Repetidamente","ri-PÍ-ted-li","I repeatedly forget my keys."]
+ ],
+ ex:[
+  ["tr","¿Qué tan seguido vas al cine?","how often do you go to the movies|how often do you go to the cinema","How often."],
+  ["fill","I exercise ___. (Hago ejercicio regularmente)","regularly","Regularly."],
+  ["tr","Una vez al mes","once a month","Once a month."],
+  ["fill","How ___ do you eat out? (¿Qué tan seguido comes fuera?)","often","How often."]
+ ],
+ song:null
+},
+{
+ n:152, title:"Cuánto tiempo: how long",
+ goal:"Preguntar y decir cuánto dura algo con how long.",
+ explain:`<p>Para la duración usa <b>How long</b> y responde con <b>for</b> o con una cantidad de tiempo:</p>
+<ul><li><i>How long do you study?</i> (¿Cuánto tiempo estudias?)</li><li><i>Two hours.</i> / <i>For two hours.</i></li></ul>`,
+ vocab:[
+  ["⌛","Long","Largo","LÓNG","It's a long trip."],
+  ["⏳","Short","Corto","SHÓRT","It's a short walk."],
+  ["📏","Length","Largo (medida)","LÉNGTH","What is the length?"],
+  ["🕓","Hour","Hora","ÁUR","An hour is sixty minutes."],
+  ["📆","Weeks","Semanas","UÍKS","Two weeks is enough."]
+ ],
+ ex:[
+  ["tr","¿Cuánto tiempo estudias?","how long do you study","How long."],
+  ["fill","It is a ___ walk. (Es una caminata corta)","short","Short."],
+  ["tr","Una hora","one hour|an hour|a hour","Hour."],
+  ["fill","How ___ is the trip? (¿Qué tan largo es el viaje?)","long","Long."]
+ ],
+ song:null
+},
+{
+ n:153, title:"Cuántos: how many (contables)",
+ goal:"Preguntar cantidades de cosas que se cuentan con how many.",
+ explain:`<p>Con sustantivos que se cuentan (libros, zapatos, personas) usa <b>How many</b> + plural:</p>
+<ul><li><i>How many books do you have?</i> (¿Cuántos libros tienes?)</li><li><i>How many children do you have?</i> (¿Cuántos hijos tienes?)</li></ul>`,
+ vocab:[
+  ["📚","Book","Libro","BÚK","How many books do you have?"],
+  ["👕","Shirt","Camisa","SHÖRT","I have three shirts."],
+  ["🧦","Sock","Calcetín","SÁK","I need two socks."],
+  ["🧢","Hat","Sombrero o gorra","JÁT","He has a red hat."],
+  ["👟","Shoe","Zapato","SHÚ","These shoes are new."]
+ ],
+ ex:[
+  ["tr","¿Cuántos libros tienes?","how many books do you have","How many + plural."],
+  ["fill","How ___ children do you have? (¿Cuántos hijos tienes?)","many","Many con contables."],
+  ["tr","Tengo dos zapatos","i have two shoes","Shoe, plural shoes."],
+  ["fill","He has three ___. (Tiene tres sombreros)","hats","Plural."]
+ ],
+ song:null
+},
+{
+ n:154, title:"Cuánto: how much (incontables)",
+ goal:"Preguntar cantidades de cosas que no se cuentan con how much.",
+ explain:`<p>Con sustantivos incontables (dinero, tiempo, azúcar, sal) usa <b>How much</b>:</p>
+<ul><li><i>How much money do you need?</i> (¿Cuánto dinero necesitas?)</li><li><i>How much sugar?</i> (¿Cuánta azúcar?)</li></ul>`,
+ vocab:[
+  ["💵","Money","Dinero","MÁ-ni","How much money do you need?"],
+  ["⏳","Time","Tiempo","TÁIM","How much time do we have?"],
+  ["🛢️","Gas","Gasolina","GÁS","How much gas is left?"],
+  ["☕","Sugar","Azúcar","SHÚ-gar","How much sugar do you want?"],
+  ["🧂","Salt","Sal","SÓLT","Add a little salt."]
+ ],
+ ex:[
+  ["tr","¿Cuánto dinero tienes?","how much money do you have","How much + incontable."],
+  ["fill","How ___ time do we have? (¿Cuánto tiempo tenemos?)","much","Much."],
+  ["tr","Un poco de sal","a little salt|a bit of salt","Little."],
+  ["fill","How ___ sugar? (¿Cuánta azúcar?)","much","Much."]
+ ],
+ song:null
+},
+{
+ n:155, title:"Qué tan lejos: how far",
+ goal:"Preguntar y decir la distancia entre lugares.",
+ explain:`<p>Para la distancia usa <b>How far</b>. Las unidades comunes son <b>kilometers</b> (kilómetros), <b>miles</b> (millas) y <b>blocks</b> (cuadras):</p>
+<ul><li><i>How far is the airport?</i> (¿Qué tan lejos está el aeropuerto?)</li><li><i>It is five kilometers.</i></li></ul>`,
+ vocab:[
+  ["📏","Distance","Distancia","DÍS-tans","What is the distance?"],
+  ["📐","Kilometer","Kilómetro","ki-LÓ-mi-ter","It is ten kilometers away."],
+  ["🛣️","Mile","Milla","MÁIL","The store is five miles away."],
+  ["🧱","Block","Cuadra","BLÁK","Two blocks from here."],
+  ["🚶","Meter","Metro (medida)","MÍ-ter","Two hundred meters."]
+ ],
+ ex:[
+  ["tr","¿Qué tan lejos está el aeropuerto?","how far is the airport","How far."],
+  ["fill","It's ten ___ away. (Está a diez kilómetros)","kilometers|kilometres|kilometer","Kilometers."],
+  ["tr","A dos cuadras","two blocks away|two blocks","Blocks."],
+  ["fill","The store is five ___ from here. (La tienda está a cinco millas de aquí)","miles|mile","Miles."]
+ ],
+ song:null
+},
+{
+ n:156, title:"La familia y la edad",
+ goal:"Hablar de la edad de tus hijos, padres y familiares.",
+ explain:`<p>Para hablar de familiares y edad:</p>
+<ul><li><i>How old is your daughter?</i> (¿Cuántos años tiene tu hija?)</li><li><i>My son is two.</i> (Mi hijo tiene dos años.)</li></ul>`,
+ vocab:[
+  ["👧","Daughter","Hija","DÓ-ter","My daughter is five."],
+  ["👦","Son","Hijo","SÁN","Her son is three."],
+  ["👨","Father","Padre","FÁ-der","My father is kind."],
+  ["👩","Mother","Madre","MÁ-der","My mother cooks well."],
+  ["👶","Baby","Bebé","BÉI-bi","The baby is sleeping."]
+ ],
+ ex:[
+  ["tr","¿Cuántos años tiene tu hija?","how old is your daughter","How old."],
+  ["fill","My ___ is two. (Mi hijo tiene dos años)","son","Son."],
+  ["tr","Mi madre es mayor","my mother is older","Older."],
+  ["fill","The ___ is sleeping. (El bebé está dormido)","baby","Baby."]
+ ],
+ song:null
+},
+{
+ n:157, title:"Cuánto tarda: how long does it take",
+ goal:"Preguntar y decir cuánto tiempo tarda algo en hacerse.",
+ explain:`<p>Para preguntar cuánto tarda algo usa <b>How long does it take?</b>, y responde con <b>It takes</b> + tiempo:</p>
+<ul><li><i>How long does it take to get there?</i> (¿Cuánto tarda llegar allá?)</li><li><i>It takes thirty minutes.</i> (Tarda treinta minutos.)</li></ul>`,
+ vocab:[
+  ["🧭","Journey","Trayecto","YÉR-ni","The journey is long."],
+  ["⚡","Quick","Rápido","KUÍK","It was a quick trip."],
+  ["🐢","Slow","Lento","SLÓ","The bus is slow."],
+  ["⏱️","Minutes","Minutos","MÍ-nits","It takes ten minutes."],
+  ["✔️","Enough","Suficiente","i-NÁF","Is there enough time?"]
+ ],
+ ex:[
+  ["tr","¿Cuánto tiempo tarda llegar?","how long does it take to get there|how long does it take","It takes."],
+  ["fill","It takes thirty ___. (Tarda treinta minutos)","minutes","Minutes."],
+  ["tr","Es un viaje rápido","it is a quick journey|its a quick journey","Quick."],
+  ["fill","The bus is ___. (El camión es lento)","slow","Slow."]
+ ],
+ song:null
+},
+{
+ n:158, title:"Cuántas veces: how many times",
+ goal:"Contar veces con times, twice y thrice.",
+ explain:`<p>Para decir cuántas veces: <b>once</b> (una vez), <b>twice</b> (dos veces), <b>three times</b> (tres veces).</p>
+<ul><li><i>How many times a week?</i> (¿Cuántas veces a la semana?)</li><li><i>I visit my mom three times a month.</i></li></ul>`,
+ vocab:[
+  ["🔁","Times","Veces","TÁIMS","I go three times."],
+  ["3️⃣","Thrice","Tres veces","THRÁIS","I have seen it thrice."],
+  ["🔢","Several","Varios","SÉ-vral","I called several times."],
+  ["🔻","Few","Pocos","FIÚ","There are few stores here."],
+  ["☝️","Single","Único","SÍN-gol","She has a single job."]
+ ],
+ ex:[
+  ["tr","¿Cuántas veces a la semana?","how many times a week","How many times."],
+  ["fill","I visit my mom three ___. (Visito a mi mamá tres veces)","times","Times."],
+  ["tr","Hay pocas tiendas aquí","there are few stores here|there are few shops here","Few."],
+  ["fill","I have seen it ___ times. (Lo he visto varias veces)","several","Several."]
+ ],
+ song:null
+},
+{
+ n:159, title:"Más, menos e igual: more, less, fewer",
+ goal:"Comparar cantidades con more, less y fewer.",
+ explain:`<p>Para comparar cantidades:</p>
+<ul><li><b>more</b> (más) para incontables y contables: <i>more time</i>, <i>more friends</i>.</li><li><b>less</b> (menos) para incontables: <i>less money</i>.</li><li><b>fewer</b> (menos) para contables: <i>fewer people</i>.</li></ul>`,
+ vocab:[
+  ["➕","More","Más","MÓR","I want more time."],
+  ["➖","Less","Menos","LÉS","I have less money."],
+  ["🔢","Fewer","Menos (contables)","FIÚ-er","Fewer people came."],
+  ["⚖️","Equal","Igual","Í-kuel","Both are equal."],
+  ["🔝","Most","La mayoría o más","MÓST","Most people like it."]
+ ],
+ ex:[
+  ["fill","I have ___ time than you. (Tengo menos tiempo que tú)","less","Less con incontables."],
+  ["tr","Tengo más amigos","i have more friends","More."],
+  ["fill","There are ___ cars today. (Hay menos carros hoy)","fewer","Fewer con contables."],
+  ["tr","La mayoría de la gente","most people","Most."]
+ ],
+ song:null
+},
+{
+ n:160, title:"Repaso de cantidades y frecuencia",
+ goal:"Repasar las preguntas de cantidad y frecuencia del bloque.",
+ explain:`<p>Resumen de preguntas de cantidad:</p>
+<ul><li><b>How many</b> + contables · <b>How much</b> + incontables</li><li><b>How often</b> (frecuencia) · <b>How long</b> (duración) · <b>How far</b> (distancia)</li></ul>`,
+ vocab:[
+  ["📊","Quantity","Cantidad","KUÁN-ti-ti","What is the quantity?"],
+  ["🔢","Number","Número","NÁM-ber","Write a number."],
+  ["🧮","Count","Contar","KÁUNT","Can you count to ten?"],
+  ["✏️","Estimate","Estimar","ÉS-ti-meit","Estimate the cost."],
+  ["🔍","Exact","Exacto","ig-ZÁCT","I need the exact amount."]
+ ],
+ ex:[
+  ["fill","Can you ___ to ten? (¿Puedes contar hasta diez?)","count","Count."],
+  ["tr","¿Cuántas personas hay?","how many people are there","How many."],
+  ["fill","How ___ milk do you want? (¿Cuánta leche quieres?)","much","How much."],
+  ["tr","Dame una cantidad exacta","give me an exact amount|give me the exact amount","Exact."]
+ ],
+ song:null
+},
+{
+ n:161, title:"Preposiciones de lugar: in, on y at",
+ goal:"Ubicar objetos con in, on y at.",
+ explain:`<p>En lugares:</p>
+<ul><li><b>in</b> dentro de algo: <i>in the box</i></li><li><b>on</b> sobre una superficie: <i>on the shelf</i></li><li><b>at</b> en un lugar o punto: <i>at the mall</i>, <i>at home</i></li></ul>`,
+ vocab:[
+  ["📦","Box","Caja","BÁKS","The keys are in the box."],
+  ["🛒","Cart","Carrito","KÁRT","Put it in the cart."],
+  ["🗄️","Shelf","Estante","SHÉLF","The book is on the shelf."],
+  ["🏬","Mall","Centro comercial","MÓL","We meet at the mall."],
+  ["🧺","Basket","Canasta","BÁS-ket","Put the bread in the basket."]
+ ],
+ ex:[
+  ["fill","The keys are ___ the box. (Las llaves están en la caja)","in","Dentro."],
+  ["fill","The book is ___ the shelf. (El libro está en el estante)","on","Sobre."],
+  ["tr","Nos vemos en el centro comercial","we meet at the mall|we meet at the shopping mall","At."],
+  ["fill","I am ___ home. (Estoy en casa)","at","At home."]
+ ],
+ song:null
+},
+{
+ n:162, title:"By y until: límite y duración",
+ goal:"Diferenciar by (antes de, a más tardar) y until (hasta).",
+ explain:`<p>Son fáciles de confundir:</p>
+<ul><li><b>by</b> = a más tardar, antes de un límite: <i>Finish it by five.</i></li><li><b>until</b> = hasta que, durante un periodo: <i>I work until five.</i></li></ul>`,
+ vocab:[
+  ["⛔","Limit","Límite","LÍ-mit","There is a time limit."],
+  ["📌","Due","Vence","DIÚ","The report is due Friday."],
+  ["🔚","Ends","Termina","ÉNDS","The class ends at six."],
+  ["▶️","Starts","Empieza","STÁRTS","The movie starts at eight."],
+  ["⏰","Expire","Vencer","ik-SPÁIR","The offer will expire soon."]
+ ],
+ ex:[
+  ["fill","Finish it ___ five. (Termínalo a más tardar a las cinco)","by","By = a más tardar."],
+  ["tr","Trabajo hasta las cinco","i work until five|i work till five","Until."],
+  ["fill","The report is ___ Friday. (El informe vence el viernes)","due","Due."],
+  ["tr","Para el viernes","by friday","By."]
+ ],
+ song:null
+},
+{
+ n:163, title:"During, for y while",
+ goal:"Usar during, for y while para hablar de duración y acciones simultáneas.",
+ explain:`<p>Diferencias clave:</p>
+<ul><li><b>during</b> + sustantivo: <i>during the movie</i> (durante la película).</li><li><b>for</b> + tiempo: <i>for two hours</i> (por dos horas).</li><li><b>while</b> + oración: <i>while I cook</i> (mientras cocino).</li></ul>`,
+ vocab:[
+  ["🎭","Show","Función o espectáculo","SHÓ","The show starts at eight."],
+  ["🌀","While","Mientras","UÁIL","While I cook, you clean."],
+  ["🎤","Concert","Concierto","KÁN-sert","We went to a concert."],
+  ["⏳","Meanwhile","Mientras tanto","MÍN-uail","Meanwhile, I wait."],
+  ["🎫","Interval","Intermedio","ÍN-ter-vol","We talk at the interval."]
+ ],
+ ex:[
+  ["fill","I slept ___ the movie. (Dormí durante la película)","during","During."],
+  ["tr","Estudié por dos horas","i studied for two hours|i studied for 2 hours","For."],
+  ["fill","___ I cook, you clean. (Mientras cocino, tú limpias)","while","While."],
+  ["tr","Mientras tanto, espero","meanwhile i wait|in the meantime i wait|meanwhile i am waiting","Meanwhile."]
+ ],
+ song:null
+},
+{
+ n:164, title:"Between y among: entre",
+ goal:"Usar between para dos cosas y among para varias.",
+ explain:`<p>Regla básica:</p>
+<ul><li><b>between</b> + dos cosas o personas: <i>between the two stores</i>.</li><li><b>among</b> + grupo: <i>among my friends</i>.</li></ul>`,
+ vocab:[
+  ["↔️","Between","Entre (dos)","bi-TUÍN","Sit between us."],
+  ["👥","Among","Entre (varios)","a-MÓNG","Among my friends, I am the oldest."],
+  ["🏙️","City","Ciudad","SÍ-ti","I live in a big city."],
+  ["↕️","Middle","Medio","MÍ-dol","In the middle of the room."],
+  ["🔀","Center","Centro","SÉN-ter","We are in the center of town."]
+ ],
+ ex:[
+  ["fill","The bank is ___ the two stores. (El banco está entre las dos tiendas)","between","Between = dos."],
+  ["tr","Entre mis amigos","among my friends","Among = varios."],
+  ["fill","The table is in the ___ of the room. (La mesa está en medio del cuarto)","middle","Middle."],
+  ["tr","La ciudad","the city","City."]
+ ],
+ song:null
+},
+{
+ n:165, title:"Across, through y along",
+ goal:"Describir un movimiento sobre, a través de o a lo largo de un lugar.",
+ explain:`<p>Para movimientos:</p>
+<ul><li><b>across</b> (al otro lado de): <i>across the street</i>.</li><li><b>through</b> (a través de): <i>through the park</i>.</li><li><b>along</b> (a lo largo de): <i>along the river</i>.</li></ul>`,
+ vocab:[
+  ["🌉","River","Río","RÍ-ver","We walk along the river."],
+  ["🌳","Garden","Jardín","GÁR-den","The garden is big."],
+  ["↔️","Across","Al otro lado de","a-KRÓS","Walk across the street."],
+  ["🚶","Through","A través de","zru","We walk through the park."],
+  ["🛤️","Along","A lo largo de","a-LÓNG","We walk along the road."]
+ ],
+ ex:[
+  ["fill","Walk ___ the street. (Cruza la calle)","across","Across."],
+  ["tr","Caminamos junto al río","we walk along the river","Along."],
+  ["fill","We walk ___ the park. (Caminamos por el parque)","through","Through."],
+  ["tr","Un jardín grande","a big garden|a large garden","Garden."]
+ ],
+ song:null
+},
+{
+ n:166, title:"Over, under, above y below",
+ goal:"Ubicar cosas arriba y abajo con over, under, above y below.",
+ explain:`<p>Arriba y abajo:</p>
+<ul><li><b>over</b>: sobre, por encima (con movimiento o cubriendo): <i>over the bridge</i>.</li><li><b>under</b>: debajo: <i>under the table</i>.</li><li><b>above</b>: arriba de (sin contacto): <i>above the door</i>.</li><li><b>below</b>: abajo de: <i>below us</i>.</li></ul>`,
+ vocab:[
+  ["🌈","Over","Sobre o encima","Ó-ver","The bridge is over the river."],
+  ["⬇️","Under","Debajo de","ÁN-der","The cat is under the table."],
+  ["⬆️","Above","Arriba de","a-BÁV","The sign is above the door."],
+  ["⬇️","Below","Abajo de","bi-LÓU","The floor is below us."],
+  ["🐈","Cat","Gato","KÁT","My cat sleeps."]
+ ],
+ ex:[
+  ["fill","The cat is ___ the table. (El gato está debajo de la mesa)","under","Under."],
+  ["tr","El letrero está arriba de la puerta","the sign is above the door|the sign is over the door","Above."],
+  ["fill","The plane flies ___ the clouds. (El avión vuela sobre las nubes)","over","Over."],
+  ["tr","Abajo de nosotros","below us","Below."]
+ ],
+ song:null
+},
+{
+ n:167, title:"Into, onto, out of y off",
+ goal:"Describir movimientos hacia dentro, sobre, fuera y desprendiéndose.",
+ explain:`<p>Movimiento con destino:</p>
+<ul><li><b>into</b>: hacia dentro de: <i>go into the room</i>.</li><li><b>onto</b>: hacia encima de: <i>jump onto the bed</i>.</li><li><b>out of</b>: fuera de: <i>get out of the car</i>.</li><li><b>off</b>: separado de una superficie: <i>take it off the table</i>.</li></ul>`,
+ vocab:[
+  ["➡️","Into","Hacia dentro de","ÍN-tu","Go into the room."],
+  ["⬆️","Onto","Hacia encima de","ÁN-tu","Jump onto the bed."],
+  ["🚪","Out of","Fuera de","AÚT OV","Get out of the car."],
+  ["📴","Off","Separado o quitado","ÓF","Take the bag off the table."],
+  ["🧥","Jacket","Chaqueta","YÁ-ket","Take off your jacket."]
+ ],
+ ex:[
+  ["fill","Get ___ the car. (Sal del carro)","out of","Out of."],
+  ["tr","Entra al cuarto","go into the room|get into the room","Into."],
+  ["fill","Take your jacket ___ the chair. (Quita tu chaqueta de la silla)","off","Off."],
+  ["tr","Súbete a la cama","jump onto the bed|get onto the bed","Onto."]
+ ],
+ song:null
+},
+{
+ n:168, title:"Next to, beside, opposite y nearby",
+ goal:"Ubicar cosas al lado o enfrente con beside, opposite y nearby.",
+ explain:`<p>Al lado y enfrente:</p>
+<ul><li><b>beside</b> / <b>next to</b> (junto a, al lado de): <i>She sits beside me.</i></li><li><b>opposite</b> (enfrente de): <i>opposite the church</i>.</li><li><b>nearby</b> (cerca de aquí): <i>The park is nearby.</i></li></ul>`,
+ vocab:[
+  ["🤏","Beside","Junto a","bi-SÁID","She sits beside me."],
+  ["🔁","Opposite","Enfrente de","ÁP-o-sit","The bank is opposite the church."],
+  ["⛪","Church","Iglesia","CHÉRCH","The church is old."],
+  ["📍","Nearby","Cerca de aquí","NÍR-bái","The park is nearby."],
+  ["🚪","Next to","Al lado de","NÉKST TU","The shop is next to the bank."]
+ ],
+ ex:[
+  ["fill","She sits ___ me. (Se sienta junto a mí)","beside|next to","Beside."],
+  ["tr","Enfrente de la iglesia","opposite the church|across from the church","Opposite."],
+  ["fill","The park is ___ here. (El parque está cerca de aquí)","nearby","Nearby."],
+  ["tr","Al lado de la puerta","next to the door|beside the door","Next to."]
+ ],
+ song:null
+},
+{
+ n:169, title:"Inside y outside",
+ goal:"Hablar de lo que está adentro y afuera de un lugar.",
+ explain:`<p>Adentro y afuera:</p>
+<ul><li><i>inside</i> (adentro), <i>outside</i> (afuera)</li><li>Con verbos de lugar, usa <i>inside</i> y <i>outside</i> sin <i>the</i>: <i>We eat outside.</i></li></ul>`,
+ vocab:[
+  ["🏠","Inside","Adentro","in-SÁID","It's warm inside."],
+  ["🌳","Outside","Afuera","áut-SÁID","We eat outside."],
+  ["🪟","Window","Ventana","UÍN-do","Close the window."],
+  ["🧱","Wall","Pared","UÓL","Hang the picture on the wall."],
+  ["🏡","Indoors","Adentro de la casa","IN-dórs","We stay indoors when it rains."]
+ ],
+ ex:[
+  ["fill","It's cold ___. (Hace frío afuera)","outside","Outside."],
+  ["tr","Adentro hace calor","it is warm inside|its warm inside","Inside."],
+  ["fill","Close the ___. (Cierra la ventana)","window","Window."],
+  ["tr","Cuelga el cuadro en la pared","hang the picture on the wall","Wall."]
+ ],
+ song:null
+},
+{
+ n:170, title:"Repaso de preposiciones",
+ goal:"Repasar las preposiciones de lugar y de movimiento del bloque.",
+ explain:`<p>Repaso de ubicación: usa <b>in</b> (dentro), <b>on</b> (sobre), <b>at</b> (en un punto), <b>under</b> (debajo), <b>between</b> (entre dos), <b>next to</b> (al lado de). Para movimiento: <b>into</b>, <b>onto</b>, <b>out of</b>, <b>across</b>, <b>through</b>.</p>`,
+ vocab:[
+  ["🧭","Direction","Dirección o sentido","di-RÉK-shon","Which direction is it?"],
+  ["📍","Position","Posición","pu-ZÍSH-on","Check the position of the box."],
+  ["🗺️","Location","Ubicación","lo-KÉI-shon","What is the location?"],
+  ["🧩","Preposition","Preposición","pre-po-ZÍSH-on","On is a preposition."],
+  ["📌","Spot","Sitio","SPÓT","This is a good spot."]
+ ],
+ ex:[
+  ["fill","The bag is ___ the chair. (La bolsa está encima de la silla)","on","On."],
+  ["tr","¿Cuál es la ubicación?","what is the location|whats the location","Location."],
+  ["fill","It's ___ the window. (Está al lado de la ventana)","next to|beside","Next to."],
+  ["tr","Preposición","preposition","Preposition."]
+ ],
+ song:null
+},
+{
+ n:171, title:"Go y come: ir y venir",
+ goal:"Distinguir go (ir) y come (venir) según el punto de vista.",
+ explain:`<p><b>Go</b> es ir hacia otro lugar. <b>Come</b> es venir hacia el lugar donde estás tú o la persona con quien hablas:</p>
+<ul><li><i>I go to school.</i> (Voy a la escuela.)</li><li><i>Come here!</i> (¡Ven aquí!)</li><li><i>I come from Mexico.</i> (Vengo de México.)</li></ul>`,
+ vocab:[
+  ["🚶","Go","Ir","GÓ","I go to work."],
+  ["🏃","Come","Venir","KÁM","Come here, please."],
+  ["🏠","Home","Casa o a casa","JÓM","I go home at six."],
+  ["📍","From","De (origen)","FRÓM","I come from Toluca."],
+  ["🧭","There","Allá","DÉR","Go over there."]
+ ],
+ ex:[
+  ["fill","I ___ to school every day. (Voy a la escuela cada día)","go","Go."],
+  ["tr","Ven aquí","come here","Come."],
+  ["fill","I ___ from Mexico. (Vengo de México)","come","Come from."],
+  ["tr","Vengo de Toluca","i come from toluca|i come from Toluca","From."]
+ ],
+ song:null
+},
+{
+ n:172, title:"Leave y arrive: salir y llegar",
+ goal:"Usar leave, arrive, depart y departure para salidas y llegadas.",
+ explain:`<p>Con <b>leave</b> y <b>arrive</b> hay preposiciones fijas:</p>
+<ul><li><i>leave home</i> (salir de casa) · <i>leave at seven</i></li><li><i>arrive at</i> (lugares pequeños: <i>at the airport</i>) · <i>arrive in</i> (ciudades y países: <i>in Mexico City</i>)</li></ul>`,
+ vocab:[
+  ["🛫","Depart","Partir","di-PÁRT","The bus departs at nine."],
+  ["🎫","Board","Abordar","BÓRD","Board the plane now."],
+  ["🚪","Gate","Puerta de embarque","GÉIT","Go to gate twelve."],
+  ["🛫","Departure","Salida (vuelo o viaje)","di-PÁR-cher","The departure is at ten."],
+  ["🛬","Arrival","Llegada","a-RÁI-vol","The arrival is at noon."]
+ ],
+ ex:[
+  ["fill","I ___ home at seven. (Salgo de casa a las siete)","leave","Leave home."],
+  ["tr","Llego al aeropuerto a las ocho","i arrive at the airport at eight|i arrive at the airport at 8","Arrive at."],
+  ["fill","We ___ in Mexico City at noon. (Llegamos a la Ciudad de México al mediodía)","arrive","Arrive in."],
+  ["tr","La salida es a las diez","the departure is at ten|departure is at ten","Departure."]
+ ],
+ song:null
+},
+{
+ n:173, title:"Take y bring: tomar y traer",
+ goal:"Elegir entre take (llevar consigo, de un lugar a otro) y bring (traer hacia aquí).",
+ explain:`<p>Regla clave:</p>
+<ul><li><b>take</b>: llevar algo a otro lugar, lejos de ti: <i>Take your umbrella.</i></li><li><b>bring</b>: traer algo hacia donde estás o hacia la persona: <i>Bring the bread here.</i></li></ul>`,
+ vocab:[
+  ["☂️","Umbrella","Paraguas","am-BRÉ-la","Take your umbrella."],
+  ["🎒","Backpack","Mochila","BÁK-pak","Bring your backpack."],
+  ["🔑","Key","Llave","KÍ","Take your key."],
+  ["🧴","Bottle","Botella","BÁ-tol","Take a bottle of water."],
+  ["💼","Briefcase","Portafolio","BRÍF-keis","Bring your briefcase."]
+ ],
+ ex:[
+  ["fill","___ your umbrella. (Lleva tu paraguas)","take|bring","Take."],
+  ["tr","Trae tu mochila","bring your backpack","Bring."],
+  ["fill","Don't forget to ___ your key. (No olvides llevar tu llave)","take|bring","Take."],
+  ["tr","Lleva una botella de agua","take a bottle of water|bring a bottle of water","Take."]
+ ],
+ song:null
+},
+{
+ n:174, title:"Saltar, escalar y pasear",
+ goal:"Describir movimientos físicos y paseos con jump, climb, stroll y hike.",
+ explain:`<p>Algunos verbos de movimiento:</p>
+<ul><li><b>jump</b> (saltar) · <b>climb</b> (escalar)</li><li><b>stroll</b> (pasear sin prisa) · <b>hike</b> (caminar por el campo o la montaña)</li></ul>`,
+ vocab:[
+  ["🦘","Jump","Saltar","YÁMP","The kids jump in the park."],
+  ["🧗","Climb","Escalar","KLÁIM","We climb the hill."],
+  ["🚶","Stroll","Pasear","STRÓL","We stroll downtown."],
+  ["🥾","Hike","Caminar por el campo","JÁIK","We went hiking in the mountains."],
+  ["🐛","Crawl","Gatear o arrastrarse","KRÓL","The baby can crawl."]
+ ],
+ ex:[
+  ["fill","The kids ___ in the park. (Los niños brincan en el parque)","jump","Jump."],
+  ["tr","Escalamos el cerro","we climb the hill","Climb."],
+  ["fill","We went ___ in the mountains. (Fuimos de excursión a la montaña)","hiking","Hiking."],
+  ["tr","Paseamos por el centro","we stroll downtown|we stroll around downtown","Stroll."]
+ ],
+ song:null
+},
+{
+ n:175, title:"Entrar y salir de un lugar",
+ goal:"Usar enter, exit, get in y get out para entrar o salir de un espacio o vehículo.",
+ explain:`<p>Para espacios y vehículos:</p>
+<ul><li><b>enter</b> (entrar a un lugar): <i>Enter the room.</i></li><li><b>exit</b> (la salida): <i>Exit this way.</i></li><li><b>get in / get into</b> (subir al auto): <i>I get in the car.</i></li><li><b>get out / get off</b> (bajar del auto o del camión): <i>I get off the bus.</i></li></ul>`,
+ vocab:[
+  ["🚪","Enter","Entrar","ÉN-ter","Please enter."],
+  ["🚶","Exit","Salida","ÉG-zit","Exit here, please."],
+  ["🚗","Get in","Subir (al auto)","GÉT ÍN","I get in the car."],
+  ["🚌","Get off","Bajar (del camión)","GÉT ÓF","I get off the bus here."],
+  ["👣","Step","Paso o pisar","STÉP","Step inside, please."]
+ ],
+ ex:[
+  ["fill","Please ___ through the door. (Por favor, entra por la puerta)","enter","Enter."],
+  ["tr","Sal por aquí","exit here|exit this way|go out here","Exit."],
+  ["fill","I ___ the car. (Me subo al carro)","get in|get into","Get in."],
+  ["tr","Me bajo del camión","i get off the bus","Get off."]
+ ],
+ song:null
+}
+);
+
+/* ---- js/data/lecciones-176-200.js ---- */
+/* Lecciones 176 a 200 (Bloque 2 · Tiempo y rutina · A1).
+   Incluye el examen del Bloque 2 (nivel 200).
+   vocab: [emoji, inglés, español, pronunciación MX, frase de ejemplo]
+   ex:    [tipo, pregunta, respuesta(s) separadas por |, pista] */
+LESSONS.push(
+{
+ n:176, title:"Volver: back y return",
+ goal:"Decir que regresas o que vuelves pronto, con back, soon y return trip.",
+ explain:`<p>Para decir que vuelves:</p>
+<ul><li><i>I'll be back in five minutes.</i> (Regreso en cinco minutos.)</li><li><i>See you soon.</i> (Nos vemos pronto.)</li><li><i>Turn back here.</i> (Da la vuelta aquí.)</li></ul>`,
+ vocab:[
+  ["⏪","Back","De regreso","BÁK","I'll be back soon."],
+  ["🔜","Soon","Pronto","SÚN","See you soon."],
+  ["🔄","Return trip","Viaje de regreso","ri-TÉRN TRÍP","I bought a return trip ticket."],
+  ["👣","Retrace","Regresar sobre tus pasos","ri-TRÉIS","Retrace your steps."],
+  ["↩️","Turn back","Dar la vuelta","TÉRN BÁK","Turn back here."]
+ ],
+ ex:[
+  ["tr","Regreso en cinco minutos","i will be back in five minutes|i'll be back in five minutes|im back in five minutes","Back."],
+  ["fill","See you ___. (Nos vemos pronto)","soon","Soon."],
+  ["tr","Da la vuelta","turn back","Turn back."],
+  ["fill","Retrace your ___. (Regresa sobre tus pasos)","steps","Steps."]
+ ],
+ song:null
+},
+{
+ n:177, title:"Seguir y guiar",
+ goal:"Decir que sigues a alguien o que guías a alguien por un camino.",
+ explain:`<p>Para seguir y guiar:</p>
+<ul><li><i>Please follow me.</i> (Por favor, sígueme.)</li><li><i>You lead the way.</i> (Tú guía el camino.)</li><li><i>Follow the map.</i> (Sigue el mapa.)</li></ul>`,
+ vocab:[
+  ["👣","Follow","Seguir","FÁ-lo","Follow me, please."],
+  ["🧭","Lead","Guiar o liderar","LÍD","She will lead the group."],
+  ["🗺️","Guide","Guía","GÁID","The guide is very kind."],
+  ["🛤️","Path","Sendero","PÁTH","The path is long."],
+  ["🥾","Trail","Camino de montaña","TRÉIL","We walk the mountain trail."]
+ ],
+ ex:[
+  ["fill","Please ___ me. (Por favor, sígueme)","follow","Follow."],
+  ["tr","Tú me guías","you lead me|you guide me","Lead / guide."],
+  ["fill","The ___ is long. (El sendero es largo)","path|trail","Path."],
+  ["tr","Sigue el mapa","follow the map","Follow."]
+ ],
+ song:null
+},
+{
+ n:178, title:"Subir y bajar",
+ goal:"Hablar de escaleras, elevadores y pisos con up, down, stairs y floor.",
+ explain:`<p>Para subir y bajar:</p>
+<ul><li><i>Go up the stairs.</i> (Sube las escaleras.)</li><li><i>Take the elevator down.</i> (Baja en el elevador.)</li><li><i>The office is on the third floor.</i> (La oficina está en el tercer piso.)</li></ul>`,
+ vocab:[
+  ["⬆️","Up","Arriba o hacia arriba","ÁP","Go up, please."],
+  ["⬇️","Down","Abajo o hacia abajo","DÁUN","Go down the stairs."],
+  ["🪜","Stairs","Escaleras","STÉRS","Take the stairs."],
+  ["🛗","Elevator","Elevador","ÉL-e-vei-ter","Take the elevator."],
+  ["🏢","Floor","Piso","FLÓR","The office is on the third floor."]
+ ],
+ ex:[
+  ["fill","Go ___ the stairs. (Sube las escaleras)","up","Up."],
+  ["tr","Baja por el elevador","go down in the elevator|take the elevator down","Down."],
+  ["fill","The office is on the third ___. (La oficina está en el tercer piso)","floor","Floor."],
+  ["tr","Toma las escaleras","take the stairs","Stairs."]
+ ],
+ song:null
+},
+{
+ n:179, title:"Manejar, andar en bici y volar",
+ goal:"Hablar de cómo te mueves en auto, bici, scooter o avión.",
+ explain:`<p>Verbos de vehículos:</p>
+<ul><li><b>drive</b> (manejar un auto): <i>I drive to work.</i></li><li><b>ride</b> (andar en bici o moto): <i>I ride a bike.</i></li><li><b>fly</b> (volar): <i>The plane flies at noon.</i></li></ul>`,
+ vocab:[
+  ["🚴","Ride","Andar en bici o moto","RÁID","I ride a bike to work."],
+  ["🛫","Fly","Volar","FLÁI","The plane will fly at noon."],
+  ["🛴","Scooter","Scooter","SKÚ-ter","My son has a scooter."],
+  ["✈️","Pilot","Piloto","PÁI-lot","The pilot is ready."],
+  ["🏎️","Race","Carrera","RÉIS","We watched a car race."]
+ ],
+ ex:[
+  ["fill","I ___ a bike to work. (Voy al trabajo en bici)","ride","Ride."],
+  ["tr","Él maneja un auto","he drives a car","Drive, tercera persona."],
+  ["fill","The plane will ___ at noon. (El avión vuela a mediodía)","fly","Fly."],
+  ["tr","Mi hijo tiene un scooter","my son has a scooter","Scooter."]
+ ],
+ song:null
+},
+{
+ n:180, title:"Repaso del movimiento",
+ goal:"Repasar los verbos y direcciones de movimiento del bloque.",
+ explain:`<p>Direcciones para dar indicaciones: <b>forward</b> (hacia adelante), <b>backward</b> (hacia atrás), <b>left</b> y <b>right</b>. Y para orientarte: <b>compass</b> (brújula).</p>`,
+ vocab:[
+  ["🧭","Compass","Brújula","KÁM-pas","Use the compass."],
+  ["🔄","Movement","Movimiento","MÚV-ment","Every movement is slow."],
+  ["🌀","Spin","Girar","SPÍN","The wheel will spin."],
+  ["⬅️","Backward","Hacia atrás","BÁK-uerd","Step backward."],
+  ["➡️","Forward","Hacia adelante","FÓR-uerd","Move forward."]
+ ],
+ ex:[
+  ["fill","Move ___. (Da un paso hacia adelante)","forward","Forward."],
+  ["tr","Gira a la derecha","spin right|turn right","Turn right."],
+  ["fill","Use the ___ to find north. (Usa la brújula para encontrar el norte)","compass","Compass."],
+  ["tr","Hacia atrás","backward|backwards","Backward."]
+ ],
+ song:null
+},
+{
+ n:181, title:"Pasatiempos",
+ goal:"Hablar de tus pasatiempos y de lo que te gusta hacer en tu tiempo libre.",
+ explain:`<p>Para decir qué te gusta hacer: <b>I like to + verbo</b> o <b>I like + verbo con -ing</b>:</p>
+<ul><li><i>I like to travel.</i> (Me gusta viajar.)</li><li><i>I like taking photos.</i> (Me gusta tomar fotos.)</li></ul>`,
+ vocab:[
+  ["🎯","Hobby","Pasatiempo","JÓ-bi","My hobby is painting."],
+  ["🎨","Paint","Pintar","PÉINT","I paint on Sundays."],
+  ["🧶","Knit","Tejer","NÍT","She likes to knit."],
+  ["📸","Photo","Fotografía o foto","FÓ-to","I take a photo every day."],
+  ["🌍","Travel","Viajar","TRÁ-vel","I like to travel."]
+ ],
+ ex:[
+  ["fill","My ___ is painting. (Mi pasatiempo es pintar)","hobby","Hobby."],
+  ["tr","Me gusta viajar","i like to travel|i like traveling","Like to."],
+  ["fill","She likes to ___. (Le gusta tejer)","knit","Knit."],
+  ["tr","Me gusta tomar fotos","i like to take photos|i like taking photos","Like + -ing."]
+ ],
+ song:null
+},
+{
+ n:182, title:"Deportes con play",
+ goal:"Hablar de deportes con el verbo play y sus nombres en inglés.",
+ explain:`<p>Con deportes de pelota y equipo usa <b>play</b>: <i>play soccer</i>, <i>play basketball</i>.</p>
+<p><span class="tag t">Cuidado</span> En Estados Unidos <i>football</i> es el futbol americano. Para el futbol soccer, en México y en inglés internacional, di <b>soccer</b>.</p>`,
+ vocab:[
+  ["⚽","Soccer","Futbol soccer","SÓ-ker","We play soccer on Sunday."],
+  ["🏀","Basketball","Basquetbol","BÁS-ket-bol","I play basketball."],
+  ["🎾","Tennis","Tenis","TÉ-nis","She plays tennis."],
+  ["⚾","Baseball","Béisbol","BÉIS-bol","Baseball is popular in Mexico."],
+  ["🏐","Volleyball","Voleibol","VÓ-li-bol","Volleyball is fun."]
+ ],
+ ex:[
+  ["tr","Jugamos futbol","we play soccer","Play + deporte."],
+  ["fill","She plays ___. (Ella juega tenis)","tennis","Tennis."],
+  ["tr","Juego basquetbol","i play basketball","Play basketball."],
+  ["fill","Baseball is ___ in Mexico. (El béisbol es popular en México)","popular","Popular."]
+ ],
+ song:null
+},
+{
+ n:183, title:"Go + -ing para actividades",
+ goal:"Usar go con -ing para actividades como nadar, correr o bailar.",
+ explain:`<p>Para actividades al aire libre o de moverse, usa <b>go + -ing</b>:</p>
+<ul><li><i>go swimming</i> (ir a nadar) · <i>go running</i> (salir a correr)</li><li><i>go hiking</i> (ir de excursión) · <i>go dancing</i> (ir a bailar)</li></ul>`,
+ vocab:[
+  ["🏃","Jogging","Trotar","YÓG-in","I go jogging every morning."],
+  ["🥾","Hiking","Hacer excursiones","JÁI-kin","We go hiking on Sunday."],
+  ["🎳","Bowling","Boliche","BÓ-lin","We go bowling on Friday."],
+  ["💃","Dancing","Bailar","DÁN-sin","They go dancing on weekends."],
+  ["🛶","Kayaking","Kayak","KÁI-ak-in","We go kayaking in the lake."]
+ ],
+ ex:[
+  ["tr","Vamos a nadar el sábado","we go swimming on saturday","Go + -ing."],
+  ["fill","I go ___ every morning. (Salgo a trotar cada mañana)","jogging","Jogging."],
+  ["tr","Vamos de boliche","we go bowling","Go bowling."],
+  ["fill","They go ___ on weekends. (Van a bailar los fines de semana)","dancing","Dancing."]
+ ],
+ song:null
+},
+{
+ n:184, title:"Deportes individuales y de equipo",
+ goal:"Diferenciar deportes individuales de los de equipo, y hablar de ganar o perder.",
+ explain:`<p>Un deporte <b>individual</b> lo practicas solo (nadar, correr). Uno de <b>equipo</b> lo juegas con otras personas. Para resultados: <i>We won the game.</i> (Ganamos el partido.) <i>We lost.</i> (Perdimos.)</p>`,
+ vocab:[
+  ["🧍","Individual","Individual","in-di-VÍ-dyu-ol","Swimming is an individual sport."],
+  ["🤝","Partner","Pareja o compañero","PÁR-tner","I have a tennis partner."],
+  ["🧑‍🏫","Coach","Entrenador","KÓCH","Our coach is very good."],
+  ["🏆","Win","Ganar","UÍN","We want to win."],
+  ["😞","Lose","Perder","LÚS","We don't want to lose."]
+ ],
+ ex:[
+  ["fill","Swimming is an ___ sport. (Nadar es un deporte individual)","individual","Individual."],
+  ["tr","Nuestro entrenador es muy bueno","our coach is very good","Coach."],
+  ["fill","We ___ the game yesterday. (Ganamos el partido ayer)","won","Pasado de win."],
+  ["tr","Perdimos","we lost|we lose","Lose en pasado: lost."]
+ ],
+ song:null
+},
+{
+ n:185, title:"Música e instrumentos",
+ goal:"Hablar de instrumentos y de canciones con play y like.",
+ explain:`<p>Con instrumentos usa <b>play the</b>: <i>play the guitar</i>, <i>play the piano</i>. Para decir que te gusta una canción: <i>I like this song.</i></p>`,
+ vocab:[
+  ["🎸","Guitar","Guitarra","GI-TÁR","I play the guitar."],
+  ["🎹","Piano","Piano","PI-Á-no","He plays the piano."],
+  ["🥁","Drums","Batería (instrumento)","DRÁMS","The drums are loud."],
+  ["🎤","Song","Canción","SÓNG","I like this song."],
+  ["🎵","Rhythm","Ritmo","RÍ-dom","I have good rhythm."]
+ ],
+ ex:[
+  ["tr","Toco la guitarra","i play the guitar","Play the + instrumento."],
+  ["fill","He plays the ___. (Él toca el piano)","piano","Piano."],
+  ["tr","Me gusta esta canción","i like this song","Song."],
+  ["fill","The ___ are loud. (La batería suena fuerte)","drums","Drums en plural."]
+ ],
+ song:null
+},
+{
+ n:186, title:"Cine, series y teatro",
+ goal:"Hablar de series, películas y obras de teatro.",
+ explain:`<p>Para hablar de entretenimiento: <i>I watch a series every night.</i> (Veo una serie cada noche.) <i>We went to the theater.</i> (Fuimos al teatro.)</p>`,
+ vocab:[
+  ["📺","Series","Serie de TV","SÍR-ís","I watch a series every night."],
+  ["🎭","Theater","Teatro","ZÍ-a-ter","We went to the theater."],
+  ["🎬","Actor","Actor","ÁK-ter","The actor is very good."],
+  ["🎞️","Scene","Escena","SÍN","Which scene is your favorite?"],
+  ["💺","Seat","Asiento","SÍT","Take your seat, please."]
+ ],
+ ex:[
+  ["tr","Veo una serie cada noche","i watch a series every night|i watch a series each night","Series."],
+  ["fill","We went to the ___. (Fuimos al teatro)","theater|theatre","Theater."],
+  ["tr","El actor es muy bueno","the actor is very good","Actor."],
+  ["fill","Which ___ is your favorite? (¿Qué escena es tu favorita?)","scene","Scene."]
+ ],
+ song:null
+},
+{
+ n:187, title:"Plantas y fotos",
+ goal:"Hablar de regar plantas, de flores y de fotografía.",
+ explain:`<p>Para cuidar plantas usa <b>water</b> como verbo (regar): <i>I water the plants.</i> Para hablar de fotos: <i>I take photos.</i></p>`,
+ vocab:[
+  ["🌱","Plant","Planta","PLÁNT","The plant is green."],
+  ["🌱","Grow","Crecer","GRÓ","The plant will grow fast."],
+  ["🌰","Seed","Semilla","SÍD","Plant the seed today."],
+  ["🌸","Flower","Flor","FLÁU-er","I like flowers."],
+  ["📷","Camera","Cámara","KÁM-ra","I have a camera."]
+ ],
+ ex:[
+  ["fill","I ___ the plants on Sunday. (Riego las plantas el domingo)","water","Water = regar."],
+  ["tr","Me gustan las flores","i like flowers|i like the flowers","Flowers."],
+  ["fill","The plant will ___ fast. (La planta crecerá rápido)","grow","Grow."],
+  ["tr","Tengo una cámara","i have a camera","Camera."]
+ ],
+ song:null
+},
+{
+ n:188, title:"Juegos",
+ goal:"Nombrar juegos de mesa, de cartas, de video y de ajedrez.",
+ explain:`<p>Para hablar de juegos: <i>I play chess.</i> (Juego ajedrez.) <i>We play a board game.</i> (Jugamos un juego de mesa.)</p>`,
+ vocab:[
+  ["♟️","Chess","Ajedrez","CHÉS","I play chess."],
+  ["🎮","Video game","Videojuego","VÍ-deo GÉIM","He plays a video game."],
+  ["🧩","Puzzle","Rompecabezas","PÓ-sol","I like puzzles."],
+  ["🃏","Card game","Juego de cartas","KÁRD GÉIM","We play a card game."],
+  ["🎲","Board game","Juego de mesa","BÓRD GÉIM","We play a board game."]
+ ],
+ ex:[
+  ["tr","Juego ajedrez","i play chess","Play chess."],
+  ["fill","He plays a ___ game. (Él juega un videojuego)","video","Video game."],
+  ["tr","Me gusta el rompecabezas","i like puzzles|i like the puzzle","Puzzle."],
+  ["fill","We play a board ___. (Jugamos un juego de mesa)","game","Board game."]
+ ],
+ song:null
+},
+{
+ n:189, title:"Invitar y proponer planes",
+ goal:"Invitar a alguien y responder a una invitación.",
+ explain:`<p>Frases para invitar:</p>
+<ul><li><i>Do you want to go to the movies?</i> (¿Quieres ir al cine?)</li><li><i>Would you like to join us?</i> (¿Quieres unirte a nosotros?)</li><li><i>Let's go for a walk.</i> (Vamos a caminar.)</li></ul>
+<p>Para aceptar: <i>Sounds good!</i> (¡Suena bien!)</p>`,
+ vocab:[
+  ["🤗","Invite","Invitar","in-VÁIT","I invite you to dinner."],
+  ["🙋","Join","Unirse","YÓIN","Would you like to join us?"],
+  ["👍","Agree","Estar de acuerdo","a-GRÍ","I agree with you."],
+  ["🗣️","Suggest","Sugerir","sa-YÉST","I suggest a walk."],
+  ["😌","Sounds good","Suena bien","SÁUNDS GÚD","Sounds good to me!"]
+ ],
+ ex:[
+  ["tr","¿Quieres ir al cine?","do you want to go to the movies|would you like to go to the movies","Want to."],
+  ["fill","Would you like to ___ us? (¿Quieres unirte a nosotros?)","join","Join."],
+  ["tr","Suena bien","sounds good","Sounds good."],
+  ["fill","I ___ with you. (Estoy de acuerdo contigo)","agree","Agree with."]
+ ],
+ song:null
+},
+{
+ n:190, title:"Repaso del fin de semana",
+ goal:"Repasar vocabulario de pasatiempos, paseos y diversión.",
+ explain:`<p>Palabras para planear un fin de semana divertido:</p>
+<ul><li><b>outing</b> (salida), <b>picnic</b> (picnic), <b>adventure</b> (aventura), <b>fun</b> (diversión).</li></ul>
+<p><i>We went on an adventure. It was a lot of fun!</i> (Fuimos de aventura. ¡Fue muy divertido!)</p>`,
+ vocab:[
+  ["🚗","Outing","Salida","AÚT-ing","We go on a family outing."],
+  ["🧺","Picnic","Picnic","PÍK-nik","We had a picnic in the park."],
+  ["🧗","Adventure","Aventura","ad-VÉN-chur","It was a big adventure."],
+  ["🎉","Fun","Diversión","FÁN","We had a lot of fun."],
+  ["😴","Lazy","Flojo o perezoso","LÉI-si","I feel lazy on Sundays."]
+ ],
+ ex:[
+  ["fill","We go to the park for a ___. (Vamos al parque a un picnic)","picnic","Picnic."],
+  ["tr","Fue muy divertido","it was a lot of fun|it was so much fun","Fun."],
+  ["fill","Let's go on an ___. (Vamos de aventura)","adventure","Adventure."],
+  ["tr","Me siento flojo los domingos","i feel lazy on sundays|i feel lazy on sunday","Lazy."]
+ ],
+ song:null
+},
+{
+ n:191, title:"Repaso: presente simple (101 a 110)",
+ goal:"Repasar preguntas, negativos y respuestas del presente simple.",
+ explain:`<p>Recuerda: <b>do / does</b> para preguntas, <b>don't / doesn't</b> para negar, y el verbo en forma base después del auxiliar. Con wh-, la palabra va primero: <i>Where does she live?</i></p>`,
+ vocab:[
+  ["📘","Simple","Simple","SÍM-pol","The present simple is simple."],
+  ["⏺️","Present","Presente","PRÉ-sent","I use the present simple."],
+  ["➖","Negative","Negativo","NÉ-ga-tiv","Use the negative form."],
+  ["➕","Affirmative","Afirmativo","a-FÉR-ma-tiv","The affirmative is correct."],
+  ["🧩","Auxiliary","Auxiliar","ok-SÍL-ya-ri","Do is an auxiliary verb."]
+ ],
+ ex:[
+  ["fill","___ you speak English? (¿Hablas inglés?)","do","Do con you."],
+  ["tr","Ella no vive aquí","she does not live here|she doesn't live here","Negativo."],
+  ["fill","Does he ___ coffee? (¿Él toma café?)","drink","Forma base."],
+  ["tr","¿Cuándo trabajas?","when do you work","Wh- + do."]
+ ],
+ song:null
+},
+{
+ n:192, title:"Repaso: agenda (111 a 120)",
+ goal:"Repasar cómo agendar, confirmar y reprogramar citas y reuniones.",
+ explain:`<p>Frases para agendar:</p>
+<ul><li><i>I have a conflict at four.</i> (Tengo un conflicto a las cuatro.)</li><li><i>Are you available on Monday?</i> (¿Estás disponible el lunes?)</li><li><i>Can we postpone the meeting?</i> (¿Podemos posponer la reunión?)</li></ul>`,
+ vocab:[
+  ["⚠️","Conflict","Conflicto","KÁN-flikt","I have a conflict at four."],
+  ["🟢","Available","Disponible","a-VÉI-la-bol","Are you available?"],
+  ["⏸️","Postpone","Posponer","pos-PÓN","We postpone the meeting."],
+  ["⏪","Earlier","Más temprano","ÉR-li-er","Can we meet earlier?"],
+  ["⏩","Later","Más tarde","LÉI-ter","Can we meet later?"]
+ ],
+ ex:[
+  ["tr","Tengo un conflicto a las cuatro","i have a conflict at four|i have a conflict at 4","Conflict."],
+  ["fill","Are you ___ on Monday? (¿Estás disponible el lunes?)","available","Available."],
+  ["tr","¿Podemos posponer la reunión?","can we postpone the meeting|could we postpone the meeting","Postpone."],
+  ["fill","Can we meet ___? (¿Nos vemos más tarde?)","later","Later."]
+ ],
+ song:null
+},
+{
+ n:193, title:"Repaso: presente continuo (121 a 130)",
+ goal:"Repasar la forma y el uso del presente continuo.",
+ explain:`<p>Recuerda: <b>am / is / are + -ing</b> para lo que pasa ahora. Con los verbos de estado (know, want, need) no se usa el continuo.</p>`,
+ vocab:[
+  ["🔄","Process","Proceso","PRÓ-ses","The process is ongoing."],
+  ["📈","Progress","Progreso","PRÓ-gres","We are making progress."],
+  ["🚧","Ongoing","En curso","ÓN-go-in","The work is ongoing."],
+  ["🔔","Happening","Pasando","JÁ-pen-in","What is happening?"],
+  ["🛠️","Underway","En marcha","ÓN-der-UÉI","The project is underway."]
+ ],
+ ex:[
+  ["fill","The work is ___. (El trabajo está en curso)","ongoing|underway|in progress","Ongoing."],
+  ["tr","¿Qué está pasando?","what is happening|whats happening","Happening."],
+  ["fill","I am ___ a book now. (Estoy leyendo un libro ahora)","reading","Reading."],
+  ["tr","Estamos hablando del proyecto","we are talking about the project","Talking."]
+ ],
+ song:null
+},
+{
+ n:194, title:"Repaso: adverbios (131 a 140)",
+ goal:"Repasar adverbios de manera, de frecuencia y de tiempo.",
+ explain:`<p>Recuerda: los adverbios de manera van después del verbo (<i>speak clearly</i>). Los de frecuencia van antes del verbo (<i>I always walk</i>). Los de tiempo como <i>yet</i> y <i>still</i> van en lugares fijos.</p>`,
+ vocab:[
+  ["🤫","Quickly","Rápidamente","KUÍK-li","Answer quickly, please."],
+  ["🧠","Carefully","Con cuidado","KÉR-ful-li","Drive carefully."],
+  ["🔇","Quietly","Tranquilamente","KUÁI-et-li","Speak quietly."],
+  ["👎","Badly","Mal","BÁD-li","I slept badly."],
+  ["🆕","Recently","Hace poco","RÍ-sent-li","I started recently."]
+ ],
+ ex:[
+  ["fill","Please drive ___. (Por favor maneja con cuidado)","carefully","Carefully."],
+  ["tr","Habla en voz baja, por favor","speak quietly please|please speak quietly","Quietly."],
+  ["fill","I slept ___. (Dormí mal)","badly","Badly."],
+  ["tr","Terminé hace poco","i finished recently|i recently finished","Recently."]
+ ],
+ song:null
+},
+{
+ n:195, title:"Repaso: fechas (141 a 150)",
+ goal:"Repasar fechas, años, festivos y expresiones de tiempo.",
+ explain:`<p>Recuerda: en México se escribe <i>día/mes/año</i>, y en inglés el mes suele ir primero. Los años se dicen en dos partes: <i>2028</i> = <i>twenty twenty-eight</i>.</p>`,
+ vocab:[
+  ["🗓️","Era","Era","ÍR-a","We live in a new era."],
+  ["👨‍👩‍👧","Generation","Generación","yen-e-REI-shon","My generation loves music."],
+  ["📅","Biweekly","Quincenal","bai-UÍK-li","I get a biweekly paycheck."],
+  ["🗓️","Leap year","Año bisiesto","LÍP YÍR","2028 is a leap year."],
+  ["🎉","Anniversary","Aniversario","a-ni-VÉR-sa-ri","Our anniversary is in June."]
+ ],
+ ex:[
+  ["tr","El trece de diciembre","the thirteenth of december|december thirteenth|december 13th","Ordinal + of."],
+  ["fill","Our ___ is in June. (Nuestro aniversario es en junio)","anniversary","Anniversary."],
+  ["tr","En México el día va primero","in mexico the day goes first|in mexico we write the day first","Día primero."],
+  ["fill","2028 is a ___ year. (2028 es año bisiesto)","leap","Leap year."]
+ ],
+ song:null
+},
+{
+ n:196, title:"Repaso: cantidades (151 a 160)",
+ goal:"Repasar how many, how much, how long, how far y comparaciones.",
+ explain:`<p>Recuerda: <b>How many</b> con contables, <b>How much</b> con incontables, <b>How long</b> para duración, <b>How far</b> para distancia.</p>`,
+ vocab:[
+  ["📈","Ratio","Proporción","RÉI-shio","The ratio is two to one."],
+  ["💯","Percentage","Porcentaje","per-SÉN-tej","What is the percentage?"],
+  ["✌️","Double","Doble","DÁ-bol","It is double the price."],
+  ["🔺","Triple","Triple","TRÍ-pol","It is triple the size."],
+  ["🧮","Total","Total","TÓ-tal","The total is ten dollars."]
+ ],
+ ex:[
+  ["fill","How ___ people came? (¿Cuántas personas vinieron?)","many","How many."],
+  ["tr","Compramos dos","we bought two|we buy two","Números."],
+  ["fill","I need ___ money than you. (Necesito más dinero que tú)","more","More."],
+  ["tr","Es el doble","it is double|its double","Double."]
+ ],
+ song:null
+},
+{
+ n:197, title:"Repaso: preposiciones (161 a 170)",
+ goal:"Repasar preposiciones de lugar y de ubicación en contexto.",
+ explain:`<p>Recuerda: <b>around</b> (alrededor), <b>beyond</b> (más allá de), <b>within</b> (dentro de), <b>throughout</b> (durante todo).</p>`,
+ vocab:[
+  ["🔄","Around","Alrededor","a-RÁUND","The shops are around the corner."],
+  ["🌉","Beyond","Más allá de","bi-JÁND","The park is beyond the river."],
+  ["📦","Within","Dentro de","wi-ZÍN","The keys are within the drawer."],
+  ["📅","Throughout","Durante todo","zru-AÚT","It rains throughout the year."],
+  ["🔻","Beneath","Debajo de (formal)","bi-NÍZ","The map is beneath the book."]
+ ],
+ ex:[
+  ["fill","The shops are ___ the corner. (Las tiendas están alrededor de la esquina)","around","Around."],
+  ["tr","Más allá del río","beyond the river","Beyond."],
+  ["fill","The keys are ___ the drawer. (Las llaves están dentro del cajón)","in|within","In / within."],
+  ["tr","Durante todo el año","throughout the year","Throughout."]
+ ],
+ song:null
+},
+{
+ n:198, title:"Repaso: movimiento (171 a 180)",
+ goal:"Repasar verbos de movimiento y de desplazamiento.",
+ explain:`<p>Recuerda: <b>go</b> (ir), <b>come</b> (venir), <b>leave</b> (salir de), <b>arrive</b> (llegar), <b>climb</b> (escalar), <b>go up / go down</b> (subir / bajar).</p>`,
+ vocab:[
+  ["🚶","Approach","Acercarse","a-PRÓCH","The bus is approaching."],
+  ["🔍","Explore","Explorar","ik-SPLÓR","We explore the city on foot."],
+  ["🧗","Descend","Descender","di-SÉND","We descend the mountain."],
+  ["🏔️","Ascend","Ascender","a-SÉND","We ascend the hill slowly."],
+  ["🌆","Wander","Deambular","UÓN-der","I wander around the old town."]
+ ],
+ ex:[
+  ["fill","The train will ___ the station soon. (El tren se acercará pronto a la estación)","approach","Approach."],
+  ["tr","Descendemos la montaña","we descend the mountain|we go down the mountain","Descend."],
+  ["fill","We ___ the city on foot. (Recorremos la ciudad a pie)","explore|wander","Explore / wander."],
+  ["tr","Subimos las escaleras","we go up the stairs|we climb the stairs","Go up."]
+ ],
+ song:null
+},
+{
+ n:199, title:"Repaso: fin de semana (181 a 190)",
+ goal:"Repasar deportes, pasatiempos y planes de fin de semana.",
+ explain:`<p>Recuerda: <b>play</b> con deportes de equipo, <b>go + -ing</b> con actividades, <b>like to</b> o <b>like + -ing</b> para lo que te gusta.</p>`,
+ vocab:[
+  ["🏅","Sport","Deporte","SPÓRT","I like sport."],
+  ["🏋️","Gym","Gimnasio","JÍM","I go to the gym on Monday."],
+  ["🏃","Athlete","Atleta","Á-zleit","He is a good athlete."],
+  ["📣","Fan","Aficionado","FÁN","I am a fan of this team."],
+  ["🤝","Team sport","Deporte de equipo","TÍM SPÓRT","Soccer is a team sport."]
+ ],
+ ex:[
+  ["tr","Me gusta el deporte","i like sport|i like sports","Sport."],
+  ["fill","I go to the ___ on Monday. (Voy al gimnasio el lunes)","gym","Gym."],
+  ["tr","Soy aficionado del equipo","i am a fan of the team|im a fan of the team","Fan."],
+  ["fill","He is a good ___. (Es un buen atleta)","athlete","Athlete."]
+ ],
+ song:null
+},
+{
+ n:200, title:"Examen del Bloque 2 (niveles 101 a 200)",
+ goal:"Demostrar lo aprendido en el Bloque 2 sin ayuda.",
+ explain:`<p>Este es el examen del Bloque 2. Responde sin mirar las lecciones.</p>
+<ul>
+<li>Mezcla temas de todo el bloque: preguntas en presente simple, agenda, presente continuo, fechas, cantidades, preposiciones, movimiento, deportes e invitaciones.</li>
+<li>Si fallas, no pasa nada: el error es parte del aprendizaje. Revisa la lección correspondiente en el mapa de la ruta y vuelve a intentar.</li>
+</ul>
+<p><span class="tag p">Recuerda</span> Si respondes bien al menos tres de cuatro, estás listo para el Bloque 3 (pasado y futuro).</p>`,
+ vocab:[
+  ["📝","Quiz","Examen corto","KUÍS","This is a short quiz."],
+  ["📊","Result","Resultado","ri-SÓLT","What is the result?"],
+  ["📈","Improve","Mejorar","im-PRÚV","I want to improve my English."],
+  ["💪","Confidence","Confianza","KÁN-fi-dens","I speak with confidence."],
+  ["🎯","Goal","Meta","GÓL","My goal is to pass the test."]
+ ],
+ ex:[
+  ["tr","¿Qué haces los sábados?","what do you do on saturdays|what do you do on saturday","Presente simple con do."],
+  ["fill","Where ___ you live? (¿Dónde vives?)","do","Do con you."],
+  ["tr","No estoy trabajando ahora","i am not working now|im not working now","Presente continuo negativo."],
+  ["fill","We went ___ the park yesterday. (Fuimos al parque ayer)","to","Went to."]
  ],
  song:null
 }
