@@ -444,7 +444,7 @@ table.conj{min-width:620px;max-width:none}
 <!-- ============ DIÁLOGOS ============ -->
 <section class="view" data-view="dialogos" id="v-dialogos">
   <h2 style="margin-top:0">Diálogos</h2>
-  <p class="lead">Conversaciones cortas de la vida diaria. Escúchalas completas, lee la traducción y contesta las preguntas de comprensión.</p>
+  <p class="lead">Conversaciones reales por situación (pedir una dirección, reservar una cita, pedir trabajo, entrevistas, pedir comida, comprar ropa…) en nivel básico, intermedio y avanzado. Escúchalas completas, lee la traducción y contesta las preguntas cuando las haya.</p>
   <div class="row" style="margin:14px 0;gap:10px;flex-wrap:wrap">
     <select id="dlgSel" aria-label="Diálogo" onchange="dialogoSel()"></select>
     <label class="small"><input type="checkbox" checked onchange="document.getElementById('dlgOut').classList.toggle('sin-es',!this.checked)"> Mostrar traducción</label>
@@ -26869,6 +26869,263 @@ const DIALOGOS = [
   ]}
 ];
 
+/* ---- js/data/conversaciones-1.js ---- */
+/* CONVERSACIONES · Lote 1: 8 situaciones reales × 3 niveles (básico, intermedio, avanzado).
+   Formato: { id, titulo, situacion, nivel, largo, lineas: [[hablante, inglés, español, pronunciación MX], ...] } */
+const CONVERSACIONES = [
+
+{ id: "dir-b1", titulo: "Buscar el banco", situacion: "Pedir una dirección", nivel: "básico", largo: "corta", lineas: [
+ ["Cliente", "Excuse me, where is the bank?", "Disculpe, ¿dónde está el banco?", "ex-KIÚS MI, UÉR IS de BÁNK?"],
+ ["Transeúnte", "It's on Main Street, next to the pharmacy.", "Está en la calle Main, junto a la farmacia.", "ITS ON MÉIN STRÍT, NEKST tu de FÁR-me-si."],
+ ["Cliente", "Is it far from here?", "¿Está lejos de aquí?", "IS IT FAR from JÍR?"],
+ ["Transeúnte", "No, it's about five minutes on foot.", "No, está a unos cinco minutos a pie.", "NO, ITS a-BÁUT FÁIV MÍ-nits on FÚT."],
+ ["Cliente", "Thank you very much!", "¡Muchas gracias!", "ZÉNK IÚ VÉ-ri MÁCH!"],
+ ["Transeúnte", "You're welcome.", "De nada.", "IÚR UÉL-kom."]
+]},
+
+{ id: "dir-i1", titulo: "Llegar a la estación de tren", situacion: "Pedir una dirección", nivel: "intermedio", largo: "media", lineas: [
+ ["Cliente", "Hi, sorry to bother you. Do you know how to get to the central train station?", "Hola, perdone la molestia. ¿Sabe cómo llegar a la estación central de tren?", "JÁI, SÓ-ri tu BÁ-der IÚ. DU IÚ NÓ JÁU tu GUÉT tu de SÉN-tral TRÉIN STÉI-shon?"],
+ ["Transeúnte", "Sure. Go straight for two blocks, then turn left at the traffic light.", "Claro. Siga derecho dos cuadras y luego gire a la izquierda en el semáforo.", "SHUÉR. GO STRÉIT for TÚ BLÁKS, DEN TÉRN LEFT at de TRÁ-fik LÁIT."],
+ ["Cliente", "Turn left at the traffic light. Is there a landmark I can look for?", "Gire a la izquierda en el semáforo. ¿Hay algún punto de referencia que pueda buscar?", "TÉRN LEFT at de TRÁ-fik LÁIT. IS DÉR a LÁND-mark AI KAN LUK FOR?"],
+ ["Transeúnte", "Yes, you'll see a big yellow church on your right. The station is right behind it.", "Sí, verá una iglesia grande y amarilla a su derecha. La estación está justo detrás.", "IÉS, IÚL SÍ a BÍG YÉ-lou CHÉRCH on IÚR RÁIT. de STÉI-shon IS RÁIT bi-HÁIND ÍT."],
+ ["Cliente", "Great. How long does it take on foot?", "Genial. ¿Cuánto tiempo se tarda a pie?", "GRÉIT. JÁU LONG DÁS IT TÉIK on FÚT?"],
+ ["Transeúnte", "Around fifteen minutes. If you're in a hurry, take bus number four.", "Unos quince minutos. Si tiene prisa, tome el camión número cuatro.", "a-RÁUND FIF-tín MÍ-nits. IF IÚR IN a JÉ-ri, TÉIK BÁS NÁM-ber FÓR."],
+ ["Cliente", "Perfect. Thanks for your help!", "Perfecto. ¡Gracias por su ayuda!", "PÉR-fekt. ZÉNKS FOR IÚR JÉLP!"],
+ ["Transeúnte", "No problem. Have a nice day!", "Con gusto. ¡Que tenga un buen día!", "NO PRÁ-blem. JÉIV a NÁIS DÉI!"]
+], preguntas: [
+ ["¿Qué debe buscar el cliente?", ["Un banco", "Un punto de referencia", "Un taxi"], 1]
+]},
+
+{ id: "dir-a1", titulo: "Perdido en una ciudad nueva", situacion: "Pedir una dirección", nivel: "avanzado", largo: "larga", lineas: [
+ ["Turista", "Excuse me, I think I'm lost. I'm trying to find the Hilton, but my map app keeps freezing.", "Disculpe, creo que me perdí. Intento encontrar el Hilton, pero mi app de mapas se congela.", "ex-KIÚS MI, AI THÍNK AIM LÁST. AIM TRÁI-in tu FÁIND de HÍL-ton, BÁT MAI MÁP ÁP KÍ-ps FRÍ-zin."],
+ ["Residente", "Oh, that's frustrating. Where did you come from?", "Qué frustrante. ¿De dónde viene usted?", "Ó, DÁTS FRÁS-treit-in. UÉR DID IÚ KÁM FROM?"],
+ ["Turista", "I came down from the north along Lincoln Avenue.", "Bajé desde el norte por la avenida Lincoln.", "AI KÉIM DÁUN FROM de NÓRT a-LÓNG LÍN-kon Á-ve-niu."],
+ ["Residente", "Then you took the wrong turn. Go back to the roundabout and take the second exit.", "Entonces tomó la vuelta equivocada. Regrese a la rotonda y tome la segunda salida.", "DEN IÚ TÚK de RÓNG TÉRN. GO BÁK tu de RÁUND-ba-ut AND TÉIK de SÉ-kond ÉK-sit."],
+ ["Turista", "Second exit, got it. Is there anything I should watch out for?", "Segunda salida, entendido. ¿Hay algo a lo que deba estar atento?", "SÉ-kond ÉK-sit, GUÁT IT. IS DÉR É-ni-zing AI SHÚD UÁCH AUT FOR?"],
+ ["Residente", "Yes, there's roadwork on the left, so stay in the right lane.", "Sí, hay obras en la izquierda, así que quédese en el carril derecho.", "IÉS, DÉRS ROD-uérk on de LEFT, SÓ STÉI in de RÁIT LÉIN."],
+ ["Turista", "How far is it from the roundabout?", "¿Qué tan lejos está de la rotonda?", "JÁU FAR IS IT FROM de RÁUND-ba-ut?"],
+ ["Residente", "About ten minutes walking. It's uphill, so take a taxi if you have heavy luggage.", "Unos diez minutos caminando. Es cuesta arriba, así que tome un taxi si lleva equipaje pesado.", "a-BÁUT TÉN MÍ-nits UÓK-in. ITS AP-JÍL, SÓ TÉIK a TÁK-si IF IU JÉV JÉ-vi LÚ-guidy."],
+ ["Turista", "That's really helpful. Would you mind writing the address down for me?", "Me ayuda mucho. ¿Le importaría anotar la dirección para mí?", "DÁTS RÍ-li JÉL-pful. UÚD IU MÁIND RÁI-tin de a-DRÉS DÁUN FOR MÍ?"],
+ ["Residente", "Not at all. Here you go. If you still can't find it, just call me.", "Para nada. Aquí tiene. Si aún no la encuentra, solo llámeme.", "NÁT at ÓL. JÍR IU GO. IF IU STÍL KÁNT FÁIND IT, YÚST KÓL MI."],
+ ["Turista", "Thank you so much. You've been very patient with me.", "Muchísimas gracias. Ha sido muy paciente conmigo.", "ZÉNK IÚ SÓ MÁCH. IÚV BIN VÉ-ri PÉI-shent uíz MÍ."]
+]},
+
+{ id: "cita-b1", titulo: "Primera cita en el dentista", situacion: "Reservar una cita", nivel: "básico", largo: "corta", lineas: [
+ ["Paciente", "Hello, I'd like to make an appointment, please.", "Hola, quisiera hacer una cita, por favor.", "JÉ-lóu, AID LÁIK tu MÉIK an a-POINT-ment, PLÍS."],
+ ["Recepcionista", "Sure. Are you a new patient or a returning patient?", "Claro. ¿Es usted paciente nuevo o regresa?", "SHUÉR. AR IÚ a NIÚ PÉI-shent OR a ri-TÉR-nin PÉI-shent?"],
+ ["Paciente", "I'm a new patient.", "Soy paciente nuevo.", "AIM a NIÚ PÉI-shent."],
+ ["Recepcionista", "What day works for you?", "¿Qué día le conviene?", "UÁT DÉI UÓRKS FOR IÚ?"],
+ ["Paciente", "Tomorrow morning, if possible.", "Mañana por la mañana, si es posible.", "tu-MÓ-ro MÓR-nin, IF PÁ-si-bol."],
+ ["Recepcionista", "We have nine o'clock or ten thirty. Which one?", "Tenemos a las nueve o a las diez y media. ¿Cuál prefiere?", "UÍ JÉV NÁIN a-CLÁK OR TÉN ZÉR-ti. UÍCH UÁN?"],
+ ["Paciente", "Nine o'clock, please.", "A las nueve, por favor.", "NÁIN a-CLÁK, PLÍS."],
+ ["Recepcionista", "Perfect. Can I have your full name?", "Perfecto. ¿Me da su nombre completo?", "PÉR-fekt. KAN AI JÉV IÚR FÚL NÉIM?"]
+]},
+
+{ id: "cita-i1", titulo: "Cambiar una cita", situacion: "Reservar una cita", nivel: "intermedio", largo: "media", lineas: [
+ ["Paciente", "Hi, I have an appointment on Thursday, but I need to reschedule it.", "Hola, tengo una cita el jueves, pero necesito cambiarla.", "JÁI, AI JÉV an a-POINT-ment on THÉRS-dei, BÁT AI NÍD tu ri-SKÉ-yul IT."],
+ ["Recepcionista", "I'm sorry to hear that. What time were you scheduled for?", "Lo siento. ¿A qué hora tenía la cita?", "AIM SÁ-ri tu JÍR DÁT. UÁT TÁIM UER IÚ SKÉ-yuld FOR?"],
+ ["Paciente", "Two in the afternoon. Is there any opening next week?", "A las dos de la tarde. ¿Hay algún espacio la próxima semana?", "TÚ IN di AF-ter-NÚN. IS DÉR É-ni Ó-pe-ning NÉKST UÍK?"],
+ ["Recepcionista", "We have Tuesday at eleven or Wednesday at four.", "Tenemos el martes a las once o el miércoles a las cuatro.", "UÍ JÉV TIÚS-dei at i-LÉVEN OR UÉNS-dei at FÓR."],
+ ["Paciente", "Wednesday at four works better. Is that okay with the doctor?", "El miércoles a las cuatro me conviene mejor. ¿Le parece bien al doctor?", "UÉNS-dei at FÓR UÓRKS BÉ-ter. IS DÁT Ó-kei UÍD de DÓK-ter?"],
+ ["Recepcionista", "Yes, I'll check the schedule and confirm it by text message.", "Sí, revisaré la agenda y se lo confirmo por mensaje de texto.", "IÉS, AIL CHÉK de SKÉ-dyul AND kon-FÉRM IT bai TÉKST MÉ-sich."],
+ ["Paciente", "Thanks. Do I need to bring anything?", "Gracias. ¿Necesito traer algo?", "ZÉNKS. DU AI NÍD tu BRÍNG É-ni-zing?"],
+ ["Recepcionista", "Just your insurance card and a photo ID.", "Solo su tarjeta del seguro y una identificación con foto.", "YÚST IÚR in-SHÚ-rans KÁRD AND a FÓ-to ÁI-DÍ."]
+]},
+
+{ id: "cita-a1", titulo: "Limpieza y revisión urgente", situacion: "Reservar una cita", nivel: "avanzado", largo: "larga", lineas: [
+ ["Paciente", "Good morning. I'd like to book a cleaning, but I also have a sensitive tooth I'd like someone to look at.", "Buenos días. Quisiera reservar una limpieza, pero también tengo un diente sensible que me gustaría que revisaran.", "GÚD MÓR-nin. AID LÁIK tu BÚK a KLÍ-nin, BÁT AI ÁL-so JÉV a SÉN-si-tiv TÚTH AI UÁNT SÓ-me-uan tu LÚK at."],
+ ["Recepcionista", "Good morning. We can schedule both in one visit, but the sensitivity may need an X-ray first.", "Buenos días. Podemos programar las dos cosas en una sola visita, aunque la sensibilidad quizá requiera primero una radiografía.", "GÚD MÓR-nin. UÍ KAN SKÉ-yul BÓ-zes in UÁN VÍ-zit, BÁT de sen-si-BÍ-li-ti MÁI ri-KUÁ-yer FÉRST a RÉI-dio-GRÁF."],
+ ["Paciente", "Would that increase the cost significantly?", "¿Eso aumentaría mucho el costo?", "UÚD DÁT in-KRÍS de KÓST sig-NÍ-fi-kant-li?"],
+ ["Recepcionista", "It depends on your insurance. I'll check your coverage and call you back.", "Depende de su seguro. Revisaré su cobertura y le devolveré la llamada.", "it DÉN-des on IÚR in-SHÚ-rans. AIL CHÉK IÚR KÁ-vo-ri-dy AND KÓL IÚ BÁK."],
+ ["Paciente", "Also, I'm allergic to penicillin. Can you note that in my file?", "Además, soy alérgico a la penicilina. ¿Puede anotarlo en mi expediente?", "ÁL-so, AIM a-LÉR-yik tu pe-ni-SÍ-lin. KAN IÚ NÓT DAT in MÁI FÁI-ol?"],
+ ["Recepcionista", "Of course. I've added it to your record. Is there a specific time you prefer?", "Por supuesto. Ya lo agregué a su expediente. ¿Tiene algún horario preferido?", "of KÓRS. AIV a-DÉD IT tu IÚR RÉ-kord. IS DÉR a SPE-si-fik TÁIM IÚ pri-FÉR?"],
+ ["Paciente", "Afternoons work best, after three o'clock.", "Las tardes me funcionan mejor, después de las tres.", "AF-ter-NÚNS UÓRK BÉST, AF-ter TRÍ a-CLÁK."],
+ ["Recepcionista", "Then I can offer you a slot on Friday at three forty-five.", "Entonces le puedo ofrecer un espacio el viernes a las tres cuarenta y cinco.", "DÉN AI KAN Ó-fer IÚ a SLÁT on FRÁI-dei at TRÍ FÓR-ti-FÁIV."],
+ ["Paciente", "Perfect. Please send me the confirmation by email.", "Perfecto. Por favor envíeme la confirmación por correo.", "PÉR-fekt. PLÍS SÉND MI de kon-fer-MÉI-shon bai Í-meil."],
+ ["Recepcionista", "Done. Thank you for choosing our clinic.", "Listo. Gracias por elegir nuestra clínica.", "DÁN. ZÉNK IÚ FOR CHÚ-sin AUR KLÍ-nic."]
+]},
+
+{ id: "conq-b1", titulo: "Presentarse en la clase", situacion: "Conquistar", nivel: "básico", largo: "corta", lineas: [
+ ["Daniel", "Hi, I'm Daniel. I think we're in the same yoga class.", "Hola, soy Daniel. Creo que estamos en la misma clase de yoga.", "JÁI, AIM DÁ-niel. AI THÍNK UÍR IN de SÉM YÓ-ga KLÁS."],
+ ["Laura", "Oh, yes! I'm Laura. Nice to meet you.", "¡Ah, sí! Soy Laura. Mucho gusto.", "Ó, IÉS! AIM LÁU-ra. NÁIS tu MÍT IÚ."],
+ ["Daniel", "Nice to meet you too. Are you coming to class next week?", "Mucho gusto también. ¿Vienes a la clase la próxima semana?", "NÁIS tu MÍT IÚ TÚ. AR IÚ KÁ-min tu KLÁS NÉKST UÍK?"],
+ ["Laura", "I think so. Why?", "Creo que sí. ¿Por qué?", "AI THÍNK SÓ. UÁI?"],
+ ["Daniel", "Would you like to get a coffee after class?", "¿Te gustaría tomar un café después de la clase?", "UÚD IÚ LÁIK tu GUÉT a KÓ-fi AF-ter de KLÁS?"],
+ ["Laura", "That sounds nice. Yes, I'd love to.", "Suena bien. Sí, me encantaría.", "DÁT SÁUNDS NÁIS. IÉS, AID LÁV tu."]
+]},
+
+{ id: "conq-i1", titulo: "Conversación en una fiesta", situacion: "Conquistar", nivel: "intermedio", largo: "media", lineas: [
+ ["Marco", "Hey, I like your jacket. Where did you get it?", "Oye, me gusta tu chaqueta. ¿Dónde la compraste?", "JÉI, AI LÁIK IÚR YÁ-ket. UÉR DID IÚ GUÉT IT?"],
+ ["Sofía", "Thanks! I found it at a vintage store downtown.", "¡Gracias! La encontré en una tienda vintage del centro.", "ZÉNKS! AI FÁUND IT at a VÍN-tach STÓR DÁUN-taun."],
+ ["Marco", "It suits you. I'm Marco, by the way.", "Te queda muy bien. Por cierto, soy Marco.", "IT SÚTS IÚ. AIM MÁR-kou, bai de UÉI."],
+ ["Sofía", "I'm Sofía. Nice to meet you, Marco.", "Soy Sofía. Mucho gusto, Marco.", "AIM so-FÍ-a. NÁIS tu MÍT IÚ, MÁR-kou."],
+ ["Marco", "Are you enjoying the party so far?", "¿Te está gustando la fiesta hasta ahora?", "AR IÚ en-JÓI-in de PÁR-ti SÓ FAR?"],
+ ["Sofía", "Yes, the music is great. Are you a friend of the host?", "Sí, la música está genial. ¿Eres amigo del anfitrión?", "IÉS, de MIÚ-sik IS GRÉIT. AR IÚ A FRÉND OF de JÓST?"],
+ ["Marco", "Yes, we went to college together. I'd really like to see you again. Could I get your number?", "Sí, fuimos juntos a la universidad. Me gustaría volver a verte. ¿Me das tu número?", "IÉS, UÍ UÉNT tu KÁ-lech tu-GÉ-der. AID RÍ-li LÁIK tu SÍ IÚ a-GÉN. KUD AI GUÉT IÚR NÁM-ber?"],
+ ["Sofía", "I'd like that too. Here, save it in your phone and send me a message.", "A mí también me gustaría. Toma, guárdalo en tu teléfono y mándame un mensaje.", "AID LÁIK DÁT TÚ. JÍR, SÉIV IT in IÚR FÓ-un AND SÉND MI a MÉ-sich."],
+ ["Marco", "Will do. Thanks for talking with me tonight.", "Claro que sí. Gracias por platicar conmigo esta noche.", "UÍL DÚ. ZÉNKS FOR TÓK-in UÍZ MÍ tu-NÁIT."]
+]},
+
+{ id: "conq-a1", titulo: "Una invitación con respeto", situacion: "Conquistar", nivel: "avanzado", largo: "larga", lineas: [
+ ["Carlos", "Hi, Ana. I've really enjoyed our conversations at the book club, and I was wondering whether you'd like to have dinner with me this Saturday.", "Hola, Ana. He disfrutado mucho nuestras conversaciones en el club de lectura, y me preguntaba si te gustaría cenar conmigo este sábado.", "JÁI, Á-na. AIV RÍ-li in-JÓID a-UÚR kon-VÉR-sei-shons at de BÚK KLÁB, AND AI UÓ-ndered UÉ-der IÚ LÁIK tu HÁV DÍ-ner UÍD MI DÍS SÁ-ter-dei."],
+ ["Ana", "That's kind of you. I've enjoyed our talks too, but I'm not looking for anything romantic right now.", "Qué amable. Yo también he disfrutado nuestras pláticas, pero ahorita no busco nada romántico.", "DÁTS KÁIND OF IÚ. AIV in-JÓID AUR TÓKS TÚ, BÁT AIM NÁT LÚ-kin FOR É-ni-zing ro-MÁN-tic RÁIT NAU."],
+ ["Carlos", "I completely understand, and I appreciate your honesty. Thank you for telling me directly.", "Lo entiendo perfectamente, y agradezco tu honestidad. Gracias por decírmelo directamente.", "AI kom-PLÍT-li an-der-STÁND, AND AI a-PRÍ-shi-éit IÚR ÁN-es-ti. ZÉNK IÚ FOR TÉ-lin mi di-REKT-li."],
+ ["Ana", "I hope we can still be friends.", "Espero que podamos seguir siendo amigos.", "AI JÓP UÍ KAN STÍL BÍ FRÉNDS."],
+ ["Carlos", "Of course. I'd still love to hear your book recommendations.", "Por supuesto. Me seguirá gustando escuchar tus recomendaciones de libros.", "of KÓRS. AID STÍL LÁV tu JÍR IÚR BÚK re-co-men-DÉI-shons."],
+ ["Ana", "Then let's keep talking at the next meeting. Have a good week, Carlos.", "Entonces sigamos platicando en la próxima reunión. Que tengas buena semana, Carlos.", "DÉN LETS KÍP TÓK-in at de NÉKST MÍ-ting. JÉV a GUÚD UÍK, KÁR-los."]
+]},
+
+{ id: "correo-b1", titulo: "Revisar un correo antes de enviarlo", situacion: "Redactar un correo", nivel: "básico", largo: "corta", lineas: [
+ ["Ana", "Could you check this email before I send it?", "¿Podrías revisar este correo antes de enviarlo?", "KUD IÚ CHÉK DÍS Í-meil bi-FÓR AI SÉND IT?"],
+ ["Luis", "Sure. Let me read it.", "Claro. Déjame leerlo.", "SHUÉR. LÉT MI RÍD IT."],
+ ["Ana", "Is the tone polite enough?", "¿El tono es lo suficientemente amable?", "IS de TÓN pe-LÁIT i-NÓF?"],
+ ["Luis", "Yes, but I'd add 'thank you' at the beginning.", "Sí, pero yo agregaría 'gracias' al principio.", "IÉS, BÁT AID ÁD 'ZÉNK IÚ' at de bi-GÍ-nin."],
+ ["Ana", "Good idea. Anything else?", "Buena idea. ¿Algo más?", "GÚD AI-DÍ-a. É-ni-zing ÉLS?"],
+ ["Luis", "Just fix the subject line. It's too vague.", "Solo cambia el asunto. Está muy vago.", "YÚST FÍKS de SÁB-yekt LÁIN. ITS TÚ VÉIG."]
+]},
+
+{ id: "correo-i1", titulo: "Un recordatorio de pago", situacion: "Redactar un correo", nivel: "intermedio", largo: "media", lineas: [
+ ["Ana", "I need to send a reminder about the invoice, but I don't want to sound rude.", "Necesito mandar un recordatorio sobre la factura, pero no quiero sonar grosera.", "AI NÍD tu SÉND a ri-MÁIN-der a-BÁUT de IN-vois, BÁT AI DÓNT UÁNT tu SÁUND RÚD."],
+ ["Luis", "Try starting with 'I hope you're well.' Then mention the due date directly.", "Intenta empezar con 'Espero que estés bien'. Luego menciona la fecha de vencimiento directamente.", "TRÁI STÁR-tin uíz 'AI JÓP IÚR UÉL'. DÉN MÉN-shon de DIÚ DÉIT di-REKT-li."],
+ ["Ana", "And how do I ask for payment without sounding pushy?", "¿Y cómo pido el pago sin sonar presionante?", "AND JÁU DU AI ASK FOR PÉI-ment uí-THÁUT SÁUND PÚ-shi?"],
+ ["Luis", "Use a phrase like 'Could you let me know when the payment will be processed?'", "Usa una frase como '¿Podría avisarme cuándo se procesará el pago?'", "IÚS a FRÉIS LÁIK 'KUD IÚ LÉT MI NÓ UÉN de PÉI-ment UIL BI PRÁ-sest?'"],
+ ["Ana", "That sounds professional. Thanks.", "Eso suena profesional. Gracias.", "DÁT SÁUNDS pro-FÉ-shonal. ZÉNKS."],
+ ["Luis", "You're welcome. Send me the draft, and I'll review it.", "De nada. Mándame el borrador y lo reviso.", "IÚR UÉL-kom. SÉND MI de DRÁFT, AND AIL re-VIÚ IT."]
+]},
+
+{ id: "correo-a1", titulo: "Disculpa por un retraso", situacion: "Redactar un correo", nivel: "avanzado", largo: "larga", lineas: [
+ ["Gerente", "I have to write to a client about a delay in delivery. I'm not sure how much responsibility to take in the message.", "Tengo que escribirle a un cliente sobre un retraso en la entrega. No estoy seguro de cuánta responsabilidad asumir en el mensaje.", "AI HAV tu RÁIT tu a KLÁI-ent a-BÁUT a di-LÉI in de di-LÍ-ve-ri. AIM NÁT SHÚR JÁU MÚCH re-spon-si-BÍ-li-ti tu TÉIK in de MÉ-sich."],
+ ["Colega", "Take ownership without over-apologizing. A short, clear explanation works better than a long excuse.", "Asume la responsabilidad sin disculparte en exceso. Una explicación breve y clara funciona mejor que una excusa larga.", "TÉIK ÓU-ner-ship uí-THÁUT ÓU-ver-a-PÁ-lo-yáis. EI SHÓRT, KLÍR EK-spli-NÉI-shon UÓRKS BÉ-ter DAN a LONG ek-SKYÚS."],
+ ["Gerente", "Should I include the new delivery date right away?", "¿Debería incluir la nueva fecha de entrega de inmediato?", "SHÚD AI in-KLÚD de NIÚ di-LÍ-ve-ri DÉIT ráit a-UÉI?"],
+ ["Colega", "Yes. Clients usually care more about what happens next than about what went wrong.", "Sí. Por lo general, a los clientes les importa más qué pasará después que lo que salió mal.", "IÉS. KLÁI-ents IÚ-ZUA-li KÉR MÓR a-BÁUT UÁT JÁ-pens NÉKST DAN a-BÁUT UÁT UÉNT RÓNG."],
+ ["Gerente", "What about the tone? I want to sound respectful but not too formal.", "¿Y el tono? Quiero sonar respetuoso, pero no demasiado formal.", "UÁT a-BÁUT de TÓN? AI UÓNT tu SÁUND re-SPÉK-tful, BÁT NÁT TÚ FÓR-mol."],
+ ["Colega", "Then open with a warm greeting, state the facts, and end with a clear next step.", "Entonces empieza con un saludo cálido, expone los hechos y termina con un siguiente paso claro.", "DÉN ÓP-en UÍZ a UÓRM GRÍ-tin, STÉIT de FÁKTS, AND ÉND UÍZ a KLÍR NÉKST STÉP."],
+ ["Gerente", "Good. I'll draft it and send it to you before I send it to the client.", "Bien. Lo redacto y te lo mando antes de enviárselo al cliente.", "GÚD. AIL DRÁFT IT AND SÉND IT tu IÚ bi-FÓR AI SÉND IT tu de KLÁI-ent."],
+ ["Colega", "Perfect. Use the subject line to signal urgency only if it's really urgent.", "Perfecto. Usa el asunto para indicar urgencia solo si de verdad lo es.", "PÉR-fekt. IÚS de SÁB-yekt LÁIN tu SIG-nal ur-YÚ-yens ÓN-li IF ITS RÍ-li ÉR-yent."]
+]},
+
+{ id: "trab-b1", titulo: "Llamada para una vacante", situacion: "Pedir trabajo", nivel: "básico", largo: "corta", lineas: [
+ ["Candidato", "Hello, I'm calling about the sales position you posted online.", "Hola, llamo por la vacante de vendedor que publicaron en internet.", "JÉ-lóu, AIM KÓ-lin a-BÁUT de SÉI-lz pe-ZÍ-shon IÚ POS-tid ÓN-lain."],
+ ["Reclutadora", "Thanks for calling. Do you have experience in sales?", "Gracias por llamar. ¿Tiene experiencia en ventas?", "ZÉNKS FOR KÓ-lin. DU IÚ HÁV ik-SPÍ-rians in SÉILS?"],
+ ["Candidato", "Yes, I worked in retail for three years.", "Sí, trabajé en comercio minorista durante tres años.", "IÉS, UÉRKT in RÍ-tail FOR TRÍ IÍRS."],
+ ["Reclutadora", "Great. Can you come in for an interview on Monday?", "Excelente. ¿Puede venir a una entrevista el lunes?", "GRÉIT. KAN IÚ KÁM IN FOR an IN-ter-VIÚ ON MÁN-dei?"],
+ ["Candidato", "Yes, I can. What time works for you?", "Sí, puedo. ¿A qué hora le conviene?", "IÉS, AI KAN. UÁT TÁIM UÓRKS FOR IÚ?"],
+ ["Reclutadora", "Ten o'clock. Please bring your résumé.", "A las diez. Por favor traiga su currículum.", "TÉN a-CLÁK. PLÍS BRÍNG IÚR RÉ-su-mei."]
+]},
+
+{ id: "trab-i1", titulo: "Seguimiento de una solicitud", situacion: "Pedir trabajo", nivel: "intermedio", largo: "media", lineas: [
+ ["Candidato", "Hi, I'm following up on the marketing assistant job I applied for last week.", "Hola, le escribo para dar seguimiento al puesto de asistente de marketing al que apliqué la semana pasada.", "JÁI, AIM FÁ-lou-in ÁP ON de MÁR-ke-tin Á-sis-tant YÁB AI a-PLÁID FOR LÁST UÍK."],
+ ["Reclutadora", "Yes, I remember your application. We're still reviewing candidates.", "Sí, recuerdo su solicitud. Todavía estamos revisando candidatos.", "IÉS, AI ri-MÉM-ber IÚR ÁP-li-KÉI-shon. UÍR STÍL re-VIÚ-in KÁN-di-dits."],
+ ["Candidato", "Could you tell me what the timeline looks like?", "¿Podría decirme cómo es el calendario?", "KUD IÚ TÉL MI UÁT de TÁIM-láin LÚKS LÁIK?"],
+ ["Reclutadora", "We expect to make a decision within two weeks.", "Esperamos tomar una decisión en dos semanas.", "UÍ ek-SPÉKT tu MÉIK a di-SÍ-shon UÍ-THÍN TÚ UÍKS."],
+ ["Candidato", "Thank you. I'm very interested in the position and happy to send any additional documents.", "Gracias. Me interesa mucho el puesto y con gusto envío cualquier documento adicional.", "ZÉNK IÚ. AIM VÉ-ri IN-tres-tin in de pe-ZÍ-shon AND JÁ-pi tu SÉND É-ni a-DÍ-sho-nal DÁ-kiu-ments."],
+ ["Reclutadora", "That's great to hear. Could you also send two references?", "Qué bueno saberlo. ¿Podría enviar también dos referencias?", "DÁTS GRÉIT tu JÍR. KUD IÚ ÓL-so SÉND TÚ RÉ-fe-rén-ses?"]
+]},
+
+{ id: "trab-a1", titulo: "Negociar la oferta", situacion: "Pedir trabajo", nivel: "avanzado", largo: "larga", lineas: [
+ ["Reclutadora", "We'd like to offer you the position of operations manager.", "Nos gustaría ofrecerle el puesto de gerente de operaciones.", "UÍD LÁIK tu Ó-fer IÚ de pe-ZÍ-shon OF Ó-pe-RÉI-shons MÁ-nidy-er."],
+ ["Candidato", "Thank you. I'm very excited about the opportunity. Could we talk about the compensation package?", "Gracias. Estoy muy emocionado por la oportunidad. ¿Podemos hablar del paquete de compensación?", "ZÉNK IÚ. AIM VÉ-ri ek-SÁI-ted a-BÁUT de a-pur-TIÚ-ni-ti. KUD UÍ TÓK a-BÁUT de KÁM-pen-SÉI-shon PÁK-idy?"],
+ ["Reclutadora", "Of course. The base salary is fifty-five thousand dollars a year, plus a performance bonus.", "Por supuesto. El salario base es de cincuenta y cinco mil dólares al año, más un bono por desempeño.", "of KÓRS. de BÉIS SÁ-la-ri IS FÍF-ti FÁIV ZÁU-sand DÁ-lars a IÍR, PLÁS a per-FÓR-mans BÓ-nus."],
+ ["Candidato", "I appreciate the offer. Based on my experience with logistics, I was expecting something closer to sixty-five.", "Aprecio la oferta. Con base en mi experiencia en logística, esperaba algo más cercano a sesenta y cinco.", "AI a-PRÍ-shi-éit de Ó-fer. BÉ-sed AN MAI ik-SPÍ-rians UÍZ LO-yis-tiks, AI UÁS ek-SPÉK-tin SÓM-zing CLÓ-ser tu SÍKS-ti FÁIV."],
+ ["Reclutadora", "I understand. Let me check whether there's flexibility in the bonus structure.", "Lo entiendo. Déjeme revisar si hay flexibilidad en la estructura del bono.", "AI an-der-STÁND. LÉT MI CHÉK UÉ-zer DÉRS flek-si-BÍ-li-ti in de BÓ-nus STRÁK-cher."],
+ ["Candidato", "That would help. Also, what's the earliest possible start date?", "Eso ayudaría. Además, ¿cuál es la fecha de inicio más temprana posible?", "DÁT UÚD JÉLP. ÁL-so UÁTS de ÉR-li-est PÓ-si-bol STÁRT DÉIT?"],
+ ["Reclutadora", "We'd like someone to start in about three weeks, if that works for you.", "Nos gustaría que alguien empiece en unas tres semanas, si eso le funciona.", "UÍD LÁIK SÓM-uan tu STÁRT in a-BÁUT TRÍ UÍ-KS, IF DÁT UÓRKS FOR IÚ."],
+ ["Candidato", "That works. Could I have a day or two to review the written offer?", "Eso me funciona. ¿Podría tomarme uno o dos días para revisar la oferta por escrito?", "DÁT UÓRKS. KUD AI JÁV a DÉI OR TÚ tu re-VIÚ de RÍ-tin Ó-fer?"],
+ ["Reclutadora", "Absolutely. I'll send it today. Congratulations, and welcome to the team!", "Por supuesto. Se la envío hoy. ¡Felicidades y bienvenido al equipo!", "AB-so-LÚT-li. AIL SÉND IT tu-DÉI. kon-gra-chu-LÉI-shons, AND UÉL-kom tu de TÍM!"]
+]},
+
+{ id: "entrev-b1", titulo: "Presentación breve", situacion: "Entrevista de trabajo", nivel: "básico", largo: "corta", lineas: [
+ ["Entrevistador", "Good morning. Please, have a seat. Tell me about yourself.", "Buenos días. Por favor, tome asiento. Háblame de ti.", "GÚD MÓR-nin. PLÍS, JÉV a SÍT. TÉL MI a-BÁUT IÚR-SÉLF."],
+ ["Candidato", "Good morning. My name is Diego. I'm an accountant with five years of experience.", "Buenos días. Me llamo Diego. Soy contador con cinco años de experiencia.", "GÚD MÓR-nin. MAI NÉIM IS DIÉ-go. AIM an a-KÁUN-tant UÍZ FÁIV IÍRS OF ik-SPÍ-rians."],
+ ["Entrevistador", "Why do you want to work here?", "¿Por qué quiere trabajar aquí?", "UÁI DU IÚ UÓNT tu UÓRK JÍR?"],
+ ["Candidato", "I like your company's focus on quality, and I want to grow with a team like this.", "Me gusta el enfoque de su empresa en la calidad, y quiero crecer con un equipo como este.", "AI LÁIK IÚR KÁM-pa-nis FÓ-kus on KUÁ-li-ti, AND AI UÓNT tu GRÓU UÍZ a TÍM LÁIK DÍS."],
+ ["Entrevistador", "Thank you. We'll be in touch next week.", "Gracias. Nos pondremos en contacto la próxima semana.", "ZÉNK IÚ. UÍL BI IN TÁCH NÉKST UÍK."]
+]},
+
+{ id: "entrev-i1", titulo: "Fortalezas y áreas de mejora", situacion: "Entrevista de trabajo", nivel: "intermedio", largo: "media", lineas: [
+ ["Entrevistador", "What would you say is your greatest strength?", "¿Cuál diría que es su mayor fortaleza?", "UÁT UÚD IÚ SÉI IS IÚR GRÉI-test STRÉNGZ?"],
+ ["Candidato", "I'm very organized. In my last job, I created a system that cut our reporting time in half.", "Soy muy organizado. En mi último trabajo, creé un sistema que redujo a la mitad el tiempo de reportes.", "AIM VÉ-ri ÓR-ga-náisd. in MAI LÁST YÁB, AI krí-ÉIT a SÍS-tem DAT KÁT ÁUR RÍ-port-in TÁIM in JÁF."],
+ ["Entrevistador", "And what's an area you're working to improve?", "¿Y en qué área está trabajando para mejorar?", "AND UÁTS an ÉI-ria IÚR UÓR-kin tu im-PRÚV?"],
+ ["Candidato", "I sometimes take on too much work. I've started using a task list to prioritize better.", "A veces acepto demasiado trabajo. Empecé a usar una lista de tareas para priorizar mejor.", "AI SÁM-taims TÉIK ON TÚ MÁCH UÓRK. AIV STÁR-tid YÚ-zin a TÁSK LÍST tu prai-Ó-ri-taiz BÉ-ter."],
+ ["Entrevistador", "That's a good answer. How do you handle pressure?", "Es una buena respuesta. ¿Cómo maneja la presión?", "DÁTS a GÚD ÁN-ser. JÁU DU IÚ JÉN-dol PRÉ-shur?"],
+ ["Candidato", "I stay calm and break big problems into smaller steps.", "Me mantengo tranquilo y divido los problemas grandes en pasos más pequeños.", "AI STÉI KÁM AND BRÉIK BÍG PRÁ-blems IN-tu SMÓL-er STÉPS."],
+ ["Entrevistador", "Thank you. Do you have any questions for us?", "Gracias. ¿Tiene alguna pregunta para nosotros?", "ZÉNK IÚ. DU IÚ HÁV É-ni KUÉS-chons FOR ÁS?"]
+]},
+
+{ id: "entrev-a1", titulo: "Conflicto con un jefe", situacion: "Entrevista de trabajo", nivel: "avanzado", largo: "larga", lineas: [
+ ["Entrevistador", "Tell me about a time you disagreed with a manager. How did you handle it?", "Cuénteme de una vez que no estuvo de acuerdo con un jefe. ¿Cómo lo manejó?", "TÉL MI a-BÁUT a TÁIM IÚ dis-a-GRÍD UÍZ a MÁ-nidy-er. JÁU DID IÚ JÉN-dol IT?"],
+ ["Candidato", "I once disagreed with my director about a deadline. I presented data showing the timeline was unrealistic, and we agreed on a phased plan.", "Una vez no estuve de acuerdo con mi director sobre una fecha límite. Presenté datos que mostraban que el plazo era poco realista, y acordamos un plan por etapas.", "AI UÁNS dis-a-GRÍD UÍZ MAI da-REK-ter a-BÁUT a DÉD-láin. AI pri-ZÉN-ted DÉI-ta SHÓ-ing DAT de TÁIM-láin UÁS an-ri-a-LÍS-tik, AND UÍ a-GRÍD ON a FÉIS-ed PLÁN."],
+ ["Entrevistador", "Interesting. What did you learn from that experience?", "Interesante. ¿Qué aprendió de esa experiencia?", "ÍN-tres-tin. UÁT DID IÚ LÉRN FROM DÁT ik-SPÍ-rians?"],
+ ["Candidato", "That I should raise concerns early, bring evidence, and always propose a solution too.", "Que debo plantear las preocupaciones pronto, llevar evidencia y siempre proponer también una solución.", "DÁT AI SHÚD RÉI-s kon-SÉRNS ÉR-li, BRÍNG É-vi-dens, AND ÓL-UEI-s pro-PÓS a sol-ÚSH-on TÚ."],
+ ["Entrevistador", "How would your colleagues describe your working style?", "¿Cómo describirían sus compañeros su forma de trabajar?", "JÁU UÚD IÚR KÓ-li-guz di-SKRÁIB IÚR UÓR-kin STÁIL?"],
+ ["Candidato", "I think they'd say I'm reliable, direct, and good at keeping everyone informed.", "Creo que dirían que soy confiable, directo y bueno para mantener informados a todos.", "AI THÍNK DÉID SÉI AIM ri-LÁI-a-bol, di-REKT, AND GUÚD AT KÍ-pin É-vri-UÁN in-FÓRMD."],
+ ["Entrevistador", "What are your salary expectations?", "¿Cuáles son sus expectativas salariales?", "UÁT ÁR IÚR SÁ-la-ri ek-spek-TÉI-shons?"],
+ ["Candidato", "I'm looking for a range between forty-eight and fifty-two thousand, depending on the benefits.", "Busco un rango entre cuarenta y ocho y cincuenta y dos mil, según los beneficios.", "AIM LÚ-kin FOR a RÉIN-yi bi-TÚ-UÍN FÓR-ti ÉIT AND FÍF-ti TÚ ZÁU-sand, di-PÉN-din ON de BÉ-ne-fits."],
+ ["Entrevistador", "Thank you. We'll review everything and get back to you by Friday.", "Gracias. Revisaremos todo y le responderemos el viernes.", "ZÉNK IÚ. UÍL re-VIÚ ÉV-ri-zing AND GUÉT BÁK tu IÚ BÁI FRÁI-dei."]
+]},
+
+{ id: "comida-b1", titulo: "Pedir en la ventanilla", situacion: "Pedir comida", nivel: "básico", largo: "corta", lineas: [
+ ["Cliente", "Hi, can I have a cheeseburger and fries, please?", "Hola, ¿me da una hamburguesa de queso con papas fritas, por favor?", "JÁI, KAN AI JÉV a CHÍS-bér-guer AND FRÁIS, PLÍS?"],
+ ["Cajera", "Sure. Would you like anything to drink?", "Claro. ¿Le gustaría algo de tomar?", "SHUÉR. UÚD IÚ LÁIK É-ni-zing tu DRÍNK?"],
+ ["Cliente", "A medium soda, please.", "Un refresco mediano, por favor.", "a MÍ-di-om SÓ-da, PLÍS."],
+ ["Cajera", "That's eight dollars and fifty cents. Will you pay by card?", "Son ocho dólares con cincuenta centavos. ¿Va a pagar con tarjeta?", "DÁTS ÉIT DÁ-lars AND FÍF-ti SÉNTS. UÍL IÚ PÉI bai KÁRD?"],
+ ["Cliente", "Yes, by card. Thank you.", "Sí, con tarjeta. Gracias.", "IÉS, bai KÁRD. ZÉNK IÚ."],
+ ["Cajera", "Your order will be ready at window two.", "Su pedido estará listo en la ventanilla dos.", "IÚR ÓR-der UÍL BI RÉ-di at UÍN-dóu TÚ."]
+]},
+
+{ id: "comida-i1", titulo: "Pedir sin lácteos", situacion: "Pedir comida", nivel: "intermedio", largo: "media", lineas: [
+ ["Mesero", "Good evening. Have you been here before?", "Buenas noches. ¿Ya había venido antes?", "GÚD ÍV-nin. JÁV IÚ BIN JÍR bi-FÓR?"],
+ ["Cliente", "No, it's our first time. Could you recommend something light?", "No, es la primera vez. ¿Podría recomendarnos algo ligero?", "NO, ITS AUR FÉRST TÁIM. KUD IÚ re-ko-MEND SÁM-zing LÁIT?"],
+ ["Mesero", "The grilled salmon is very popular. It comes with roasted vegetables.", "El salmón a la parrilla es muy popular. Viene con verduras asadas.", "de GRÍLD SÁ-mon IS VÉ-ri PÓ-piu-lar. IT KÁMS UÍZ RÓS-ted VÉJ-ta-bols."],
+ ["Cliente", "Sounds good. Can it be made without butter? I'm allergic to dairy.", "Suena bien. ¿Se puede preparar sin mantequilla? Soy alérgico a los lácteos.", "SÁUNDS GÚD. KAN IT BI MÉID uí-THÁUT BÁ-ter? AIM a-LÉR-yik tu DÉ-ri."],
+ ["Mesero", "Yes, we can prepare it with olive oil instead. Anything else to drink?", "Sí, podemos prepararlo con aceite de oliva en su lugar. ¿Algo más para tomar?", "IÉS, UÍ KAN pri-PÉR IT UÍZ Á-liv ÓI-l ins-TÉD. É-ni-zing ÉLS tu DRÍNK?"],
+ ["Cliente", "Just water with lemon, please.", "Solo agua con limón, por favor.", "YÚST UÓ-ter UÍZ LÉ-mon, PLÍS."],
+ ["Mesero", "Great. I'll bring the bread in a minute.", "Perfecto. Le traigo el pan en un minuto.", "GRÉIT. AIL BRÍNG de BRÉD in a MÍ-nit."]
+]},
+
+{ id: "comida-a1", titulo: "Corregir un pedido equivocado", situacion: "Pedir comida", nivel: "avanzado", largo: "larga", lineas: [
+ ["Cliente", "Excuse me, I think there's been a mistake. I ordered the chicken without onions, but this has onions.", "Disculpe, creo que hubo un error. Pedí el pollo sin cebolla, pero esto tiene cebolla.", "ex-KIÚS MI, AI THÍNK DÉRS BIN a mi-STÉK. AI ÓR-derd de CHÍ-kin uí-THÁUT Á-nyons, BÁT DÍS JÁZ Á-nyons."],
+ ["Mesero", "I'm so sorry about that. Let me check the ticket.", "Lo siento mucho. Déjeme revisar la orden.", "AIM SÓ SÁ-ri a-BÁUT DÁT. LÉT MI CHÉK de TÍ-ket."],
+ ["Cliente", "I'd appreciate it if you could replace it. I'm in a bit of a hurry.", "Le agradecería que lo cambiara. Tengo un poco de prisa.", "AID a-PRÍ-shi-éit IT IF IÚ KUD ri-PLÉIS IT. AIM IN a BIT OF a JÉ-ri."],
+ ["Mesero", "Of course. I'll have the kitchen remake it right away, and I'll bring a side salad on the house.", "Por supuesto. Pido a la cocina que lo preparen de nuevo ahora mismo, y le traigo una ensalada de cortesía.", "of KÓRS. AIL JÉV de KÍ-chen ri-MÉIK IT RÁIT a-UÉI, AND AIL BRÍNG a SÁID SÁ-lad ON de JÁUS."],
+ ["Cliente", "Thank you, that's kind. Could we also get the check when the food is ready?", "Gracias, es muy amable. ¿Podríamos pedir la cuenta cuando esté lista la comida?", "ZÉNK IÚ, DÁTS KÁIND. KUD UÍ ÓL-so GUÉT de CHÉK UÉN de FÚD IS RÉ-di?"],
+ ["Mesero", "Absolutely. I'll bring it with your new dish.", "Por supuesto. Se la traigo junto con su platillo nuevo.", "AB-so-LÚT-li. AIL BRÍNG IT UÍZ IÚR NIÚ DÍSH."],
+ ["Cliente", "Perfect. And please let the manager know the service has been excellent.", "Perfecto. Y, por favor, dígale al gerente que el servicio ha sido excelente.", "PÉR-fekt. AND PLÍS LÉT de MÁ-nidy-er NÓ de SÉR-vis JÁZ BIN ÉK-se-lent."]
+]},
+
+{ id: "ropa-b1", titulo: "Buscar una talla", situacion: "Comprar ropa", nivel: "básico", largo: "corta", lineas: [
+ ["Cliente", "Hi, do you have this shirt in medium?", "Hola, ¿tiene esta camisa en talla mediana?", "JÁI, DU IÚ JÁV DÍS SHÉRT in MÍ-di-om?"],
+ ["Dependiente", "Let me check. We have it in blue and black.", "Déjeme revisar. La tenemos en azul y negro.", "LÉT MI CHÉK. UÍ JÉV IT in BLÚ AND BLÁK."],
+ ["Cliente", "Blue, please. Where's the fitting room?", "Azul, por favor. ¿Dónde está el probador?", "BLÚ, PLÍS. UÉR-S de FÍ-tin RÚM?"],
+ ["Dependiente", "It's right over there, on the left.", "Está justo allá, a la izquierda.", "ITS RÁIT ÓU-ver DÉR, on de LEFT."],
+ ["Cliente", "Thanks. I'll try it on.", "Gracias. Me la voy a probar.", "ZÉNKS. AIL TRÁI IT ÓN."]
+]},
+
+{ id: "ropa-i1", titulo: "Probar dos tallas y pagar", situacion: "Comprar ropa", nivel: "intermedio", largo: "media", lineas: [
+ ["Cliente", "Do these jeans come in a size thirty-two?", "¿Estos jeans vienen en talla treinta y dos?", "DU DÍS YÍNS KÁM in a SÁIS SÉR-ti TÚ?"],
+ ["Dependiente", "Yes, we have thirty-two in dark and light wash.", "Sí, tenemos la talla treinta y dos en lavado oscuro y claro.", "IÉS, UÍ JÉV SÉR-ti TÚ in DÁRK AND LÁIT UÁSH."],
+ ["Cliente", "I'll take both to try. Do you have a larger size of the blue one?", "Me llevo los dos para probar. ¿Tiene una talla más grande de la azul?", "AIL TÉIK BÓS tu TRÁI. DU IÚ JÁV a LÁR-yer SÁIS OF de BLÚ UÁN?"],
+ ["Dependiente", "Let me check the back. Here you go. Anything else?", "Déjeme ver en el almacén. Aquí tiene. ¿Algo más?", "LÉT MI CHÉK de BÁK. JÍR IÚ GO. É-ni-zing ÉLS?"],
+ ["Cliente", "Do you have a discount on this shirt?", "¿Tiene descuento en esta camisa?", "DU IÚ JÁV a DÍS-káunt ON DÍS SHÉRT?"],
+ ["Dependiente", "Yes, it's twenty percent off this week.", "Sí, tiene veinte por ciento de descuento esta semana.", "IÉS, ITS TUÉN-ti PÉR-sent OF DÍS UÍK."],
+ ["Cliente", "Great, I'll take it. Can I pay with cash?", "Excelente, me la llevo. ¿Puedo pagar en efectivo?", "GRÉIT, AIL TÉIK IT. KAN AI PÉI UÍZ KÁSH?"],
+ ["Dependiente", "Of course. The register is over there.", "Por supuesto. La caja está allá.", "of KÓRS. de RÉ-dyis-ter IS ÓU-ver DÉR."]
+]},
+
+{ id: "ropa-a1", titulo: "Cambio sin etiqueta de uso", situacion: "Comprar ropa", nivel: "avanzado", largo: "larga", lineas: [
+ ["Cliente", "Hi, I bought this sweater last week, but it's too small. I'd like to exchange it for a larger size.", "Hola, compré este suéter la semana pasada, pero me queda muy chico. Quisiera cambiarlo por una talla más grande.", "JÁI, AI BÓT DÍS SÚE-ter LÁST UÍK, BÁT ITS TÚ SMÓL. AID LÁIK iks-CHÉIN-yi IT FOR a LÁR-yer SÁIS."],
+ ["Dependiente", "Do you have your receipt with you?", "¿Trae su recibo?", "DU IÚ JÁV IÚR ri-SÍT UÍZ IÚ?"],
+ ["Cliente", "Yes, here it is. I haven't worn it, and the tags are still attached.", "Sí, aquí está. No lo he usado y las etiquetas todavía están puestas.", "IÉS, JÍR IT IS. AI JÁ-vent UÓRN IT, AND de TÁGS ÁR STÍL a-TÁCHT."],
+ ["Dependiente", "Thanks. Unfortunately, exchanges are only allowed within fourteen days, and this one is over that.", "Gracias. Lamentablemente, los cambios solo se permiten dentro de catorce días, y este ya pasó ese plazo.", "ZÉNKS. an-FÓR-chu-nét-li, iks-CHÉIN-yis ÁR ÓN-li a-LÁUD UÍ-THÍN FÓR-tín DÉIS, AND DÍS UÁN IS ÓU-ver DÁT."],
+ ["Cliente", "Oh, I didn't know that. Is there anything you can do?", "Ah, no lo sabía. ¿Hay algo que pueda hacer?", "Ó, AI DÍD-NT NÓ DAT. IS DÉR É-ni-zing IÚ KAN DÚ?"],
+ ["Dependiente", "I can offer store credit, or I can check if we have that size in another location.", "Puedo ofrecerle crédito en tienda, o revisar si tenemos esa talla en otra sucursal.", "AI KAN Ó-fer STÓR KRÉ-dit, OR AI KAN CHÉK IF UÍ JÉV DÁT SÁIS in Á-dar lo-KÉI-shon."],
+ ["Cliente", "Let me think. If I check the other store, will you hold it for me?", "Déjeme pensarlo. Si reviso la otra tienda, ¿me lo puede apartar?", "LÉT MI THÍNK. IF AI CHÉK de Á-dar STÓR, UÍL IÚ JÓLD IT FOR MÍ?"],
+ ["Dependiente", "I can hold it for two hours at the register. After that, it goes back on the shelf.", "Puedo apartarlo dos horas en caja. Después, regresa al estante.", "AI KAN JÓLD IT FOR TÚ ÁU-ers at de RÉ-dyis-ter. AF-ter DÁT, IT GOS BÁK ON de SHÉLF."],
+ ["Cliente", "Thank you so much. I'll be quick.", "Muchísimas gracias. Voy a ser rápido.", "ZÉNK IÚ SÓ MÁCH. AIL BI KUÍK."]
+]}
+
+];
+
 /* ---- js/practica.js ---- */
 /* =========================================================
    PRÁCTICA INTERACTIVA: cuatro juegos cortos
@@ -27543,9 +27800,16 @@ function erroresLimpiar(){
 /* ---------- Diálogos ---------- */
 let dlgIdx = 0;
 let dlgRes = {};
+function dlgLista(){
+  return DIALOGOS.concat(CONVERSACIONES.map(c => Object.assign({ preguntas: [] }, c)));
+}
+function dlgActual(){ return dlgLista()[dlgIdx]; }
 function renderDialogos(){
   const sel = $("#dlgSel");
-  if (!sel.options.length) sel.innerHTML = DIALOGOS.map((d, i) => `<option value="${i}">${esc(d.titulo)} (${esc(d.nivel)})</option>`).join("");
+  if (!sel.options.length) sel.innerHTML = dlgLista().map((d, i) => {
+    const etiqueta = d.situacion ? `${d.situacion}: ${d.titulo} (${d.nivel}, ${d.largo})` : `${d.titulo} (${d.nivel})`;
+    return `<option value="${i}">${esc(etiqueta)}</option>`;
+  }).join("");
   dialogoDibuja();
 }
 function dialogoSel(){
@@ -27554,8 +27818,9 @@ function dialogoSel(){
   dialogoDibuja();
 }
 function dialogoDibuja(){
-  const d = DIALOGOS[dlgIdx];
+  const d = dlgActual();
   const ctx = CONTEXTOS.find(c => c.id === d.contexto);
+  const etiquetaCtx = ctx ? ctx.titulo : (d.situacion || d.contexto || "");
   const lineas = d.lineas.map(([h, en, es, pr]) => `<div class="sl">
     <button class="say sl-say" data-say="${esc(en)}" aria-label="Escuchar línea">▶</button>
     <div><div class="sl-en"><b>${esc(h)}:</b> ${esc(en)}</div><div class="sl-es">${esc(es)}</div><div class="sl-pr">${esc(pr)}</div></div></div>`).join("");
@@ -27571,23 +27836,22 @@ function dialogoDibuja(){
   const contestadas = Object.keys(dlgRes).length;
   const bien = Object.keys(dlgRes).filter(q => dlgRes[q] === d.preguntas[q][2]).length;
   $("#dlgOut").innerHTML = `<div class="card">
-      <span class="tag">${esc(ctx ? ctx.titulo : d.contexto)}</span> <span class="tag t">${esc(d.nivel)}</span>
+      <span class="tag">${esc(etiquetaCtx)}</span> <span class="tag t">${esc(d.nivel)}</span>${d.largo ? ` <span class="tag t">${esc(d.largo)}</span>` : ""}
       <h3>${esc(d.titulo)}</h3>
-      <div class="row" style="margin:8px 0"><button onclick="dialogoEscucha()">▶ Escuchar diálogo completo</button><button class="ghost" onclick="dlgReinicia()">Reiniciar preguntas</button></div>
+      <div class="row" style="margin:8px 0"><button onclick="dialogoEscucha()">▶ Escuchar diálogo completo</button>${d.preguntas.length ? `<button class="ghost" onclick="dlgReinicia()">Reiniciar preguntas</button>` : ""}</div>
       <div class="song-lines">${lineas}</div>
     </div>
-    <h3 style="margin-top:18px">Preguntas</h3>
-    ${preguntas}
+    ${d.preguntas.length ? `<h3 style="margin-top:18px">Preguntas</h3>${preguntas}` : `<p class="small">Esta conversación no tiene preguntas de comprensión. Escúchala, repítela en voz alta y compara la pronunciación.</p>`}
     <p class="small">${contestadas ? `Vas: ${bien} de ${d.preguntas.length} bien.` : ""}</p>`;
 }
 function dlgResponde(q, k){
   if (dlgRes[q] !== undefined) return;
   dlgRes[q] = k;
-  if (DIALOGOS[dlgIdx].preguntas[q][2] === k) registrarActividad();
+  if (dlgActual().preguntas[q][2] === k) registrarActividad();
   dialogoDibuja();
 }
 function dlgReinicia(){ dlgRes = {}; dialogoDibuja(); }
-function dialogoEscucha(){ sayQueue(DIALOGOS[dlgIdx].lineas.map(l => l[1])); }
+function dialogoEscucha(){ sayQueue(dlgActual().lineas.map(l => l[1])); }
 
 /* ---------- Errores comunes ---------- */
 const ER_TIPOS = ["Todos","Falso amigo","Orden","Artículo","Preposición","Verbo","Plural","Pronunciación","Expresión"];

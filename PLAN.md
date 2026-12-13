@@ -309,6 +309,18 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - **Progreso entre equipos:** es una copia manual. Para sincronizar solo, haría falta una cuenta o un servicio de datos.
 - **Errores comunes y diálogos:** redactados por Claude, sin revisión de hablante nativo.
 
+## 3h. Conversaciones por situación y nivel (2026-12-13)
+
+- [x] **Formato y validación:** `js/data/conversaciones-1.js` (`CONVERSACIONES`). Cada conversación tiene situación, nivel (básico, intermedio, avanzado) y largo (corta, media, larga). El validador revisa ids, niveles, líneas y pronunciación.
+- [x] **Lote 1:** 24 conversaciones, 8 situaciones × 3 niveles: pedir una dirección, reservar una cita (dentista), conquistar (con respeto), redactar un correo, pedir trabajo, entrevista de trabajo, pedir comida y comprar ropa.
+- [x] **Diálogos:** las conversaciones aparecen en la sección Diálogos junto con las 14 anteriores (38 en total). Las que no tienen preguntas muestran un aviso y el botón de escuchar.
+- [x] Validado y probado en navegador (sin errores JS).
+- [ ] **Meta de 5000:** pendiente. Hoy hay 24. Escribirlas a mano pide muchos lotes; cada lote de 24 tarda casi un turno completo.
+- [ ] **Preguntas de comprensión** en las conversaciones nuevas (hoy solo algunas las tienen).
+- [ ] **Revisión por hablante nativo** de todas las conversaciones.
+
+**Propuesta para llegar a 5000:** unas 400 conversaciones escritas a mano (50 por situación, repartidas entre niveles) más variantes armadas con plantillas (nombres, horas, productos, lugares). Las variantes deben marcarse como generadas y revisarse por un hablante nativo.
+
 ## 4. Decisiones pendientes (las decide Kevin)
 
 - [ ] **Licencia:** preparada: MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`). Falta que Kevin confirme la elección y que se suban esos dos archivos.
@@ -357,6 +369,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Versión 2: conjugador en 11 tiempos con afirmativa, negativa y pregunta; subtítulos y pronunciación en cada línea de canción; 6 canciones nuevas; sección Práctica con 4 juegos; textos corregidos. Total: 16 canciones, 4001 ejercicios sin cambios. Validado y probado en navegador (400 ejercicios correctos en el bloque 901 a 1000, juegos sin errores). |
 | 2026-12-13 | Versión 3: 188 verbos en orden alfabético con imagen (emoji y escena), regular o irregular, las 4 formas con pronunciación y traducción, buscador y filtro, tabla de los 11 tiempos por sujeto; nueva sección Situaciones con 7 contextos (escuela, trabajo, restaurante, hospital, negocios, tienda y banco). Validado y probado en navegador (sin errores JS; 400 de 400 ejercicios correctos en los bloques 201 a 300 y 901 a 1000). |
+| 2026-12-13 | Conversaciones por situación y nivel: 24 nuevas (8 situaciones × 3 niveles, cortas, medias y largas) integradas en Diálogos (38 en total). Validado y probado en navegador (sin errores JS). Meta de 5000 pendiente. |
 | 2026-12-13 | Versión 10: diccionario de 3,650 palabras (154 nuevas en el lote 14: adjetivos, sustantivos abstractos y verbos de uso general; 616 candidatas ya estaban). Corrección de pronunciación: la letra «Ö» se cambió por «É» (o «Ó» en JÓLD y SHÓRT) en 36 lugares, porque el curso no usa ese símbolo. Se generó la lista de frases para grabar. Validado (datos válidos). |
 | 2026-12-13 | Versión 9: nuevas secciones Entrenar (escucha, orden, emparejar, escucha y elige, habla y repaso de errores), Diálogos (14), Errores comunes (42 con modo prueba) y Mi progreso (racha, meta diaria, prueba de ubicación, examen por bloque con 8 de 10 para aprobar, velocidad de voz, exportar e importar). Gramática y lecciones se enlazan. Validado y probado en navegador (sin errores JS; 400 de 400 en los bloques 201 a 300 y 901 a 1000). |
 | 2026-12-13 | Versión 8: lote final de oficina, escuela, cuerpo, ropa, clima, números, comida y computadoras: 72 palabras nuevas (el resto ya estaba en el diccionario). Diccionario de 3,496 palabras. Validado y probado en navegador (sin errores JS). |
