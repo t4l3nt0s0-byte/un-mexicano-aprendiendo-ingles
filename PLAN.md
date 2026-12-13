@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Bloque 8 terminado: lecciones 1 a 800)
+> Última actualización: 2026-12-13 (Bloque 9 terminado: lecciones 1 a 900)
 
 ---
 
@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 800 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 8 terminados) |
+| Lecciones 1 a 900 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 9 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 801 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 901 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -180,16 +180,17 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 9 · Matices (niveles 801 a 900) · C1 → C2
 
-- [ ] 801 a 810 · Idioms de uso común I
-- [ ] 811 a 820 · Idioms de uso común II
-- [ ] 821 a 830 · Phrasal verbs avanzados
-- [ ] 831 a 840 · Registro formal contra informal
-- [ ] 841 a 850 · Collocations: make a decision, take a break
-- [ ] 851 a 860 · Modales avanzados: must have, should have
-- [ ] 861 a 870 · Inversión y énfasis
-- [ ] 871 a 880 · Subjuntivo y estructuras formales
-- [ ] 881 a 890 · Lectura de artículos
-- [ ] 891 a 900 · Repaso del bloque 9 y examen de bloque
+- [x] 801 a 810 · Idioms de uso común I (break the ice, hit the sack, piece of cake, beat around the bush, pull someone's leg)
+- [x] 811 a 820 · Idioms de uso común II (back to square one, blessing in disguise, elephant in the room, see eye to eye) y repaso
+- [x] 821 a 825 · Phrasal verbs avanzados (come up with, bring about, put up with, carry out, hold off, go ahead with) y repaso
+- [x] 826 a 834 · Registro formal contra informal (peticiones corteses, verbos formales, correos, informal, desacuerdo formal, solicitudes)
+- [x] 835 a 840 · Collocations (make a decision, take a break, do homework, pay attention, heavy rain, highly recommended) y repaso
+- [x] 841 a 850 · Modales perfectos (must have, might have, can't have, should have, needn't have) y repaso
+- [x] 851 a 860 · Inversión y énfasis (never, not only, hardly ... when, no sooner ... than, only then, oraciones hendidas, do) y repaso
+- [x] 861 a 870 · Subjuntivo (suggest, demand, it's essential that, wish + were, lest) y condicionales formales (should you, were it not for, provided that) y repaso
+- [x] 871 a 880 · Estructuras formales (with regard to, on behalf of, albeit, whereas, hence, pursuant to, in accordance with, insofar as) y repaso
+- [x] 881 a 890 · Lectura de artículos (abstract, hipótesis, metodología, hallazgos, implicaciones, limitaciones, revisión de literatura, citas, skimming, inferencia)
+- [x] 891 a 900 · Repaso del bloque 9 y examen de bloque
 
 ### Bloque 10 · Maestría (niveles 901 a 1000) · C2
 
@@ -219,8 +220,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 801 a 900 · Bloque 9, Matices (C1 → C2).
-- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-801-825.js`, `lecciones-826-850.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
+- **Siguiente bloque:** niveles 901 a 1000 · Bloque 10, Maestría (C2). Es el último bloque.
+- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-901-925.js`, `lecciones-926-950.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -246,5 +247,6 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
 | 2026-12-13 | Bloque 5 completo (lecciones 401 a 500): condicionales tipo 2 y 3, relativos, voz pasiva, estilo indirecto, phrasal verbs, conectores y gerundio o infinitivo, con repasos y examen del bloque. Total: 500 lecciones, 2001 ejercicios. |
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
+| 2026-12-13 | Bloque 9 completo (lecciones 801 a 900): idioms, phrasal verbs avanzados, registro formal e informal, collocations, modales perfectos, inversión y énfasis, subjuntivo, estructuras formales, lectura de artículos y examen del bloque. Total: 900 lecciones, 3601 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Bloque 8 completo (lecciones 701 a 800): acuerdo y desacuerdo, argumentos, hipótesis, presentaciones, anécdotas, gráficas y datos, resúmenes, debate, noticias y examen del bloque. Total: 800 lecciones, 3201 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Bloque 7 completo (lecciones 601 a 700): aeropuerto, migración, hotel, renta de auto, banco, trámites, emergencias, restaurante, lugares turísticos, problemas en viaje, y examen del bloque. Total: 700 lecciones, 2801 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
