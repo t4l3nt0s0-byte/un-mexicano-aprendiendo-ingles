@@ -11,7 +11,7 @@ publicar gratis con GitHub Pages.
 - **Vocabulario** con pronunciación escrita en sílabas del español y frases de ejemplo.
 - **Verbos:** 557 verbos en orden alfabético (157 irregulares y 400 regulares frecuentes), cada uno con imagen (emoji y escena), marca de regular o irregular, sus cuatro formas con pronunciación y su traducción. Buscador y filtro, conjugador en 11 tiempos con forma afirmativa, negativa y pregunta para cada sujeto, y explicaciones de cuándo usar cada tiempo.
 - **Situaciones:** inglés para la escuela, el trabajo, el restaurante, el hospital, los negocios, la tienda y el banco, con más de 100 frases por lugar (con buscador), vocabulario, un diálogo corto con audio y los verbos clave de cada lugar.
-- **Diccionario:** 3,496 palabras frecuentes de la A a la Z, con buscador, filtro por letra, traducción, pronunciación para mexicanos y audio.
+- **Diccionario:** 3,650 palabras frecuentes de la A a la Z, con buscador, filtro por letra, traducción, pronunciación para mexicanos y audio.
 - **Gramática:** 51 reglas de básico a avanzado. Cada una explica qué es, su fórmula y por qué funciona así, con ejemplos con traducción y pronunciación, y un mini-quiz que corrige al instante. Filtro por nivel y buscador.
 - **Entrenar:** escuchar y escribir, ordenar la frase, emparejar, escuchar y elegir, hablar (con reconocimiento de voz del navegador) y repaso de los ejercicios que fallaste.
 - **Diálogos:** 14 conversaciones cortas de la vida diaria, con audio por línea, traducción opcional y preguntas.

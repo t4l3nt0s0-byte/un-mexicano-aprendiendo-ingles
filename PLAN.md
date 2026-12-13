@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Versión 9: nuevas secciones Entrenar, Diálogos, Errores comunes y Mi progreso; diccionario de 3,496 palabras; 557 verbos; Situaciones con 100 o más frases; Gramática con 51 reglas y mini-quiz)
+> Última actualización: 2026-12-13 (Versión 9: nuevas secciones Entrenar, Diálogos, Errores comunes y Mi progreso; diccionario de 3,650 palabras; 557 verbos; Situaciones con 100 o más frases; Gramática con 51 reglas y mini-quiz)
 
 ---
 
@@ -15,7 +15,7 @@
 | Verbos: 557 en orden alfabético (157 irregulares y 400 regulares frecuentes), cada uno con imagen (emoji y escena), las 4 formas con pronunciación y traducción | ✅ Ampliado (versión 4). Faltan miles de verbos menos comunes (ver sección 3d) |
 | Verbos: conjugador en 11 tiempos (afirmativa, negativa y pregunta por sujeto) y tabla de los 11 tiempos para cualquier sujeto | ✅ Completo (versión 2 y 3) |
 | Situaciones: escuela, trabajo, restaurante, hospital, negocios, tienda y banco, con 102 o 103 frases cada una, buscador de frases, vocabulario, diálogo y consejos | ✅ Completas (versión 4) |
-| Diccionario: 3,496 palabras frecuentes de la A a la Z, con buscador, filtro por letra, traducción, pronunciación y audio | ✅ Funciona (versión 8). Faltan decenas de miles de palabras (ver sección 3f) |
+| Diccionario: 3,650 palabras frecuentes de la A a la Z, con buscador, filtro por letra, traducción, pronunciación y audio | ✅ Funciona (versión 10). Faltan decenas de miles de palabras para llegar a 90,000 (ver sección 3f) |
 | Entrenar: escuchar y escribir, ordenar la frase, emparejar, escuchar y elegir, hablar (reconocimiento de voz del navegador) y repaso de errores | ✅ Funciona (versión 9). El reconocimiento de voz depende del navegador (Chrome en computadora o Android) |
 | Diálogos: 14 conversaciones de la vida diaria, con audio por línea, traducción y preguntas de comprensión | ✅ Funciona (versión 9) |
 | Errores comunes de hispanohablantes: 42 trampas (falsos amigos, orden, artículos, preposiciones, verbos, plurales, pronunciación) con modo prueba | ✅ Funciona (versión 9) |
@@ -317,6 +317,9 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [ ] **Audio:** ¿se quedan las voces del navegador o se graban audios con voz nativa?
 - [ ] **Progreso entre dispositivos:** ¿se queda en el navegador o se agregan cuentas? (Requiere servicio aparte.)
 - [ ] **Republicar** el enlace de claude.ai con la versión nueva (hoy sigue con 14 lecciones).
+- [ ] **Grabación con voz nativa:** la lista está lista en `grabacion/frases-para-grabar.csv` (839 filas: situaciones, diálogos y errores comunes, con pronunciación para mexicanos). Falta grabarla o contratar a un hablante nativo.
+- [ ] **Diccionario a 90,000:** hoy 3,650. Las palabras comunes ya están casi todas: de 770 candidatas del último lote, 616 ya existían. Llegar a 90,000 requiere palabras menos frecuentes escritas a mano o un archivo con licencia que Kevin apruebe.
+- [ ] **8 reglas de gramática sin lección dedicada** (índices 3, 4, 10, 28, 34, 35, 36 y 48).
 
 ---
 
@@ -351,6 +354,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Versión 2: conjugador en 11 tiempos con afirmativa, negativa y pregunta; subtítulos y pronunciación en cada línea de canción; 6 canciones nuevas; sección Práctica con 4 juegos; textos corregidos. Total: 16 canciones, 4001 ejercicios sin cambios. Validado y probado en navegador (400 ejercicios correctos en el bloque 901 a 1000, juegos sin errores). |
 | 2026-12-13 | Versión 3: 188 verbos en orden alfabético con imagen (emoji y escena), regular o irregular, las 4 formas con pronunciación y traducción, buscador y filtro, tabla de los 11 tiempos por sujeto; nueva sección Situaciones con 7 contextos (escuela, trabajo, restaurante, hospital, negocios, tienda y banco). Validado y probado en navegador (sin errores JS; 400 de 400 ejercicios correctos en los bloques 201 a 300 y 901 a 1000). |
+| 2026-12-13 | Versión 10: diccionario de 3,650 palabras (154 nuevas en el lote 14: adjetivos, sustantivos abstractos y verbos de uso general; 616 candidatas ya estaban). Corrección de pronunciación: la letra «Ö» se cambió por «É» (o «Ó» en JÓLD y SHÓRT) en 36 lugares, porque el curso no usa ese símbolo. Se generó la lista de frases para grabar. Validado (datos válidos). |
 | 2026-12-13 | Versión 9: nuevas secciones Entrenar (escucha, orden, emparejar, escucha y elige, habla y repaso de errores), Diálogos (14), Errores comunes (42 con modo prueba) y Mi progreso (racha, meta diaria, prueba de ubicación, examen por bloque con 8 de 10 para aprobar, velocidad de voz, exportar e importar). Gramática y lecciones se enlazan. Validado y probado en navegador (sin errores JS; 400 de 400 en los bloques 201 a 300 y 901 a 1000). |
 | 2026-12-13 | Versión 8: lote final de oficina, escuela, cuerpo, ropa, clima, números, comida y computadoras: 72 palabras nuevas (el resto ya estaba en el diccionario). Diccionario de 3,496 palabras. Validado y probado en navegador (sin errores JS). |
 | 2026-12-13 | Versión 7: último lote de palabras cotidianas de situaciones: 64 palabras nuevas (la mayoría ya estaba en el diccionario). Diccionario de 3,424 palabras. Validado y probado en navegador. |
