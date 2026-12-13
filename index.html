@@ -158,6 +158,23 @@ table.conj{min-width:620px;max-width:none}
 #ctxOut .card + h3{margin-top:26px}
 @media(max-width:600px){.vb-emo{font-size:2.4rem}}
 
+/* ---- Gramática (v4) ---- */
+.regla code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.95em;color:var(--teal)}
+.regla details{margin:8px 0;background:rgba(255,255,255,.04);border-radius:10px;padding:8px 12px}
+.regla details summary{cursor:pointer;color:var(--teal)}
+.regla details p{margin:8px 0 0}
+.quiz{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.15)}
+.quiz-ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quiz-op{background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
+.quiz-op:hover:not(:disabled){border-color:var(--teal)}
+.quiz-op:disabled{cursor:default}
+.quiz-op.ok{background:rgba(46,196,182,.2);border-color:var(--teal)}
+.quiz-op.mal{background:rgba(255,107,107,.18);border-color:#ff6b6b}
+.quiz-fb{margin:10px 0 0;font-weight:700}
+.quiz-fb.ok{color:var(--teal)}
+.quiz-fb.mal{color:#ff8a8a;font-weight:500}
+#v-reglas select{padding:8px 10px;border-radius:10px}
+
 </style>
 </head>
 <body>
@@ -171,6 +188,7 @@ table.conj{min-width:620px;max-width:none}
       <a href="#vocabulario">Vocabulario</a>
       <a href="#verbos">Verbos</a>
       <a href="#contextos">Situaciones</a>
+      <a href="#reglas">Gramática</a>
       <a href="#pronunciacion">Pronunciación</a>
       <a href="#estrategias">Estrategias</a>
       <a href="#canciones">Canciones</a>
@@ -292,6 +310,24 @@ table.conj{min-width:620px;max-width:none}
   <p class="lead">Elige dónde estás: escuela, trabajo, restaurante, hospital, negocios, tienda o banco. En cada una verás las frases que más se usan, el vocabulario con pronunciación, un diálogo corto que puedes escuchar y los verbos que debes dominar en ese lugar.</p>
   <div class="row" id="ctxTabs" style="margin:16px 0"></div>
   <div id="ctxOut"></div>
+</section>
+
+<!-- ============ GRAMÁTICA ============ -->
+<section class="view" data-view="reglas" id="v-reglas">
+  <h2 style="margin-top:0">Gramática: de lo básico a lo avanzado</h2>
+  <p class="lead">Cada regla dice qué es, la fórmula, <b>por qué</b> funciona así en inglés, ejemplos con traducción y pronunciación para mexicanos, y un mini-quiz para comprobarlo. Empieza por el nivel Básico y avanza en orden.</p>
+  <div class="row" style="margin:14px 0;gap:10px;flex-wrap:wrap">
+    <select id="regNivel" aria-label="Nivel" onchange="regFiltrar()">
+      <option value="">Todos los niveles</option>
+      <option value="Básico">Básico</option>
+      <option value="Intermedio">Intermedio</option>
+      <option value="Avanzado">Avanzado</option>
+    </select>
+    <input type="search" id="regBuscar" placeholder="Buscar regla (ej. pasado, condicional)…" aria-label="Buscar regla" oninput="regFiltrar()" style="flex:1;min-width:220px">
+  </div>
+  <p class="small" id="regMostrando"></p>
+  <p class="small" id="regCuenta"></p>
+  <div id="regOut"></div>
 </section>
 
 <!-- ============ PRONUNCIACIÓN ============ -->
@@ -20970,6 +21006,442 @@ const VERB_META = {
  yell:{e:"📢",t:"R",p:["YÉLS","YÉLD","YÉLD","YÉ-lin"],s:"Una persona gritando desde un balcón."}
 };
 
+/* ---- js/data/verbos-irr-nuevos.js ---- */
+/* Verbos IRREGULARES de uso común que faltaban en el catálogo.
+   Formato: [base, pasado, participio, español, pronunciación base, pron. pasado, pron. participio, emoji, escena, ejemplo]
+   La 3ª persona (-s) y el -ing se generan con reglas en verbos-generador.js. */
+const IRR_NUEVOS = [
+ ["bear","bore","borne","soportar; dar a luz","BÉR","BÓR","BÓRN","🤰","Una futura mamá con la mano en el vientre.","I can't bear the noise."],
+ ["beat","beat","beaten","golpear; vencer","BÍT","BÍT","BÍ-ten","🥁","Un baterista golpeando el tambor.","They beat us in the game."],
+ ["bend","bent","bent","doblar; inclinarse","BÉND","BÉNT","BÉNT","🧘","Una persona que se inclina para tocar sus pies.","Bend your knees when you lift."],
+ ["bet","bet","bet","apostar","BÉT","BÉT","BÉT","🎲","Dos amigos apostando con dados.","I bet you can win."],
+ ["bid","bid","bid","pujar; ofrecer precio","BÍD","BÍD","BÍD","🔨","Un subastador con su martillo.","She bid on the old painting."],
+ ["bind","bound","bound","atar; unir","BÁIND","BÁUND","BÁUND","🪢","Cuerdas atando un paquete.","The rope binds the boxes together."],
+ ["bite","bit","bitten","morder","BÁIT","BÍT","BÍ-ten","🦷","Un perro mordiendo un hueso.","Be careful, the dog bites."],
+ ["bleed","bled","bled","sangrar","BLÍD","BLÉD","BLÉD","🩸","Una herida con gotas de sangre.","His finger bled after the cut."],
+ ["blow","blew","blown","soplar","BLÓU","BLÚ","BLÓUN","💨","Viento soplando una vela.","The wind blew my hat away."],
+ ["breed","bred","bred","criar (animales)","BRÍD","BRÉD","BRÉD","🐎","Un criador con caballos.","They breed horses on that farm."],
+ ["burn","burned","burned","quemar (también burnt)","BÉRN","BÉRND","BÉRND","🔥","Una vela encendida.","Don't burn the toast."],
+ ["burst","burst","burst","reventar; estallar","BÉRST","BÉRST","BÉRST","🎈","Un globo que estalla.","The balloon burst with a loud noise."],
+ ["cast","cast","cast","lanzar; echar","KÁST","KÁST","KÁST","🎣","Un pescador lanzando la caña.","He cast his line into the lake."],
+ ["cling","clung","clung","aferrarse","KLÍNG","KLÁNG","KLÁNG","🧗","Un escalador agarrado a la roca.","The child clung to his mother."],
+ ["cost","cost","cost","costar","KÓST","KÓST","KÓST","🏷️","Una etiqueta de precio en un producto.","How much does this cost?"],
+ ["creep","crept","crept","arrastrarse; avanzar sin ruido","KRÍP","KRÉPT","KRÉPT","🐾","Un gato que camina despacio sin hacer ruido.","The cat crept toward the bird."],
+ ["deal","dealt","dealt","repartir; tratar con","DÍL","DÉLT","DÉLT","🃏","Un jugador repartiendo cartas.","She dealt the cards quickly."],
+ ["dig","dug","dug","cavar","DÍG","DÁG","DÁG","⛏️","Una pala cavando la tierra.","They dug a hole in the garden."],
+ ["dive","dove","dived","bucear; lanzarse de cabeza","DÁIV","DÓUV","DÁIVD","🤿","Un buzo que salta al mar.","He dived into the pool."],
+ ["flee","fled","fled","huir","FLÍ","FLÉD","FLÉD","🏃‍♀️","Una persona que huye de la lluvia.","The thieves fled the scene."],
+ ["fling","flung","flung","arrojar con fuerza","FLÍNG","FLÁNG","FLÁNG","🪃","Alguien que arroja un objeto con fuerza.","He flung the ball across the field."],
+ ["forbid","forbade","forbidden","prohibir","for-BÍD","for-BÉID","for-BÍ-den","🚫","Un letrero de prohibido.","Smoking is forbidden here."],
+ ["freeze","froze","frozen","congelar; helarse","FRÍS","FRÓS","FRÓ-sen","🧊","Un cubo de hielo.","Water freezes at zero degrees."],
+ ["grind","ground","ground","moler","GRÁIND","GRÁUND","GRÁUND","☕","Un molinillo de café.","She grinds coffee every morning."],
+ ["hang","hung","hung","colgar","JÁNG","JÁNG","JÁNG","🪝","Una camisa colgada de un gancho.","Hang your coat on the hook."],
+ ["kneel","knelt","knelt","arrodillarse","NÍL","NÉLT","NÉLT","🙇","Una persona arrodillada en el suelo.","He knelt down to tie his shoe."],
+ ["knit","knit","knit","tejer (con agujas)","NÍT","NÍT","NÍT","🧶","Una bola de estambre con agujas.","My grandmother knits sweaters."],
+ ["lay","laid","laid","poner; colocar","LÉI","LÉID","LÉID","🛏️","Una persona que acomoda una cobija en la cama.","Lay the plates on the table."],
+ ["lie","lay","lain","acostarse; estar tendido","LÁI","LÉI","LÉIN","🛋️","Un gato acostado en el sofá.","I'm going to lie down for an hour."],
+ ["light","lit","lit","encender; iluminar","LÁIT","LÍT","LÍT","🕯️","Una vela encendida.","She lit the candles for dinner."],
+ ["mean","meant","meant","significar; querer decir","MÍN","MÉNT","MÉNT","🔤","Letras que forman una palabra.","What does this word mean?"],
+ ["mislead","misled","misled","engañar; confundir","mis-LÍD","mis-LÉD","mis-LÉD","🎭","Una máscara que oculta la verdad.","The sign misled us to the wrong street."],
+ ["mistake","mistook","mistaken","confundir (a alguien con otro)","mis-TÉIK","mis-TÚK","mis-TÉI-ken","🤦","Una persona que se da cuenta de su error.","I mistook you for your brother."],
+ ["overcome","overcame","overcome","superar; vencer","ou-ver-KÁM","ou-ver-KÉIM","ou-ver-KÁM","🏔️","Un alpinista que llega a la cima.","She overcame her fear of heights."],
+ ["overhear","overheard","overheard","escuchar sin querer","ou-ver-JÍR","ou-ver-JÉRD","ou-ver-JÉRD","🤫","Una persona que escucha una conversación ajena.","I overheard them talking about the trip."],
+ ["overtake","overtook","overtaken","rebasar","ou-ver-TÉIK","ou-ver-TÚK","ou-ver-TÉI-ken","🏎️","Un coche que rebasa a otro.","The car overtook the truck on the highway."],
+ ["oversleep","overslept","overslept","dormirse de más","ou-ver-SLÍP","ou-ver-SLÉPT","ou-ver-SLÉPT","😪","Un despertador que nadie escucha.","I overslept and missed the bus."],
+ ["prove","proved","proven","probar; demostrar","PRÚV","PRÚVD","PRÚ-ven","✔️","Una persona que muestra un documento como prueba.","She proved that she was right."],
+ ["rewrite","rewrote","rewritten","reescribir","ri-RÁIT","ri-RÓT","ri-RÍ-ten","🖊️","Una hoja con texto tachado y escrito de nuevo.","Please rewrite the first paragraph."],
+ ["rid","rid","rid","deshacerse de; librar","RÍD","RÍD","RÍD","🗑️","Un bote de basura vacío.","We need to rid the house of ants."],
+ ["saw","sawed","sawn","serrar","SÓ","SÓD","SÓN","🪚","Una sierra que corta madera.","He sawed the wood in two."],
+ ["seek","sought","sought","buscar (formal)","SÍK","SÓT","SÓT","🕵️","Un detective que busca pistas.","They sought advice from an expert."],
+ ["sew","sewed","sewn","coser","SÓU","SÓUD","SÓUN","🧵","Una aguja con hilo cosiendo tela.","She sews her own clothes."],
+ ["shed","shed","shed","soltar; derramar; mudar","SHÉD","SHÉD","SHÉD","🐍","Una serpiente que cambia de piel.","The snake sheds its skin every year."],
+ ["shoot","shot","shot","disparar; filmar; tomar fotos","SHÚT","SHÁT","SHÁT","📸","Un fotógrafo tomando una foto.","They shot a film in the desert."],
+ ["shrink","shrank","shrunk","encoger","SHRÍNK","SHRÁNK","SHRÁNK","🧦","Una camiseta que se encoge al lavarla.","My sweater shrank in the wash."],
+ ["sink","sank","sunk","hundirse","SÍNK","SÁNK","SÁNK","🚢","Un barco que se hunde en el mar.","The boat sank in the storm."],
+ ["slide","slid","slid","deslizarse","SLÁID","SLÍD","SLÍD","🛝","Un niño que baja por el tobogán.","The kids slid down the slide."],
+ ["smell","smelled","smelled","oler (también smelt)","SMÉL","SMÉLD","SMÉLD","👃","Una nariz que huele una flor.","This soup smells great!"],
+ ["sow","sowed","sown","sembrar","SÓU","SÓUD","SÓUN","🌾","Un agricultor que siembra semillas.","Farmers sow seeds in spring."],
+ ["spell","spelled","spelled","deletrear (también spelt)","SPÉL","SPÉLD","SPÉLD","🅰️","Un niño que deletrea una palabra.","Can you spell your name?"],
+ ["spin","spun","spun","girar","SPÍN","SPÁN","SPÁN","🌀","Una rueda que gira rápido.","The wheel spun fast."],
+ ["spit","spat","spat","escupir","SPÍT","SPÁT","SPÁT","💦","Agua que sale de una fuente.","Don't spit on the street."],
+ ["spoil","spoiled","spoiled","echar a perder; consentir","SPÓIL","SPÓILD","SPÓILD","🥛","Un vaso de leche agria.","The milk spoiled in the heat."],
+ ["spread","spread","spread","extender; untar; difundir","SPRÉD","SPRÉD","SPRÉD","🧈","Una persona que unta mantequilla en el pan.","She spread butter on her bread."],
+ ["spring","sprang","sprung","brincar; brotar","SPRÍNG","SPRÁNG","SPRÁNG","🌸","Flores que brotan en primavera.","Flowers sprang up after the rain."],
+ ["stick","stuck","stuck","pegar; atorarse","STÍK","STÁK","STÁK","📎","Un papel pegado con cinta.","The stamp stuck to the envelope."],
+ ["sting","stung","stung","picar (un insecto)","STÍNG","STÁNG","STÁNG","🐝","Una abeja que pica.","The bee stung my arm."],
+ ["stink","stank","stunk","apestar","STÍNK","STÁNK","STÁNK","🤢","Una bolsa de basura que apesta.","The garbage stinks!"],
+ ["strike","struck","struck","golpear; chocar","STRÁIK","STRÁK","STRÁK","⚡","Un rayo que cae sobre un árbol.","Lightning struck the tree."],
+ ["swear","swore","sworn","jurar; maldecir","SUÉR","SUÓR","SUÓRN","🤚","Una persona que levanta la mano para jurar.","I swear I didn't do it."],
+ ["sweep","swept","swept","barrer","SUÍP","SUÉPT","SUÉPT","🧹","Una escoba barriendo el piso.","Sweep the floor before you leave."],
+ ["swell","swelled","swollen","hincharse","SUÉL","SUÉLD","SUÓ-len","🦶","Un pie hinchado después de caer.","My ankle swelled after the fall."],
+ ["swing","swung","swung","columpiar; balancear","SUÍNG","SUÁNG","SUÁNG","🪁","Un niño en el columpio.","The kids swung on the swings."],
+ ["tear","tore","torn","romper; desgarrar","TÉR","TÓR","TÓRN","📄","Una hoja de papel rasgada.","Be careful not to tear the page."],
+ ["thrust","thrust","thrust","empujar; impulsar","ZRÁST","ZRÁST","ZRÁST","🚀","Un cohete que despega.","The rocket thrust into the sky."],
+ ["tread","trod","trodden","pisar","TRÉD","TRÁD","TRÁ-den","🥾","Botas que pisan el lodo.","Please don't tread on the flowers."],
+ ["undergo","underwent","undergone","someterse a; pasar por","on-der-GÓ","on-der-UÉNT","on-der-GÓN","🩺","Un paciente en una revisión médica.","She underwent surgery last year."],
+ ["undertake","undertook","undertaken","emprender; asumir","on-der-TÉIK","on-der-TÚK","on-der-TÉI-ken","🏗️","Obreros trabajando en una obra nueva.","The company undertook a big project."],
+ ["undo","undid","undone","deshacer","on-DÚ","on-DÍD","on-DÁN","🧷","Un nudo que se deshace.","Can you undo this knot?"],
+ ["upset","upset","upset","molestar; alterar","ap-SÉT","ap-SÉT","ap-SÉT","😠","Una cara enojada.","The news upset her a lot."],
+ ["weave","wove","woven","tejer (telas, canastas)","UÍV","UÓV","UÓ-ven","🧺","Una canasta tejida a mano.","She weaves baskets from straw."],
+ ["weep","wept","wept","llorar (formal)","UÍP","UÉPT","UÉPT","😭","Una persona que llora en silencio.","He wept at the funeral."],
+ ["wind","wound","wound","enrollar; dar cuerda","UÁIND","UÁUND","UÁUND","⌚","Un reloj al que se le da cuerda.","Wind the watch every morning."],
+ ["withhold","withheld","withheld","retener; negar","uiz-JÓULD","uiz-JÉLD","uiz-JÉLD","🚧","Un guardia que retiene el paso.","The company withheld the payment."],
+ ["wring","wrung","wrung","escurrir","RÍNG","RÁNG","RÁNG","🫗","Una persona que escurre una toalla.","Wring out the towel before hanging it."],
+ ["foresee","foresaw","foreseen","prever","for-SÍ","for-SÓ","for-SÍN","🔮","Una bola de cristal que anticipa el futuro.","Nobody foresaw the crisis."]
+];
+
+/* ---- js/data/verbos-reg-nuevos.js ---- */
+/* Verbos REGULARES frecuentes que faltaban en el catálogo.
+   Formato: [base, español, pronunciación base, emoji, escena, ejemplo]
+   Las formas -s, -ed, -ing y su pronunciación (-s/-z/-iz, -t/-d/-id) se generan en verbos-generador.js. */
+const REG_NUEVOS = [
+ ["accept","aceptar","ak-SÉP","✅","Una persona firma aceptando un acuerdo.","She accepts the offer."],
+ ["add","agregar; sumar","ÁD","➕","Un signo de más sobre números.","Add two eggs to the bowl."],
+ ["admit","admitir; reconocer","ad-MÍT","🙇‍♂️","Una persona que confiesa algo con la mano en el pecho.","He admits his mistake."],
+ ["advise","aconsejar","ad-VÁIS","🧓","Un anciano que da consejos a un joven.","The doctor advised rest."],
+ ["allow","permitir","a-LÁU","🟢","Un semáforo en verde.","The sign allows parking here."],
+ ["announce","anunciar","a-NÁUNS","📯","Un cartero con corneta que anuncia algo.","They announce the winner tonight."],
+ ["apply","solicitar; aplicar","a-PLÁI","🧴","Una persona que se aplica crema.","I apply for the job tomorrow."],
+ ["appear","aparecer","a-PÍR","👻","Un fantasma que aparece de pronto.","Her name appears on the list."],
+ ["approve","aprobar","a-PRÚV","👌","Un jefe que firma con sello de aprobado.","The manager approves the plan."],
+ ["attach","adjuntar","a-TÁCH","🖇️","Un archivo adjunto en un correo.","Please attach the file."],
+ ["attend","asistir","a-TÉND","🎟️","Un boleto de entrada a un evento.","She attends the meeting every week."],
+ ["avoid","evitar","a-VÓID","🙅","Una persona que esquiva un obstáculo.","I try to avoid traffic."],
+ ["bake","hornear","BÉIK","🥐","Pan recién horneado.","I bake bread on Sundays."],
+ ["ban","prohibir","BÁN","🚷","Un letrero de prohibido el paso.","The school bans phones in class."],
+ ["blame","culpar","BLÉIM","👉","Un dedo que señala a alguien.","Don't blame me for this."],
+ ["blink","parpadear","BLÍNK","😉","Un ojo que se cierra y se abre.","He blinked in the bright sun."],
+ ["boil","hervir","BÓIL","🫕","Una olla con agua hirviendo.","Boil the water first."],
+ ["bother","molestar; preocupar","BÁ-der","😒","Una mosca que molesta a alguien.","Don't bother me now, please."],
+ ["bounce","rebotar","BÁUNS","🏀","Una pelota que rebota en el piso.","The ball bounced off the wall."],
+ ["bow","hacer una reverencia","BÁU","🙇‍♀️","Una persona que hace una reverencia.","The actor bowed to the audience."],
+ ["breathe","respirar","BRÍZ","🌬️","Una persona que respira aire fresco.","Breathe slowly and relax."],
+ ["brush","cepillar","BRÁSH","🪥","Un cepillo de dientes.","Brush your teeth before bed."],
+ ["calculate","calcular","KÁL-kiu-leit","🧮","Un ábaco con cuentas.","She calculated the total in seconds."],
+ ["camp","acampar","KÁMP","⛺","Una tienda de campaña junto a un lago.","We camp near the lake every summer."],
+ ["carry","cargar; llevar","KÉ-ri","🪣","Una persona que carga una cubeta.","She carries the baby in her arms."],
+ ["celebrate","celebrar","SÉ-le-breit","🥳","Gente festejando con gorros de fiesta.","We celebrate her birthday on Friday."],
+ ["challenge","desafiar","CHÁ-lench","🥋","Dos personas en un combate amistoso.","The game challenges my brain."],
+ ["charge","cobrar; cargar (batería)","CHÁRDY","🔋","Un celular que se está cargando.","They charge me too much for coffee."],
+ ["check","revisar","CHÉK","🧐","Una persona que revisa con lupa.","Please check your email."],
+ ["chew","masticar","CHÚ","🍪","Una galleta que se mastica.","Chew your food slowly."],
+ ["claim","reclamar; afirmar","KLÉIM","🙋‍♂️","Una persona que levanta la mano para reclamar algo.","He claims the prize every year."],
+ ["clear","despejar; aclarar","KLÍR","🌤️","Un cielo despejado después de la lluvia.","The sky clears in the afternoon."],
+ ["collect","recolectar; coleccionar","ko-LÉKT","🗃️","Cajas llenas de objetos coleccionados.","I collect stamps from many countries."],
+ ["compare","comparar","kom-PÉR","🆚","Dos productos lado a lado.","Compare the prices before you buy."],
+ ["compete","competir","kom-PÍT","🥇","Dos corredores compitiendo.","They compete in the race every year."],
+ ["complain","quejarse","kom-PLÉIN","😤","Una persona enojada que reclama.","Customers often complain about slow service."],
+ ["complete","completar","kom-PLÍT","💯","Un examen con puntaje perfecto.","Complete the form and sign it."],
+ ["confirm","confirmar","kon-FÉRM","☑️","Un mensaje con una palomita de confirmación.","Please confirm your appointment."],
+ ["connect","conectar","ko-NÉKT","🔌","Un cable conectado a la televisión.","Connect the cable to the TV."],
+ ["consider","considerar","kon-SÍ-der","🪞","Una persona que piensa frente al espejo.","Consider all the options before you decide."],
+ ["contain","contener","kon-TÉIN","🫙","Un frasco lleno de galletas.","This box contains old letters."],
+ ["continue","continuar","kon-TÍ-niu","➡️","Una flecha que sigue hacia adelante.","Continue reading the next page."],
+ ["control","controlar","kon-TRÓL","🎛️","Un panel de mandos con perillas.","She controls the team's budget."],
+ ["copy","copiar","KÁ-pi","🖨️","Una impresora que copia un documento.","Copy the sentence into your notebook."],
+ ["correct","corregir","ko-RÉKT","🖍️","Un maestro que corrige un examen.","Correct the spelling mistakes, please."],
+ ["count","contar","KÁUNT","🔢","Números del uno al diez.","Count to ten in English."],
+ ["cover","cubrir","KÁ-ver","🧣","Una bufanda que cubre el cuello.","Cover your mouth when you cough."],
+ ["crash","chocar; estrellarse","KRÁSH","💥","Dos coches que chocan.","The car crashed into a wall."],
+ ["cross","cruzar","KRÓS","🚸","Un peatón que cruza la calle.","Cross the street carefully."],
+ ["crush","aplastar","KRÁSH","🗜️","Una prensa que aplasta un objeto.","The heavy box crushed the flowers."],
+ ["cure","curar","KIÚR","💊","Una pastilla que cura la infección.","This medicine cures the infection."],
+ ["damage","dañar","DÁ-midch","🪨","Una piedra que rompe un cristal.","The storm damaged the roof."],
+ ["defend","defender","di-FÉND","🥅","Un portero que defiende la portería.","He defends the goal very well."],
+ ["delay","retrasar","di-LÉI","🕰️","Un reloj que va atrasado.","The flight was delayed two hours."],
+ ["delete","borrar; eliminar","di-LÍT","❌","Un archivo marcado con una equis.","Delete the old files from your phone."],
+ ["deliver","entregar","di-LÍ-ver","🚚","Un camión de reparto.","They deliver pizzas until midnight."],
+ ["deny","negar","di-NÁI","🫸","Una mano que rechaza un regalo.","He denied the charges."],
+ ["depend","depender","di-PÉND","🔗","Dos eslabones unidos.","It depends on the weather."],
+ ["describe","describir","di-SKRÁIB","🖋️","Una persona que cuenta una historia con detalles.","Describe your house in English."],
+ ["design","diseñar","di-SÁIN","📐","Un plano con regla y escuadra.","She designs websites for clients."],
+ ["destroy","destruir","di-STRÓI","💣","Un edificio derrumbado.","The fire destroyed the old house."],
+ ["develop","desarrollar","di-VÉ-lop","⚙️","Engranajes que trabajan juntos.","They develop new software every year."],
+ ["die","morir","DÁI","🥀","Una flor marchita sin agua.","The plant died without water."],
+ ["disappear","desaparecer","di-sa-PÍR","🫥","Una persona que se vuelve invisible.","The keys disappeared from the table."],
+ ["discover","descubrir","di-SKÁ-ver","🔭","Un telescopio que descubre un planeta.","Scientists discovered a new planet."],
+ ["discuss","discutir; hablar sobre","di-SKÁS","🗣️","Dos personas en una mesa de diálogo.","Let's discuss the plan tomorrow."],
+ ["dislike","no gustar","dis-LÁIK","👎","Un pulgar hacia abajo.","I dislike cold weather."],
+ ["display","exhibir; mostrar","di-SPLÉI","🖥️","Una pantalla que muestra datos.","The store displays the new products."],
+ ["divide","dividir","di-VÁID","➗","Un signo de división.","Divide the pizza into four parts."],
+ ["double","duplicar","DÁ-bol","2️⃣","El número dos en grande.","The price doubled this year."],
+ ["doubt","dudar","DÁUT","❔","Un signo de interrogación.","I doubt he will come today."],
+ ["dress","vestir","DRÉS","👗","Un vestido elegante.","She dresses up for every party."],
+ ["drown","ahogarse","DRÁUN","🌊","Una persona en el agua profunda.","Children must not drown in the pool."],
+ ["earn","ganar (dinero)","ÉRN","💰","Monedas y billetes.","He earns good money at his new job."],
+ ["educate","educar","É-dyu-keit","🏫","Un salón escolar con pizarrón.","Parents educate their children at home."],
+ ["elect","elegir por votación","i-LÉKT","🗳️","Una urna con boletas.","The people elected a new mayor."],
+ ["empty","vaciar","ÉMP-ti","🥡","Una caja vacía.","Empty the trash bin before dinner."],
+ ["end","terminar; acabar","ÉND","🔚","Una flecha con la palabra fin.","The movie ends at nine."],
+ ["enter","entrar","ÉN-ter","🚪","Una puerta que se abre para entrar.","Enter the room quietly, please."],
+ ["escape","escapar","es-KÉIP","🏃‍♂️","Una persona que sale por la ventana.","The cat escaped from the house."],
+ ["establish","establecer; fundar","es-TÁ-blish","📜","Un documento oficial firmado.","They established a company in 2010."],
+ ["estimate","estimar","ÉS-ti-meit","📏","Una regla que mide una distancia.","Estimate how long the trip takes."],
+ ["evaluate","evaluar","i-VÁ-liu-eit","📊","Una gráfica de barras.","The teacher evaluates our work every month."],
+ ["examine","examinar","eg-ZÁ-min","🩻","Un médico que revisa una radiografía.","The doctor examined my knee."],
+ ["exchange","intercambiar","eks-CHÉINDY","🔀","Dos personas que intercambian objetos.","We exchanged gifts at the party."],
+ ["excuse","disculpar","ek-SKIÚS","🫣","Una persona con cara de pena.","Excuse me, where is the bathroom?"],
+ ["exist","existir","eg-SÍST","🌍","El planeta Tierra.","Dinosaurs no longer exist."],
+ ["expect","esperar (algo que va a pasar)","ex-PÉKT","🎯","Un objetivo marcado.","I expect a call from her tomorrow."],
+ ["experience","experimentar; vivir","ex-PÍ-rien-s","✨","Estrellas de emociones distintas.","She experienced many changes this year."],
+ ["explore","explorar","ex-PLÓR","🗺️","Un mapa con alfileres.","We explore a new city every year."],
+ ["export","exportar","eks-PÓRT","🛳️","Un barco de carga.","Mexico exports avocados to many countries."],
+ ["extend","extender; prolongar","ek-STÉND","⏩","Un contrato con fecha ampliada.","Can you extend the deadline by a week?"],
+ ["face","enfrentar","FÉIS","😬","Una cara con gesto de preocupación.","You must face your fears."],
+ ["fail","fallar; reprobar","FÉIL","📉","Una gráfica que baja.","He failed the test, but he will try again."],
+ ["fancy","gustar; imaginar","FÁN-si","🎩","Un sombrero elegante.","I fancy a cup of tea right now."],
+ ["fear","temer","FÍR","😨","Una cara asustada.","Many people fear spiders."],
+ ["fill","llenar","FÍL","🧃","Un vaso que se llena de jugo.","Fill the glass with cold water."],
+ ["film","filmar; grabar en video","FÍLM","🎬","Una claqueta de cine.","They film a movie on the beach."],
+ ["flood","inundar","FLÁD","🏞️","Un río que se desborda.","The heavy rain flooded the street."],
+ ["flow","fluir; correr","FLÓU","〰️","Un río que corre hacia el mar.","The river flows to the sea."],
+ ["focus","concentrarse; enfocar","FÓ-kes","🧘‍♀️","Una persona concentrada en silencio.","Focus on your breathing for a minute."],
+ ["fold","doblar (papel o ropa)","FÓULD","🗂️","Una camisa doblada con cuidado.","Fold the clothes neatly, please."],
+ ["force","forzar","FÓRS","💪","Un brazo fuerte.","Don't force the lock; it will break."],
+ ["form","formar; llenar (formulario)","FÓRM","🗒️","Un formulario con casillas.","Fill out this form before you leave."],
+ ["fry","freír","FRÁI","🍟","Papas fritas doradas.","Fry the potatoes in hot oil."],
+ ["gather","reunir; juntarse","GÁ-der","👥","Un grupo de amigos juntos.","We gathered in the park on Sunday."],
+ ["greet","saludar","GRÍT","👋","Una mano que saluda.","He greeted us at the door."],
+ ["guard","cuidar; vigilar","GÁRD","💂","Un guardia de pie.","A dog guards the house at night."],
+ ["guide","guiar","GÁID","🧑‍🦯","Una persona que guía a otra.","The guide showed us the old museum."],
+ ["hate","odiar","JÉIT","😡","Una cara furiosa.","I hate waiting in long lines."],
+ ["heat","calentar","JÍT","♨️","Vapor que sale de una taza.","Heat the soup for five minutes."],
+ ["hire","contratar","JÁIR","🧑‍💼","Un jefe que entrevista a un candidato.","The company hired ten new people."],
+ ["hook","enganchar","JÚK","🧲","Un imán que atrae objetos.","The hook holds the heavy bag."],
+ ["hunt","cazar; buscar","JÁNT","🏹","Un arco y una flecha.","Cats hunt mice at night."],
+ ["ignore","ignorar","ig-NÓR","🙉","Tres monos que no escuchan.","Please don't ignore the warning."],
+ ["imagine","imaginar","i-MÁ-yin","🌈","Un arcoíris que existe solo en la mente.","Imagine a beach with no people."],
+ ["import","importar","im-PÓRT","📥","Una caja que entra a un país.","Mexico imports many cars every year."],
+ ["improve","mejorar","im-PRÚV","📈","Una flecha que sube.","Her English improved very fast."],
+ ["include","incluir","in-KLÚD","🧩","Piezas de rompecabezas juntas.","The price includes tax and delivery."],
+ ["increase","aumentar","in-KRÍS","⬆️","Una flecha hacia arriba.","Prices increased this year."],
+ ["inspect","inspeccionar","in-SPÉKT","🔦","Una linterna que revisa un cuarto.","The inspector inspected the kitchen."],
+ ["install","instalar","in-STÓL","💿","Un disco de instalación.","Install the app on your phone."],
+ ["insult","insultar","IN-sult","🤬","Una cara molesta.","Don't insult your friends, even as a joke."],
+ ["interest","interesar","IN-tres-t","🤩","Ojos que brillan de emoción.","The new movie interests me a lot."],
+ ["interview","entrevistar","IN-ter-viú","📰","Un periodista con micrófono.","The reporter interviewed the mayor."],
+ ["invent","inventar","in-VÉNT","🪄","Una varita mágica que crea algo.","He invented a new kind of lamp."],
+ ["invest","invertir","in-VÉST","🏦","Dinero que crece en un banco.","They invest in new technology."],
+ ["iron","planchar","ÁI-ern","👔","Una plancha sobre una camisa.","I iron my shirts on Sunday night."],
+ ["joke","bromear","YÓUK","😜","Una cara que hace una broma.","Don't joke about that, please."],
+ ["judge","juzgar","YÁDY","👨‍⚖️","Un juez con su martillo.","The judge will judge the case next week."],
+ ["kick","patear","KÍK","⚽","Un balón de fútbol.","He kicked the ball into the goal."],
+ ["label","etiquetar","LÉI-bol","🪧","Un letrero con una etiqueta.","Label the boxes before you move."],
+ ["land","aterrizar","LÁND","🛬","Un avión que aterriza en la pista.","The plane landed on time."],
+ ["last","durar","LÁST","⏱️","Un cronómetro que sigue corriendo.","The meeting lasted two hours."],
+ ["launch","lanzar (un producto)","LÁNCH","🎆","Fuegos artificiales de inauguración.","The company launched a new app."],
+ ["limit","limitar","LÍ-mit","⛔","Un signo de alto.","Limit the sugar in your diet."],
+ ["link","enlazar","LÍNK","🔗","Una cadena de eslabones.","Click the link to watch the video."],
+ ["list","listar; hacer una lista","LÍST","✔️","Una lista de compras.","List the things you need for the trip."],
+ ["load","cargar (algo pesado)","LÓUD","🚛","Un camión cargado de cajas.","Load the car with the boxes."],
+ ["locate","ubicar; localizar","lóu-KÉIT","📌","Un alfiler marcando un mapa.","Locate the nearest bus station."],
+ ["lower","bajar","LÓ-er","⬇️","Una flecha hacia abajo.","Lower the volume, please."],
+ ["mail","enviar por correo","MÉIL","📬","Un buzón de correo.","I mailed the letter yesterday."],
+ ["march","marchar","MÁRCH","🎖️","Soldados que marchan.","The band marched down the street."],
+ ["mark","marcar","MÁRK","🔖","Un marcapáginas en un libro.","Mark the answers you are unsure of."],
+ ["measure","medir","MÉ-yer","🌡️","Un termómetro.","Measure the temperature of the water."],
+ ["mention","mencionar","MÉN-shon","🗯️","Una burbuja con un nombre adentro.","She mentioned your name at the meeting."],
+ ["mind","importar; cuidar","MÁIND","🙅‍♀️","Una mano que dice que no.","Do you mind if I sit here?"],
+ ["monitor","monitorear; vigilar","MÁ-ni-tor","📺","Un monitor que muestra signos vitales.","The nurse monitors the patient every hour."],
+ ["mount","montar; subir","MÁUNT","🐴","Un jinete sobre su caballo.","She mounted the horse and rode away."],
+ ["nail","clavar","NÉIL","🔨","Un clavo sobre una tabla.","Nail the board to the wall."],
+ ["name","nombrar","NÉIM","🆔","Una identificación con nombre.","Name three fruits in English."],
+ ["note","anotar","NÓUT","📒","Una libreta con apuntes.","Note the new words in your notebook."],
+ ["obey","obedecer","o-BÉI","🫡","Un soldado que saluda.","Children should obey their parents."],
+ ["object","objetar","ób-YEKT","🚷","Un letrero de no pasar.","I object to that idea."],
+ ["observe","observar","ob-SÉRV","👁️","Un ojo con lupa.","Scientists observed the stars all night."],
+ ["obtain","obtener","ob-TÉIN","🪙","Monedas que se consiguen.","You can obtain a permit online."],
+ ["occur","ocurrir","o-KÉR","⚠️","Un signo de alerta.","The accident occurred at noon."],
+ ["offer","ofrecer","Ó-fer","🤲","Dos manos que ofrecen algo.","They offered me a new job."],
+ ["operate","operar; manejar","Á-pe-reit","🖲️","Una persona que opera una máquina.","She operates the machine every day."],
+ ["oppose","oponerse","o-PÓUS","🙅‍♂️","Una persona que dice que no.","Many people oppose the new law."],
+ ["organize","organizar","Ó-ga-naiz","📅","Un calendario ordenado.","Organize your desk before the meeting."],
+ ["owe","deber (dinero)","Ó","🧾","Una factura pendiente de pago.","I owe you ten dollars."],
+ ["own","poseer; ser dueño de","ÓUN","🏡","Una casa propia.","They own a small shop in town."],
+ ["pack","empacar","PÁK","🛄","Una maleta lista para el viaje.","Pack your bags for the trip."],
+ ["park","estacionar","PÁRK","🅿️","Un letrero de estacionamiento.","Park the car in the garage."],
+ ["participate","participar","par-TÍ-si-peit","🏐","Un juego de voleibol.","Everyone participated in the game."],
+ ["pause","pausar","PÓS","⏸️","Un botón de pausa.","Pause the video for a moment."],
+ ["perform","presentarse; actuar","per-FÓRM","🎭","Máscaras de teatro.","The band performed last night."],
+ ["persuade","convencer","per-SUÉID","🫴","Una mano que convence a otra.","She persuaded him to come with us."],
+ ["phone","llamar por teléfono","FÓN","☎️","Un teléfono fijo.","Phone me when you arrive."],
+ ["photograph","fotografiar","FÓ-to-graf","🎞️","Un rollo de fotos.","We photographed the sunset from the hill."],
+ ["place","colocar","PLÉIS","🪴","Una planta en su maceta.","Place the plant near the window."],
+ ["please","agradar; complacer","PLÍS","🥰","Una cara feliz.","Nothing seems to please him."],
+ ["point","señalar","POINT","☝️","Un dedo índice.","Point to the word in the book."],
+ ["polish","pulir; lustrar","PÓ-lish","👞","Un zapato lustrado.","He polished his shoes for the wedding."],
+ ["pop","reventar; aparecer de repente","PÁP","🍿","Palomitas que revientan.","The popcorn popped in the microwave."],
+ ["post","publicar; enviar","PÓST","📮","Un buzón con cartas.","I posted the photo online yesterday."],
+ ["practice","practicar","PRÁC-tis","🎹","Un piano para practicar.","Practice English every day for ten minutes."],
+ ["praise","elogiar","PRÉIS","👏","Aplausos para alguien.","The teacher praised the whole class."],
+ ["pray","rezar","PRÉI","⛪","Una iglesia pequeña.","She prays every morning before work."],
+ ["predict","predecir","pri-DÍKT","🌤️","Un pronóstico del clima.","Experts predict rain for tomorrow."],
+ ["prevent","prevenir; evitar","pri-VÉNT","🦺","Un chaleco de seguridad.","Wear a helmet to prevent injuries."],
+ ["print","imprimir","PRÍNT","🗞️","Un periódico impreso.","Print the report before the meeting."],
+ ["produce","producir","pro-DÚS","🏭","Una fábrica en funcionamiento.","The factory produces cars every day."],
+ ["provide","proporcionar; dar","pro-VÁID","🥡","Una caja con comida.","The hotel provides free breakfast."],
+ ["publish","publicar (libros, artículos)","PÁ-blish","📕","Un libro publicado.","The company published a new book."],
+ ["pump","bombear; inflar","PÁMP","⛽","Una gasolinera.","Pump some air into the bike tires."],
+ ["punish","castigar","PÁ-nish","🚨","Una luz de alarma.","The teacher punished the class for the noise."],
+ ["purchase","comprar (formal)","PÉR-chas","💳","Una tarjeta para pagar.","I purchased a new laptop last week."],
+ ["pursue","perseguir; seguir","per-SIÚ","🐆","Un leopardo que persigue a su presa.","The dog pursued the cat across the yard."],
+ ["queue","hacer fila","KIÚ","🚏","Una parada con fila de personas.","Queue up at the counter, please."],
+ ["race","competir en una carrera","RÉIS","⏱️","Un cronómetro de carrera.","The runners raced to the finish line."],
+ ["raise","levantar; subir","RÉIS","🙌","Manos arriba.","Raise your hand if you know the answer."],
+ ["recognize","reconocer","RÉ-kog-naiz","🧑","Una persona que reconoce una cara.","I recognized her voice on the phone."],
+ ["recommend","recomendar","re-ko-MÉND","⭐","Una estrella de calificación.","I recommend this restaurant to you."],
+ ["record","grabar","rec-ÓRD","🎙️","Un micrófono de estudio.","They recorded the song in the studio."],
+ ["recover","recuperarse","ri-KÁ-ver","🩹","Una curita sobre una herida.","He recovered quickly from the flu."],
+ ["reduce","reducir","ri-DIÚS","🔽","Una flecha hacia abajo.","Reduce waste by recycling at home."],
+ ["refuse","rechazar; negarse","ri-FIÚS","🙅‍♀️","Una persona que rechaza una oferta.","She refused the offer politely."],
+ ["regret","lamentar","ri-GRÉT","😔","Una cara triste.","I regret what I said yesterday."],
+ ["reject","rechazar","ri-YÉKT","📭","Un buzón vacío.","The committee rejected the idea."],
+ ["relate","relacionar; relatar","ri-LÉIT","🧬","Dos hebras de ADN unidas.","These two events relate to each other."],
+ ["release","liberar; estrenar","ri-LÍS","🔓","Un candado abierto.","The band released a new album."],
+ ["rely","confiar; depender","ri-LÁI","🫶","Un corazón con las manos.","You can rely on me for help."],
+ ["remain","permanecer; quedarse","ri-MÉIN","🌙","Una luna que se queda en el cielo.","Only two seats remain in the room."],
+ ["remind","recordar (a alguien)","ri-MÁIND","📝","Un post-it que recuerda una tarea.","Remind me to call her tomorrow."],
+ ["remove","quitar; retirar","ri-MÚV","❎","Una marca de equis.","Remove your shoes at the door."],
+ ["repair","reparar","ri-PÉR","🛞","Una llanta de bicicleta.","Repair the bike's tire before the trip."],
+ ["replace","reemplazar","ri-PLÉIS","♻️","El símbolo de reciclaje.","Replace the old battery in the clock."],
+ ["reply","responder","ri-PLÁI","💌","Un sobre con respuesta.","Please reply to my email today."],
+ ["report","informar; reportar","ri-PÓRT","📑","Documentos en una carpeta.","She reported the problem to the manager."],
+ ["represent","representar","re-pri-SÉNT","🏳️","Una bandera de un país.","The delegate represents our city in the capital."],
+ ["request","solicitar (formal)","ri-KUÉST","📋","Una lista de requisitos.","Request a copy of the contract."],
+ ["require","requerir","ri-KUÁIR","📌","Un documento obligatorio.","This job requires a university degree."],
+ ["rescue","rescatar","RÉS-kiu","🚑","Una ambulancia que llega rápido.","The firefighters rescued the cat from the tree."],
+ ["reserve","reservar","ri-SÉRV","📅","Un calendario con una fecha marcada.","Reserve a table for two at eight."],
+ ["respect","respetar","ri-SPÉKT","👑","Una corona de respeto.","We respect our elders at home."],
+ ["respond","responder; reaccionar","ri-SPÓND","🔊","Un altavoz que responde.","Please respond within a week."],
+ ["result","resultar","ri-SÁLT","📊","Una gráfica con el resultado final.","The test results will arrive next month."],
+ ["retire","jubilarse; retirarse","ri-TÁIR","🌅","Un atardecer tranquilo.","My father retired last year."],
+ ["reveal","revelar","ri-VÍL","🔦","Una linterna que muestra la verdad.","The detective revealed the truth at the end."],
+ ["roll","rodar","RÓL","🎳","Una bola de boliche que rueda.","The ball rolled down the hill."],
+ ["rule","gobernar; regir","RÚL","📖","Un libro de reglas.","These rules govern the whole game."],
+ ["rush","apresurarse","RÁSH","⏩","Dos flechas rápidas.","Don't rush; take your time."],
+ ["satisfy","satisfacer","SÁ-tis-fai","😌","Una cara contenta después de comer.","The meal satisfied my hunger."],
+ ["scare","asustar","SKÉR","🎃","Una calabaza de Halloween.","The loud noise scared the dog."],
+ ["score","anotar (puntos)","SKÓR","🏀","Un balón que entra al aro.","He scored three points in the first half."],
+ ["scratch","rascar; arañar","SKRÁCH","🐈","Un gato que raspa un sillón.","The cat scratched the sofa again."],
+ ["seat","sentar (a alguien)","SÍT","💺","Un asiento de avión.","The usher seated us in the front row."],
+ ["select","seleccionar; elegir","si-LÉKT","🎚️","Perillas de selección.","Select your language from the menu."],
+ ["separate","separar","SÉ-pa-reit","🧦","Calcetines separados por color.","Separate the recycling from the trash."],
+ ["shave","afeitar","SHÉIV","🪒","Una navaja de afeitar.","He shaves every morning before work."],
+ ["shelter","refugiarse; dar refugio","SHÉL-ter","🏚️","Una cabaña para protegerse.","We sheltered from the rain under a tree."],
+ ["shiver","temblar de frío","SHÍ-ver","🥶","Una cara con mucho frío.","I shiver when it gets cold."],
+ ["shock","impactar; sorprender","SHÁK","😲","Una cara sorprendida.","The news shocked everyone at the office."],
+ ["signal","señalizar; indicar","SÍG-nal","🚦","Un semáforo.","Signal before you turn left."],
+ ["sign","firmar","SÁIN","✒️","Una pluma firmando.","Sign your name at the bottom of the page."],
+ ["skate","patinar","SKÉIT","⛸️","Patines sobre hielo.","The kids skate in the park on weekends."],
+ ["skip","saltar; omitir","SKÍP","⏭️","Un botón de siguiente.","Skip the boring part of the video."],
+ ["slap","abofetear; dar una palmada","SLÁP","🖐️","Una mano que golpea.","She slapped the table in anger."],
+ ["smash","romper; aplastar","SMÁSH","🎾","Un tenista que golpea fuerte.","He smashed the ball over the net."],
+ ["snow","nevar","SNÓU","❄️","Copos de nieve cayendo.","It snows a lot in the mountains."],
+ ["solve","resolver","SÓLV","🔐","Un candado que se abre al resolver.","Solve the puzzle to escape the room."],
+ ["sort","ordenar; clasificar","SÓRT","🔠","Letras ordenadas alfabéticamente.","Sort the words alphabetically, please."],
+ ["sound","sonar; parecer","SÁUND","🔈","Un altavoz con ondas de sonido.","That idea sounds very good."],
+ ["spare","prescindir; ahorrar","SPÉR","🕒","Un reloj con tiempo libre.","Can you spare a minute to talk?"],
+ ["squeeze","apretar; exprimir","SKUÍZ","🍋","Un limón exprimido en un vaso.","Squeeze the lemon into the water."],
+ ["stamp","sellar; timbrar","STÁMP","🛂","Un sello en un pasaporte.","The officer stamped my passport."],
+ ["stare","mirar fijamente","STÉR","😳","Una persona que mira fijamente.","Don't stare at strangers."],
+ ["stir","revolver","STÉR","🥄","Una cuchara dentro de una taza.","Stir the coffee slowly."],
+ ["stretch","estirar","STRÉCH","🤸‍♀️","Una persona que se estira.","Stretch your legs every hour at work."],
+ ["strip","quitar; despojar","STRÍP","🧥","Una chamarra que se quita.","Strip the bed and wash the sheets."],
+ ["struggle","luchar; batallar","STRÁ-gol","😓","Una persona que carga algo pesado.","Many students struggle with grammar at first."],
+ ["subtract","restar","sub-TRÁKT","➖","Un signo de resta.","Subtract five from ten."],
+ ["succeed","tener éxito","sak-SÍD","🌟","Una estrella brillante.","She succeeded in her goal."],
+ ["suffer","sufrir; padecer","SÁ-fer","🤒","Una persona enferma en cama.","Many people suffer from allergies in spring."],
+ ["supply","suministrar; proveer","sa-PLÁI","🥫","Latas de comida en una despensa.","The store supplies food to the whole town."],
+ ["support","apoyar","sa-PÓRT","🤗","Un abrazo de apoyo.","My family supports me in every decision."],
+ ["suppose","suponer","sa-PÓUZ","🫤","Una cara pensativa.","I suppose you're right about that."],
+ ["surprise","sorprender","sa-PRÁIS","😮","Una boca abierta de sorpresa.","The party surprised her completely."],
+ ["surround","rodear","sa-RÁUND","🔘","Un círculo de personas.","Trees surround the little lake."],
+ ["survive","sobrevivir","sa-VÁIV","🛟","Un salvavidas flotando.","The passengers survived the crash."],
+ ["suspect","sospechar","sa-SPÉKT","🕶️","Un espía con lentes oscuros.","The police suspect him of the theft."],
+ ["switch","cambiar; encender o apagar","SUÍCH","🔛","Un interruptor de luz.","Switch off the lights before you leave."],
+ ["taste","probar (saborear)","TÉIST","😋","Una cara que saborea la comida.","Taste the soup before you serve it."],
+ ["tease","bromear; molestar en broma","TÍS","🫢","Una mano en la boca de broma.","My brother teases me all the time."],
+ ["tip","dar propina; dar un consejo","TÍP","💸","Dinero sobre un plato.","Don't forget to tip the waiter."],
+ ["tour","recorrer; hacer un recorrido","TÚR","🚌","Un autobús turístico.","We toured the old city last summer."],
+ ["track","rastrear; seguir","TRÁK","🛰️","Un satélite que sigue un objeto.","Track your package online every day."],
+ ["trade","comerciar","TRÉID","🏪","Una tienda con mercancía.","The two countries trade goods every year."],
+ ["train","entrenar","TRÉIN","🏋️‍♀️","Una persona que entrena con pesas.","I train at the gym every morning."],
+ ["transfer","transferir","trans-FÉR","🏧","Un cajero que entrega dinero.","Transfer the money to my account today."],
+ ["treat","tratar; invitar","TRÍT","🍬","Un dulce de premio.","The doctor treated the patient with care."],
+ ["trick","engañar con trampa","TRÍK","🦊","Un zorro astuto.","The magician tricked the whole audience."],
+ ["trip","tropezar","TRÍP","🥾","Zapatos de caminata sobre una piedra.","I tripped on the stairs this morning."],
+ ["trouble","molestar; causar problemas","TRÁ-bol","🌪️","Una tormenta de problemas.","Don't trouble yourself with that detail."],
+ ["twist","torcer; retorcer","TUÍST","🔩","Un tornillo que gira.","Twist the cap to open the bottle."],
+ ["type","escribir a máquina","TÁIP","⌨️","Un teclado de computadora.","Type your email address here."],
+ ["unlock","desbloquear; abrir","on-LÓK","🗝️","Una llave que abre una puerta.","Unlock the door with this key."],
+ ["update","actualizar","ÁP-deit","🆕","Un símbolo de algo nuevo.","Update your phone's software tonight."],
+ ["vanish","desvanecerse","VÁ-nish","🌫️","Niebla que se disipa.","The fog vanished in the morning sun."],
+ ["vary","variar","VÉ-ri","🎲","Dados con resultados distintos.","Prices vary from store to store."],
+ ["vote","votar","VÓT","🙌","Manos levantadas en una votación.","Everyone voted for the new project."],
+ ["wander","vagar; deambular","UÁN-der","🌳","Un paseo por el bosque.","We wandered through the market all afternoon."],
+ ["warn","advertir; avisar","UÓRN","🚨","Una alarma que avisa del peligro.","The sign warns of a slippery floor."],
+ ["waste","desperdiciar","UÉIST","🍞","Pan tirado a la basura.","Don't waste water while you brush your teeth."],
+ ["wave","saludar con la mano; ondear","UÉIV","🏄","Un surfista sobre una ola.","She waved to her friend across the street."],
+ ["weigh","pesar","UÉI","⚖️","Una báscula de cocina.","Weigh the bags before you fly."],
+ ["welcome","dar la bienvenida","UÉL-kom","🎊","Serpentinas de bienvenida.","They welcomed us to the city warmly."],
+ ["whisper","susurrar","UÍS-per","🤐","Una boca cerrada que susurra.","She whispered a secret in my ear."],
+ ["wrap","envolver","RÁP","🌯","Una tortilla envuelta.","Wrap the gift in colorful paper."],
+ ["yawn","bostezar","YÓN","🥱","Una persona que bosteza.","I yawn when I'm very tired."]
+];
+
+/* ---- js/data/verbos-generador.js ---- */
+/* Genera las entradas de verbos-irr-nuevos.js y verbos-reg-nuevos.js.
+   - Ortografía: -s/-es/-ies; -ed (doblar consonante, -ied, -ed); -ing (quitar e, -ying, doblar consonante).
+   - Pronunciación de la -s: -s (sorda), -z (sonora), -iz (sibilante); de -ed: -t, -d, -id. Se escribe con guion.
+   - Los verbos que ya existen en el catálogo se omiten, así no hay repetidos. */
+const DOBLA = new Set(["stop","plan","drop","rob","shop","chat","grab","ship","hug","jog","clap","trap","tap","nod","pat","rub","sip","ban","wrap","skip","trip","strip","drag","tug","tip","pin","hop","flip","beg","dip","rip","grip","chop","step","slap","slip","spin","stir","swim","sit","run","win","hit","put","let","set","cut","shut","quit","bet","wet","bid","rid","spit","admit","permit","prefer","refer","occur","control","regret","submit","commit","equip","omit","transfer","rebel","propel","compel","expel","transmit"]);
+
+const esS = (b) => /(s|sh|ch|x|z|o)$/.test(b) ? b + "es" : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ies" : b + "s";
+const esEd = (b) => /e$/.test(b) ? b + "d"
+  : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ied"
+  : DOBLA.has(b) ? b + b.slice(-1) + "ed"
+  : /c$/.test(b) ? b + "ked"
+  : b + "ed";
+const esIng = (b) => /ie$/.test(b) ? b.slice(0, -2) + "ying"
+  : /[^e]e$/.test(b) ? b.slice(0, -1) + "ing"
+  : DOBLA.has(b) ? b + b.slice(-1) + "ing"
+  : /c$/.test(b) ? b + "king"
+  : b + "ing";
+
+const SORDA = /(p|k|t|f|s|x|ch|sh|th|ck)$/i;
+const SIBILANTE = /(s|sh|ch|z|x|j|ge|ce)$/i;
+const prS = (p) => SIBILANTE.test(p) ? p + "-iz" : SORDA.test(p) ? p + "-s" : p + "-z";
+const prEd = (p) => /(t|d)$/i.test(p) ? p + "-id" : SORDA.test(p) ? p + "-t" : p + "-d";
+const prIng = (p) => p + "-in";
+
+var VERBOS_OMITIDOS = [];
+(function generarVerbos(){
+  const existentes = new Set(VERBS.map(v => v[0]));
+  const omitidos = [];
+  const agrega = (base, tupla, meta) => {
+    if (existentes.has(base)) { omitidos.push(base); return; }
+    existentes.add(base);
+    VERBS.push(tupla);
+    VERB_META[base] = meta;
+  };
+
+  // Irregulares: [base, pasado, participio, español, pr base, pr pasado, pr participio, emoji, escena, ejemplo]
+  IRR_NUEVOS.forEach(([b, pa, pp, es, pb, pPa, pPp, e, s, ej]) => {
+    agrega(b,
+      [b, esS(b), pa, pp, esIng(b), es, pb, "", ej],
+      { e, t: "I", p: [prS(pb), pPa, pPp, prIng(pb)], s });
+  });
+
+  // Regulares: [base, español, pr base, emoji, escena, ejemplo]
+  REG_NUEVOS.forEach(([b, es, pb, e, s, ej]) => {
+    agrega(b,
+      [b, esS(b), esEd(b), esEd(b), esIng(b), es, pb, "", ej],
+      { e, t: "R", p: [prS(pb), prEd(pb), prEd(pb), prIng(pb)], s });
+  });
+
+  VERBOS_OMITIDOS = omitidos;   // verbos que ya estaban en el catálogo (se omitieron)
+})();
+
 /* ---- js/data/tiempos-extra.js ---- */
 /* Situaciones de uso para los tiempos nuevos (se agregan a SITU de base.js). */
 SITU.push(
@@ -21279,6 +21751,1067 @@ const CONTEXTOS = [
  }
 ];
 
+/* Añade frases a una situación. Las frases amplias están en frases-situaciones-1/2/3.js. */
+function addFrases(id, arr){
+  const c = CONTEXTOS.find(x => x.id === id);
+  if (c) c.frases.push(...arr);
+}
+
+/* ---- js/data/frases-situaciones-1.js ---- */
+/* Frases adicionales: ESCUELA y TRABAJO. Formato: [inglés, español, pronunciación MX]. */
+addFrases("escuela", [
+ ["Good morning, teacher.","Buenos días, maestra.","GUD MÓR-ning, TÍ-cher."],
+ ["Please open your books to page ten.","Por favor abran sus libros en la página diez.","PLIS Ó-pen yor BÚKS tu PÉ-yi TÉN."],
+ ["Can you spell that word, please?","¿Puedes deletrear esa palabra, por favor?","KAN IU SPÉL DÁT UÖRD, PLIS?"],
+ ["I don't understand this exercise.","No entiendo este ejercicio.","AI DOUNT an-der-STÁND DÍS É-ser-sais."],
+ ["Could you say that again, please?","¿Podría repetirlo, por favor?","KUD IU SÉI DÁT a-GÉN, PLIS?"],
+ ["What does this word mean?","¿Qué significa esta palabra?","UÁT DÁS DÍS UÖRD MÍN?"],
+ ["How do you pronounce this?","¿Cómo se pronuncia esto?","JÁU DU IU pro-NÁUNS DÍS?"],
+ ["I forgot my homework at home.","Olvidé mi tarea en casa.","AI for-GÓT MAI JÓM-uerk at JÓM."],
+ ["The test is on Friday.","El examen es el viernes.","de TÉST IS ON FRÁI-dei."],
+ ["I need more time to finish.","Necesito más tiempo para terminar.","AI NÍD MÓR TÁIM tu FÍ-nish."],
+ ["Can I go to the restroom?","¿Puedo ir al baño?","KAN AI GOU tu de RÉST-rum?"],
+ ["Who is the best student in class?","¿Quién es el mejor alumno del salón?","JÚ IS de BÉST STIÚ-dent in KLÁS?"],
+ ["We have a quiz tomorrow.","Tenemos un examen corto mañana.","UI JAV a KUÍZ tu-MÁ-ro."],
+ ["Please write your name at the top.","Por favor escriban su nombre arriba.","PLIS RÁIT YOR NÉIM at de TÁP."],
+ ["I got a good grade on the test.","Saqué buena calificación en el examen.","AI GÓT a GUD GREID ON de TÉST."],
+ ["Let's work in pairs.","Trabajemos en parejas.","LETS UÖRK in PÉRS."],
+ ["The library closes at six.","La biblioteca cierra a las seis.","de LÁI-bre-ri KLÓU-ses at SÍKS."],
+ ["Raise your hand if you have a question.","Levanten la mano si tienen una pregunta.","RÉIS YOR JAND IF IU JAV a KUÉS-chon."],
+ ["Turn off your phones, please.","Apaguen sus celulares, por favor.","TÉRN OF YOR FÓNS, PLIS."],
+ ["I finished my essay last night.","Terminé mi ensayo anoche.","AI FÍ-nisht MAI É-sei LÁST NÁIT."],
+ ["Did you study for the exam?","¿Estudiaste para el examen?","DID IU STÓ-di for di eg-ZÁM?"],
+ ["I don't know the answer yet.","Todavía no sé la respuesta.","AI DOUNT NOU di ÁN-ser IÉT."],
+ ["Can you help me with this math problem?","¿Me ayudas con este problema de matemáticas?","KAN IU JÉLP MI UÍZ DÍS MÁTH PRÁ-blem?"],
+ ["The class starts at eight thirty.","La clase empieza a las ocho y media.","de KLÁS STÁRTS at ÉIT ÉRTI."],
+ ["I want to join the English club.","Quiero unirme al club de inglés.","AI UÁNT tu YÓIN di IN-glish KLÁB."],
+ ["The teacher gave us a lot of homework.","La maestra nos dio mucha tarea.","de TÍ-cher GÉIV AS a LÁT av JÓM-uerk."],
+ ["Please read the text out loud.","Por favor lean el texto en voz alta.","PLIS RÍD de TÉKST áut LÁUD."],
+ ["Who can answer the question?","¿Quién puede responder la pregunta?","JÚ KAN ÁN-ser de KUÉS-chon?"],
+ ["I agree with my classmate.","Estoy de acuerdo con mi compañero.","AI a-GRÍ UIT MAI KLÁS-meit."],
+ ["Sorry I'm late, the bus was slow.","Perdón, llegué tarde; el camión iba lento.","SÓ-ri AIM LÉIT, de BÁS UÓS SLÓU."],
+ ["Please sit down and be quiet.","Siéntense y guarden silencio, por favor.","PLIS SÍT DÁUN and BI KUÁI-et."],
+ ["The lesson is about the past tense.","La lección es sobre el pasado.","de LÉ-son IS a-BÁUT de PÁST TÉNS."],
+ ["I missed the class yesterday.","Falté a clase ayer.","AI MÍST de KLÁS IÉS-ter-dei."],
+ ["Do we have homework today?","¿Hay tarea hoy?","DU UI JAV JÓM-uerk tu-DÉI?"],
+ ["Check your answers before you submit.","Revisa tus respuestas antes de entregar.","CHÉK YOR ÁN-serz bi-FÓR IU sab-MÍT."],
+ ["I'm preparing for the final exam.","Me estoy preparando para el examen final.","AIM pri-PÉ-rin for de FÁI-nal eg-ZÁM."],
+ ["Our teacher speaks very clearly.","Nuestro maestro habla muy claro.","AUR TÍ-cher SPÍKS VÉ-ri KLÍR-li."],
+ ["Take notes while you listen.","Toma notas mientras escuchas.","TÉIK NÓUTS UÁIL IU LÍ-sen."],
+ ["The school trip is next week.","La excursión escolar es la próxima semana.","de SKÚL TRÍP IS NÉKST UÍK."],
+ ["She graduated from high school.","Ella se graduó de la preparatoria.","SHI GRÁ-dyu-éi-tid from JÁI SKÚL."],
+ ["I need a pencil and an eraser.","Necesito un lápiz y una goma.","AI NÍD a PÉN-sil and an i-RÉI-ser."],
+ ["Can I borrow your dictionary?","¿Me prestas tu diccionario?","KAN AI BÁ-rou YOR DÍK-sho-ne-ri?"],
+ ["Please copy the sentence on the board.","Por favor copien la oración del pizarrón.","PLIS KÁ-pi de SÉN-tens on de BÓRD."],
+ ["Remember to bring your book tomorrow.","Recuerda traer tu libro mañana.","ri-MÉM-ber tu BRING YOR BÚK tu-MÁ-ro."],
+ ["The answer is on page twelve.","La respuesta está en la página doce.","di ÁN-ser IS on PÉ-yi TUÉLV."],
+ ["I got the highest score in the class.","Saqué la calificación más alta del salón.","AI GÓT de JÁI-est SKÓR in de KLÁS."],
+ ["Let's review the lesson before the test.","Repasemos la lección antes del examen.","LETS ri-VIÚ de LÉ-son bi-FÓR de TÉST."],
+ ["I left my notebook in the classroom.","Dejé mi cuaderno en el salón.","AI LEFT MAI NÓT-buk in de KLÁS-rum."],
+ ["Could you repeat the instructions?","¿Podría repetir las instrucciones?","KUD IU ri-PÍT di ins-TRÁK-shons?"],
+ ["Do you understand the rules?","¿Entiendes las reglas?","DU IU an-der-STÁND de RÚLS?"],
+ ["I'll ask my teacher after class.","Le preguntaré a mi maestra después de clase.","AIL ÁSK MAI TÍ-cher ÁF-ter KLÁS."],
+ ["The exam has ten questions.","El examen tiene diez preguntas.","di eg-ZÁM JAS TÉN KUÉS-chons."],
+ ["Keep your voice down in the library.","Baja la voz en la biblioteca.","KÍP YOR VÓIS DÁUN in de LÁI-bre-ri."],
+ ["I'm going to the computer lab.","Voy al laboratorio de computación.","AIM GÓ-in tu de com-PIÚ-ter LÁB."],
+ ["We practice English every Tuesday.","Practicamos inglés todos los martes.","UI PRÁC-tis IN-glish EV-ri TIÚS-dei."],
+ ["Please check the spelling.","Por favor revisa la ortografía.","PLIS CHÉK de SPÉL-in."],
+ ["I think the answer is B.","Creo que la respuesta es B.","AI ZÍNK di ÁN-ser IS BI."],
+ ["Are you ready for the presentation?","¿Estás listo para la presentación?","AR IU RÉ-di for de PRÍ-sen-TÉI-shon?"],
+ ["The school bell rang.","Sonó la campana de la escuela.","de SKÚL BÉL RÁNG."],
+ ["I'm taking a course online.","Estoy tomando un curso en línea.","AIM TÉI-kin a KÓRS ÓN-lain."],
+ ["Do you have a pen I can use?","¿Tienes una pluma que me prestes?","DU IU JAV a PÉN AI KAN IÚS?"],
+ ["The students listened carefully.","Los estudiantes escucharon con atención.","de STIÚ-dents LÍ-send KÉR-fu-li."],
+ ["I'm sorry, I didn't hear the question.","Perdón, no escuché la pregunta.","AIM SÓ-ri, AI DÍ-dent JÍR de KUÉS-chon."],
+ ["Can we take a short break?","¿Podemos tomar un descanso corto?","KAN UI TÉIK a SHÓRT BRÉIK?"],
+ ["Write three sentences about your family.","Escribe tres oraciones sobre tu familia.","RÁIT TRÍ SÉN-tens a-BÁUT YOR FÁ-mi-li."],
+ ["The teacher corrected my mistakes.","La maestra corrigió mis errores.","de TÍ-cher ko-RÉK-ted MAI mis-TÉI-ks."],
+ ["Please bring a calculator tomorrow.","Por favor traigan una calculadora mañana.","PLIS BRING a KÁL-kiu-lei-tor tu-MÁ-ro."],
+ ["I passed the exam!","¡Aprobé el examen!","AI PÁST di eg-ZÁM!"],
+ ["I failed the quiz, but I'll try again.","Reprobé el examen corto, pero lo intentaré otra vez.","AI FÉILD de KUÍZ, BÁT AIL TRÁI a-GÉN."],
+ ["Our class has twenty students.","Nuestro salón tiene veinte alumnos.","AUR KLÁS JAS TUÉN-ti STIÚ-dents."],
+ ["Put your bags under the desk.","Pongan sus mochilas debajo del escritorio.","PÚT YOR BÁGS ÁN-der de DÉSK."],
+ ["Where is the science lab?","¿Dónde está el laboratorio de ciencias?","UÉR IS de SÁI-ens LÁB?"],
+ ["I like learning new words.","Me gusta aprender palabras nuevas.","AI LÁIK LÉR-nin NIÚ UÖRDS."],
+ ["She reads a lot at night.","Ella lee mucho por la noche.","SHI RÍDS a LÁT at NÁIT."],
+ ["Let's start the lesson now.","Empecemos la lección ahora.","LETS STÁRT de LÉ-son NÁU."],
+ ["Is there a computer in the library?","¿Hay una computadora en la biblioteca?","IS DÉR a com-PIÚ-ter in de LÁI-bre-ri?"],
+ ["The principal visits our class today.","La directora visita nuestro salón hoy.","de PRÍN-si-pal VÍ-sits AUR KLÁS tu-DÉI."],
+ ["Excuse me, I'm lost. Where is room two-oh-four?","Disculpe, estoy perdido. ¿Dónde está el salón 204?","ex-KIÚS MI, AIM LÓST. UÉR IS RÚM TÚ-ÓU-FÓR?"],
+ ["Sit next to your partner, please.","Siéntense junto a su compañero, por favor.","SÍT NÉKST tu YOR PÁRT-ner, PLIS."],
+ ["Don't forget your lunch box.","No olvides tu lonchera.","DOUNT for-GÉT YOR LÁNCH BÁKS."],
+ ["Our school has a big garden.","Nuestra escuela tiene un jardín grande.","AUR SKÚL JAS a BÍG GÁR-den."],
+ ["I hope the test is easy.","Espero que el examen sea fácil.","AI JÓUP de TÉST IS Í-si."],
+ ["Please hand in your homework now.","Entreguen su tarea ahora, por favor.","PLIS JÁND IN YOR JÓM-uerk NÁU."],
+ ["The science fair is in May.","La feria de ciencias es en mayo.","de SÁI-ens FÉR IS in MÉI."],
+ ["I want to learn how to write well.","Quiero aprender a escribir bien.","AI UÁNT tu LÉRN JÁU tu RÁIT UÉL."],
+ ["The lesson was very interesting.","La lección fue muy interesante.","de LÉ-son UÓS VÉ-ri IN-tres-tin."],
+ ["Can you show me the example, please?","¿Me puedes mostrar el ejemplo, por favor?","KAN IU SHÓU MI di eg-ZÁM-pol, PLIS?"],
+ ["I'll bring a dictionary to class.","Llevaré un diccionario a clase.","AIL BRING a DÍK-sho-ne-ri tu KLÁS."],
+ ["The class is over. See you tomorrow!","La clase terminó. ¡Nos vemos mañana!","de KLÁS IS ÓU-ver. SÍ IU tu-MÁ-ro!"],
+ ["We're going on a field trip.","Vamos a una excursión.","UIR GÓ-in ÓN a FÍLD TRÍP."],
+ ["I finished the reading before lunch.","Terminé la lectura antes del almuerzo.","AI FÍ-nisht de RÍ-din bi-FÓR LÁNCH."],
+ ["Who wants to read first?","¿Quién quiere leer primero?","JÚ UÁNTS tu RÍD FÉRST?"],
+ ["Please keep the door closed.","Por favor mantengan la puerta cerrada.","PLIS KÍP de DÓR KLÓUZD."],
+ ["My classmate helped me with the project.","Mi compañero me ayudó con el proyecto.","MAI KLÁS-meit JÉLPT MI UÍZ de PRÁ-yekt."],
+ ["The bell means it's time to go home.","El timbre significa que es hora de irnos a casa.","de BÉL MÍNS ITS TÁIM tu GÓU JÓM."]
+]);
+
+addFrases("trabajo", [
+ ["Good morning, everyone. Let's start.","Buenos días a todos. Empecemos.","GUD MÓR-ning, É-vri-uan. LETS STÁRT."],
+ ["I have a meeting at nine.","Tengo una reunión a las nueve.","AI JAV a MÍ-tin at NÁIN."],
+ ["Can you send me the file?","¿Me mandas el archivo?","KAN IU SÉND MI de FÁIL?"],
+ ["I'm finishing the report today.","Estoy terminando el reporte hoy.","AIM FÍ-nish-in de ri-PÓRT tu-DÉI."],
+ ["Our boss is in a meeting.","Nuestro jefe está en una reunión.","AUR BÓS IS in a MÍ-tin."],
+ ["Please call me when you're free.","Llámame cuando estés libre.","PLIS KÓL MI UÉN IUR FRÍ."],
+ ["I'm working from home this week.","Estoy trabajando desde casa esta semana.","AIM UÖR-kin from JÓM DÍS UÍK."],
+ ["The deadline is Friday at five.","La fecha límite es el viernes a las cinco.","de DÉD-lain IS FRÁI-dei at FÁIV."],
+ ["Did you read my email?","¿Leíste mi correo?","DID IU RÉD MAI Í-meil?"],
+ ["I'll reply to you by tomorrow.","Te respondo para mañana.","AIL ri-PLÁI tu IU bai tu-MÁ-ro."],
+ ["We need to hire a new assistant.","Necesitamos contratar a un nuevo asistente.","UI NÍD tu JÁIR a NIÚ a-SÍS-tent."],
+ ["My colleague is on vacation.","Mi compañera está de vacaciones.","MAI KÁ-lig IS on vei-KÉI-shon."],
+ ["Let's schedule a call for Monday.","Agendemos una llamada para el lunes.","LETS SKÉ-yul a KÓL for MÁN-dei."],
+ ["Could you check this document?","¿Podrías revisar este documento?","KUD IU CHÉK DÍS DÁ-kiu-ment?"],
+ ["I'm sorry, I'm running late.","Lo siento, voy tarde.","AIM SÓ-ri, AIM RÁ-nin LÉIT."],
+ ["Our sales went up this month.","Nuestras ventas subieron este mes.","AUR SÉILS UÉNT ÁP DÍS MÁNT."],
+ ["We have a new project to start.","Tenemos un proyecto nuevo para empezar.","UI JAV a NIÚ PRÁ-yekt tu STÁRT."],
+ ["I need your approval on this.","Necesito tu aprobación para esto.","AI NÍD YOR a-PRÚ-val on DÍS."],
+ ["The office opens at eight.","La oficina abre a las ocho.","di Á-fis Ó-pens at ÉIT."],
+ ["Please print two copies.","Por favor imprime dos copias.","PLIS PRÍNT TÚ KÁ-pis."],
+ ["I'm responsible for the budget.","Yo soy responsable del presupuesto.","AIM ri-SPÁN-si-bol for de BÁ-yet."],
+ ["Can we talk after the meeting?","¿Podemos hablar después de la reunión?","KAN UI TÓK ÁF-ter de MÍ-tin?"],
+ ["The client liked our proposal.","Al cliente le gustó nuestra propuesta.","de KLÁI-ent LÁIKT AUR pro-PÓ-sal."],
+ ["I'm looking for a new job.","Estoy buscando un trabajo nuevo.","AIM LÚ-kin for a NIÚ YÓB."],
+ ["She got a promotion last year.","Ella obtuvo un ascenso el año pasado.","SHI GÓT a pro-MÓ-shon LÁST YÍR."],
+ ["I'm in charge of the marketing team.","Estoy a cargo del equipo de mercadotecnia.","AIM in CHÁRDY av de MÁR-ke-tin TÍM."],
+ ["Let's take a short break.","Tomemos un descanso corto.","LETS TÉIK a SHÓRT BRÉIK."],
+ ["Could you help me with this task?","¿Podrías ayudarme con esta tarea?","KUD IU JÉLP MI UÍZ DÍS TÁSK?"],
+ ["I'll be out of the office tomorrow.","Mañana no estaré en la oficina.","AIL BI AUT av di Á-fis tu-MÁ-ro."],
+ ["The team works well together.","El equipo trabaja bien en conjunto.","de TÍM UÖRKS UÉL tu-GÉ-dir."],
+ ["We need to finish this by Thursday.","Necesitamos terminar esto para el jueves.","UI NÍD tu FÍ-nish DÍS bai THÖRS-dei."],
+ ["I sent the invoice yesterday.","Envié la factura ayer.","AI SÉNT di ÍN-vois IÉS-ter-dei."],
+ ["Please update the spreadsheet.","Por favor actualiza la hoja de cálculo.","PLIS ÁP-deit de SPRÉD-shit."],
+ ["Our company is growing fast.","Nuestra empresa está creciendo rápido.","AUR KÁM-pa-ni IS GRÓ-in FÁST."],
+ ["I work in customer service.","Trabajo en atención al cliente.","AI UÖRK in KÁS-tu-mer SÉR-vis."],
+ ["The printer is not working.","La impresora no funciona.","de PRÍN-ter IS NÁT UÖR-kin."],
+ ["I'm going to present the results.","Voy a presentar los resultados.","AIM GÓ-in tu pri-SÉNT de ri-SÁL-tis."],
+ ["Who is responsible for this task?","¿Quién es responsable de esta tarea?","JÚ IS ri-SPÁN-si-bol for DÍS TÁSK?"],
+ ["Please sign the contract here.","Por favor firme el contrato aquí.","PLIS SÁIN de KÁN-trakt JÍR."],
+ ["The office is closed on holidays.","La oficina está cerrada los días festivos.","di Á-fis IS KLÓUZD on JÓ-li-deis."],
+ ["I'm happy with my performance review.","Estoy contento con mi evaluación de desempeño.","AIM JÁ-pi UIZ MAI per-FÓR-mans ri-VIÚ."],
+ ["My shift starts at seven.","Mi turno empieza a las siete.","MAI SHÍFT STÁRTS at SÉ-ven."],
+ ["Are you coming to the party tonight?","¿Vienes a la fiesta esta noche?","AR IU KÁ-min tu de PÁR-ti tu-NÁIT?"],
+ ["I need a day off next week.","Necesito un día libre la próxima semana.","AI NÍD a DÉI OF NÉKST UÍK."],
+ ["The boss wants a report by noon.","El jefe quiere un reporte para el mediodía.","de BÓS UÁNTS a ri-PÓRT bai NÚN."],
+ ["Please keep your desk clean.","Por favor mantén tu escritorio limpio.","PLIS KÍP YOR DÉSK KLÍN."],
+ ["We're hiring two developers.","Estamos contratando dos desarrolladores.","UIR JÁI-rin TÚ di-VÉ-lo-pers."],
+ ["I'll call the supplier now.","Voy a llamar al proveedor ahora.","AIL KÓL de sa-PLÁI-er NÁU."],
+ ["The meeting was very productive.","La reunión fue muy productiva.","de MÍ-tin UÓS VÉ-ri pro-DÁK-tiv."],
+ ["Can I work from the office on Monday?","¿Puedo trabajar desde la oficina el lunes?","KAN AI UÖRK from di Á-fis on MÁN-dei?"],
+ ["I forgot the password for the system.","Olvidé la contraseña del sistema.","AI for-GÓT de PÁS-uord for de SÍS-tem."],
+ ["Our team won the award.","Nuestro equipo ganó el premio.","AUR TÍM UÓN di a-UÓRD."],
+ ["Let's go over the agenda.","Repasemos la agenda.","LETS GÓU ÓU-ver di a-YÉN-da."],
+ ["I'm writing the minutes of the meeting.","Estoy escribiendo la minuta de la reunión.","AIM RÁI-tin de MÍ-nuts av de MÍ-tin."],
+ ["Please share your screen.","Por favor comparte tu pantalla.","PLIS SHÉR YOR SKRÍN."],
+ ["The salary is paid every two weeks.","El salario se paga cada dos semanas.","de SÁ-la-ri IS PÉID EV-ri TÚ UÍKS."],
+ ["I got an offer from another company.","Recibí una oferta de otra empresa.","AI GÓT an Ó-fer from a-NÁ-der KÁM-pa-ni."],
+ ["The new software is easy to use.","El software nuevo es fácil de usar.","de NIÚ SÓFT-uer IS Í-si tu IÚS."],
+ ["Please send the minutes to everyone.","Por favor envía la minuta a todos.","PLIS SÉND de MÍ-nuts tu É-vri-uan."],
+ ["We're behind schedule.","Vamos atrasados con el plan.","UIR bi-JÁIND SKÉ-yul."],
+ ["I'm getting a lot of emails.","Estoy recibiendo muchos correos.","AIM GÉ-tin a LÁT av Í-meils."],
+ ["The team meeting is at ten.","La reunión de equipo es a las diez.","de TÍM MÍ-tin IS at TÉN."],
+ ["Please leave your badge at the front desk.","Por favor deja tu gafete en la recepción.","PLIS LÍV YOR BÁ-dy at de FRÁNT DÉSK."],
+ ["I'll be on leave next month.","Estaré de licencia el próximo mes.","AIL BI on LÍV NÉKST MÁNT."],
+ ["Can you cover my shift tomorrow?","¿Puedes cubrir mi turno mañana?","KAN IU KÁ-ver MAI SHÍFT tu-MÁ-ro?"],
+ ["The clients are waiting in the lobby.","Los clientes están esperando en el lobby.","de KLÁI-ents AR UÉI-tin in de LÁ-bi."],
+ ["I'm updating the company website.","Estoy actualizando el sitio web de la empresa.","AIM ÁP-dei-tin de KÁM-pa-ni UÉB-sait."],
+ ["We reached our monthly goal!","¡Alcanzamos nuestra meta mensual!","UI RÍCHT AUR MÁN-zli GÓL!"],
+ ["Please double-check the numbers.","Por favor revisa dos veces los números.","PLIS DÁ-bol-CHÉK de NÁM-bers."],
+ ["The printer needs more paper.","La impresora necesita más papel.","de PRÍN-ter NÍDS MÓR PÉI-per."],
+ ["I'm new here, so please help me.","Soy nuevo aquí, así que ayúdame, por favor.","AIM NIÚ JÍR, SÓU PLIS JÉLP MI."],
+ ["Let's meet for lunch on Thursday.","Reunámonos para comer el jueves.","LETS MÍT for LÁNCH on THÖRS-dei."],
+ ["The manager approved my vacation.","El gerente aprobó mis vacaciones.","de MÁ-na-yer a-PRÚVD MAI vei-KÉI-shon."],
+ ["I'll join the call in five minutes.","Me uno a la llamada en cinco minutos.","AIL YÓIN de KÓL in FÁIV MÍ-nuts."],
+ ["The report is ready for review.","El reporte está listo para revisión.","de ri-PÓRT IS RÉ-di for ri-VIÚ."],
+ ["Please fill out the timesheet.","Por favor llena la hoja de tiempo.","PLIS FÍL AUT de TÁIM-shit."],
+ ["We're launching the product next week.","Lanzamos el producto la próxima semana.","UIR LÁN-chin de PRÁ-dakt NÉKST UÍK."],
+ ["I don't have time right now.","No tengo tiempo en este momento.","AI DOUNT JAV TÁIM RÁIT NÁU."],
+ ["My manager is very supportive.","Mi gerente es muy solidario.","MAI MÁ-na-yer IS VÉ-ri sa-PÓR-tiv."],
+ ["The office has a new coffee machine.","La oficina tiene una máquina de café nueva.","di Á-fis JAS a NIÚ CÓ-fi ma-SHÍN."],
+ ["Please reply all by end of day.","Por favor responde a todos antes del fin del día.","PLIS ri-PLÁI ÓL bai ÉND av DÉI."],
+ ["We have a training session tomorrow.","Tenemos una sesión de capacitación mañana.","UI JAV a TRÉI-nin SÉ-shon tu-MÁ-ro."],
+ ["Our office is near the station.","Nuestra oficina está cerca de la estación.","AUR Á-fis IS NÍR de es-TÉI-shon."],
+ ["Could you explain the new process?","¿Podrías explicar el nuevo proceso?","KUD IU ex-PLÉIN de NIÚ PRÓ-ses?"],
+ ["The contract expires next year.","El contrato vence el próximo año.","de KÁN-trakt ex-PÁI-ers NÉKST YÍR."],
+ ["I'm taking notes during the call.","Estoy tomando notas durante la llamada.","AIM TÉI-kin NÓUTS DÍU-rin de KÓL."],
+ ["The team celebrated the success.","El equipo celebró el éxito.","de TÍM SÉ-le-bréi-ted de sak-SÉS."],
+ ["Please wear your ID badge.","Por favor usa tu credencial.","PLIS UÉR YOR ÁI-DÍ BÁ-dy."],
+ ["I'm off to lunch, see you later.","Me voy a comer, nos vemos después.","AIM OF tu LÁNCH, SÍ IU LÉI-ter."],
+ ["We need more people in sales.","Necesitamos más personas en ventas.","UI NÍD MÓR PÍ-pol in SÉILS."],
+ ["Did the client sign the agreement?","¿El cliente firmó el acuerdo?","DID de KLÁI-ent SÁIN di a-GRÍ-ment?"],
+ ["I'll take care of the payroll.","Yo me encargo de la nómina.","AIL TÉIK KÉR av de PÉI-rol."],
+ ["The office is moving to a new building.","La oficina se muda a un edificio nuevo.","di Á-fis IS MÚ-vin tu a NIÚ BÍL-din."],
+ ["My schedule is full this week.","Mi agenda está llena esta semana.","MAI SKÉ-yul IS FÚL DÍS UÍK."],
+ ["Thank you for your hard work.","Gracias por tu esfuerzo.","ZÁNK IU for YOR JÁRD UÖRK."]
+]);
+
+/* ---- js/data/frases-situaciones-2.js ---- */
+/* Frases adicionales: RESTAURANTE y HOSPITAL. Formato: [inglés, español, pronunciación MX]. */
+addFrases("restaurante", [
+ ["Hello, table for two, please.","Hola, una mesa para dos, por favor.","JÉ-lou, TÉI-bol for TÚ, PLIS."],
+ ["Can I see the menu?","¿Me puede dar el menú?","KAN AI SÍ de MÉ-niu?"],
+ ["What do you recommend?","¿Qué nos recomienda?","UÁT DU IU re-ko-MÉND?"],
+ ["I'll have the steak, medium rare.","Voy a pedir el bistec, término medio.","AIL JAV de STÉK, MÍ-dium RÉR."],
+ ["Could I get some extra napkins?","¿Me trae unas servilletas extra?","KUD AI GÉT SÁM ÉK-stra NÁP-kins?"],
+ ["Is this dish vegetarian?","¿Este platillo es vegetariano?","IS DÍS DÍSH VÉ-yi-TÉ-ri-an?"],
+ ["I'm allergic to nuts.","Soy alérgico a las nueces.","AIM a-LÉR-yik tu NÁTS."],
+ ["Can I have the sauce on the side?","¿Me pone la salsa aparte?","KAN AI JAV de SÓS on de SÁID?"],
+ ["We'd like something to drink first.","Queremos algo de tomar primero.","UID LÁIK SÁM-zing tu DRINK FÉRST."],
+ ["Still water, please.","Agua natural, por favor.","STÍL UÓ-ter, PLIS."],
+ ["Sparkling water, with lemon.","Agua mineral con limón.","SPÁR-klin UÓ-ter, UÍZ LÉ-mon."],
+ ["A glass of red wine, please.","Una copa de vino tinto, por favor.","a GLÁS av RÉD UÁIN, PLIS."],
+ ["Can I get a refill?","¿Me rellena el vaso?","KAN AI GÉT a RÍ-fil?"],
+ ["The soup is delicious.","La sopa está deliciosa.","de SÚP IS di-LÍ-shos."],
+ ["This is too salty for me.","Esto está muy salado para mí.","DÍS IS TÚ SÓL-ti for MI."],
+ ["Could we have more bread?","¿Nos trae más pan?","KUD UI JAV MÓR BRÉD?"],
+ ["The meal is cold.","La comida está fría.","de MÍL IS KÓULD."],
+ ["Excuse me, we ordered ten minutes ago.","Disculpe, pedimos hace diez minutos.","ex-KIÚS MI, UI ÓR-derd TÉN MÍ-nuts a-GÓU."],
+ ["Do you have a kids' menu?","¿Tienen menú infantil?","DU IU JAV a KÍDS MÉ-niu?"],
+ ["Is the fish fresh today?","¿El pescado está fresco hoy?","IS de FÍSH FRÉSH tu-DÉI?"],
+ ["What comes with the burger?","¿Qué incluye la hamburguesa?","UÁT KÁMS UÍZ de BÉR-gar?"],
+ ["I'd like a salad instead of fries.","Quisiera una ensalada en lugar de papas.","AID LÁIK a SÁ-lad in-STÉD av FRÁIS."],
+ ["Could you bring the bill, please?","¿Podría traer la cuenta, por favor?","KUD IU BRING de BÍL, PLIS?"],
+ ["We'd like to split the check.","Queremos dividir la cuenta.","UID LÁIK tu SPLÍT de CHÉK."],
+ ["Can I pay with a credit card?","¿Puedo pagar con tarjeta de crédito?","KAN AI PÉI UÍZ a KRÉ-dit KARD?"],
+ ["Do you accept cash?","¿Aceptan efectivo?","DU IU ak-SÉPT KÁSH?"],
+ ["Keep the change, please.","Quédese con el cambio, por favor.","KÍP de CHÉINDY, PLIS."],
+ ["The service was excellent.","El servicio fue excelente.","de SÉR-vis UÓS ÉK-se-lent."],
+ ["Is the table by the window free?","¿Está libre la mesa junto a la ventana?","IS de TÉI-bol bai de UÍN-dou FRÍ?"],
+ ["We'll wait for a few minutes.","Esperaremos unos minutos.","UIL UÉI-t for a FIÚ MÍ-nuts."],
+ ["Could you clean this table, please?","¿Podría limpiar esta mesa, por favor?","KUD IU KLÍN DÍS TÉI-bol, PLIS?"],
+ ["I'd like a cup of coffee after dinner.","Quisiera una taza de café después de la cena.","AID LÁIK a CÁP av CÓ-fi ÁF-ter DÍ-ner."],
+ ["Do you have dessert today?","¿Hay postre hoy?","DU IU JAV di-SÉRT tu-DÉI?"],
+ ["The chocolate cake is my favorite.","El pastel de chocolate es mi favorito.","de CHÓ-klit KÉIK IS MAI FÉI-vo-rit."],
+ ["Could I have the check, please?","¿Me trae la cuenta, por favor?","KUD AI JAV de CHÉK, PLIS?"],
+ ["Is service included?","¿El servicio está incluido?","IS SÉR-vis in-KLÚ-ded?"],
+ ["How long will the food take?","¿Cuánto tarda la comida?","JÁU LONG UÍL de FÚD TÉIK?"],
+ ["Our order is wrong.","Nuestro pedido está mal.","AUR Ó-der IS RÓNG."],
+ ["I ordered the chicken, not the fish.","Pedí el pollo, no el pescado.","AI ÓR-derd de CHÍ-kin, NÁT de FÍSH."],
+ ["Can I see the wine list?","¿Me puede mostrar la carta de vinos?","KAN AI SÍ de UÁIN LÍST?"],
+ ["This is delicious. Please thank the chef.","Está delicioso. Por favor felicite al chef.","DÍS IS di-LÍ-shos. PLIS ZÁNK de SHÉF."],
+ ["Is there a restroom near here?","¿Hay baño cerca de aquí?","IS DÉR a RÉST-rum NÍR JÍR?"],
+ ["Can we sit outside?","¿Podemos sentarnos afuera?","KAN UI SÍT AÁT-sáid?"],
+ ["We're celebrating a birthday.","Estamos celebrando un cumpleaños.","UIR SÉ-le-bréi-tin a BÉRZ-dei."],
+ ["Could you bring a candle for the cake?","¿Podría traer una vela para el pastel?","KUD IU BRING a KÁN-dol for de KÉIK?"],
+ ["I'm vegan. Is there any milk in this?","Soy vegano. ¿Hay leche en esto?","AIM VÍ-gan. IS DÉR ÉNI MÍLK in DÍS?"],
+ ["Can I see the specials?","¿Me puede mostrar las especialidades?","KAN AI SÍ de SPÉ-shals?"],
+ ["How spicy is this sauce?","¿Qué tan picante es esta salsa?","JÁU SPÁI-si IS DÍS SÓS?"],
+ ["Please don't add onions.","Por favor no le ponga cebolla.","PLIS DOUNT ÁD ÁN-yons."],
+ ["I'll have the same as her.","Quiero lo mismo que ella.","AIL JAV de SÉIM AS JER."],
+ ["Do you have a high chair?","¿Tienen silla para bebé?","DU IU JAV a JÁI CHÉR?"],
+ ["Could we move to a quieter table?","¿Podemos cambiarnos a una mesa más tranquila?","KUD UI MÚV tu a KUÁI-er TÉI-bol?"],
+ ["The waiter is very friendly.","El mesero es muy amable.","de UÉI-ter IS VÉ-ri FRÉND-li."],
+ ["I'd like a bottle of water.","Quisiera una botella de agua.","AID LÁIK a BÁ-tol av UÓ-ter."],
+ ["Is the coffee decaf?","¿El café es descafeinado?","IS de CÓ-fi DÍ-kaf?"],
+ ["Can I get it to go?","¿Me lo pueden empacar para llevar?","KAN AI GÉT it tu GÓU?"],
+ ["Could you pack the leftovers?","¿Podría empacar las sobras?","KUD IU PÁK de LÉFT-ou-vers?"],
+ ["We're in a hurry, please.","Tenemos prisa, por favor.","UIR in a JÉ-ri, PLIS."],
+ ["Do you have a gluten-free option?","¿Tienen opción sin gluten?","DU IU JAV a GLÚ-ten-FRI ÁP-shon?"],
+ ["The steak is overcooked.","El bistec está muy cocido.","de STÉK IS ÓU-ver-KÚKT."],
+ ["Could you cook it a bit more?","¿Podría cocinarlo un poco más?","KUD IU KÚK it a BIT MÓR?"],
+ ["The drinks are on us tonight.","Las bebidas corren por nuestra cuenta esta noche.","de DRINKS AR ON ÁS tu-NÁIT."],
+ ["I'm full. Could we get the check?","Estoy lleno. ¿Nos trae la cuenta?","AIM FÚL. KUD UI GÉT de CHÉK?"],
+ ["The bill is wrong.","La cuenta está mal.","de BÍL IS RÓNG."],
+ ["There's a hair in my soup.","Hay un pelo en mi sopa.","DÉRS a JÉR in MAI SÚP."],
+ ["Please take this plate away.","Por favor retire este plato.","PLIS TÉIK DÍS PLÉIT a-UÉI."],
+ ["I'd like to make a reservation for six.","Quisiera hacer una reservación para seis.","AID LÁIK tu MÉIK a rez-er-UÉI-shon for SÍKS."],
+ ["Do you have a table for four at eight?","¿Tienen una mesa para cuatro a las ocho?","DU IU JAV a TÉI-bol for FÓR at ÉIT?"],
+ ["We have a reservation under Garcia.","Tenemos una reservación a nombre de García.","UI JAV a rez-er-UÉI-shon ÁN-der gar-SÍ-a."],
+ ["Could you recommend a wine with fish?","¿Podría recomendarme un vino para el pescado?","KUD IU re-ko-MÉND a UÁIN UÍZ FÍSH?"],
+ ["The menu is in English and Spanish.","El menú está en inglés y en español.","de MÉ-niu IS in IN-glish and in ES-pa-nish."],
+ ["I'll try the soup of the day.","Voy a probar la sopa del día.","AIL TRÁI de SÚP av de DÉI."],
+ ["Could I have extra lime, please?","¿Me da más limón, por favor?","KUD AI JAV ÉK-stra LÁIM, PLIS?"],
+ ["Could I see the dessert menu?","¿Me puede dar el menú de postres?","KUD AI SÍ de di-SÉRT MÉ-niu?"],
+ ["We'll share the appetizers.","Vamos a compartir las entradas.","UIL SHÉR de Á-pe-tái-sers."],
+ ["The fries are crispy.","Las papas están crujientes.","de FRÁIS AR KRÍS-pi."],
+ ["Could you add more ice?","¿Podría ponerle más hielo?","KUD IU ÁD MÓR ÁIS?"],
+ ["Please don't bring a straw.","Por favor no traiga popote.","PLIS DOUNT BRING a STRÓ."],
+ ["We're waiting for our food.","Estamos esperando nuestra comida.","UIR UÉI-tin for AUR FÚD."],
+ ["Is the sauce made with dairy?","¿La salsa tiene lácteos?","IS de SÓS MÉID UÍZ DÉ-ri?"],
+ ["Could I have a menu in Spanish?","¿Me da el menú en español?","KUD AI JAV a MÉ-niu in ES-pa-nish?"],
+ ["The kitchen is closing soon.","La cocina cierra pronto.","de KÍ-chen IS KLÓU-zin SÚN."],
+ ["Enjoy your meal!","¡Buen provecho!","in-YÓI YOR MÍL!"],
+ ["Thank you, the food was great.","Gracias, la comida estuvo muy buena.","ZÁNK IU, de FÚD UÓS GREIT."],
+ ["We'll come back again soon.","Regresaremos pronto.","UIL KÁM BÁK a-GÉN SÚN."],
+ ["Do you have a booster seat?","¿Tienen silla elevadora?","DU IU JAV a BÚS-ter SÍT?"],
+ ["I'd like the soup with no cream.","Quisiera la sopa sin crema.","AID LÁIK de SÚP UÍZ NOU KRÍM."],
+ ["Can you recommend something light?","¿Puede recomendar algo ligero?","KAN IU re-ko-MÉND SÁM-zing LÁIT?"],
+ ["Is there a service charge?","¿Hay cargo por servicio?","IS DÉR a SÉR-vis CHÁRDY?"],
+ ["Can I add a tip to the card?","¿Puedo dejar propina con tarjeta?","KAN AI ÁD a TÍP tu de KARD?"],
+ ["The napkins are on the table.","Las servilletas están en la mesa.","de NÁP-kins AR on de TÉI-bol."],
+ ["We'd like to order dessert and coffee.","Queremos pedir postre y café.","UID LÁIK tu ÓR-der di-SÉRT and CÓ-fi."],
+ ["Where can I wash my hands?","¿Dónde puedo lavarme las manos?","UÉR KAN AI UÁSH MAI JANDS?"],
+ ["Our table is ready.","Nuestra mesa está lista.","AUR TÉI-bol IS RÉ-di."],
+ ["Can I get some ketchup?","¿Me da un poco de catsup?","KAN AI GÉT SÁM KÉ-chap?"]
+]);
+
+addFrases("hospital", [
+ ["Hi, I have an appointment at ten.","Hola, tengo una cita a las diez.","JAI, AI JAV an a-POINT-ment at TÉN."],
+ ["I'd like to see a doctor today.","Quisiera ver a un doctor hoy.","AID LÁIK tu SÍ a DÁK-ter tu-DÉI."],
+ ["Where do I sign in?","¿Dónde me registro?","UÉR DU AI SÁIN IN?"],
+ ["I have a headache since yesterday.","Tengo dolor de cabeza desde ayer.","AI JAV a JÉD-éik SÍNS IÉS-ter-dei."],
+ ["My throat is very sore.","Me duele mucho la garganta.","MAI ZRÓT IS VÉ-ri SÓR."],
+ ["I have a cough and a fever.","Tengo tos y fiebre.","AI JAV a KÓF and a FÍ-ver."],
+ ["I feel nauseous.","Me siento mal del estómago.","AI FÍL NÓ-shus."],
+ ["I'm having trouble breathing.","Me cuesta trabajo respirar.","AIM JÁ-vin TRÁ-bol BRÍ-zin."],
+ ["My leg hurts when I walk.","Me duele la pierna al caminar.","MAI LÉG JÉRTS UÉN AI UÓK."],
+ ["I think I broke my arm.","Creo que me rompí el brazo.","AI ZÍNK AI BRÓUK MAI ÁRM."],
+ ["I cut my finger, and it's bleeding.","Me corté el dedo y está sangrando.","AI KÁT MAI FÍN-ger, and ITS BLÍ-din."],
+ ["I have diabetes.","Tengo diabetes.","AI JAV dai-a-BÍ-tis."],
+ ["I'm pregnant.","Estoy embarazada.","AIM PREG-nant."],
+ ["I take medicine every morning.","Tomo medicina todas las mañanas.","AI TÉIK MÉ-di-sin EV-ri MÓR-ning."],
+ ["Do you have a pain reliever?","¿Tienen algo para el dolor?","DU IU JAV a PÉIN ri-LÍ-ver?"],
+ ["How many times a day should I take it?","¿Cuántas veces al día la tomo?","JÁU MÉ-ni TÁIMS a DÉI SHÚD AI TÉIK it?"],
+ ["Should I take it with food?","¿La tomo con comida?","SHÚD AI TÉIK it UÍZ FÚD?"],
+ ["Is it safe to drive after this?","¿Es seguro manejar después de esto?","IS IT SÉIF tu DRÁIV ÁF-ter DÍS?"],
+ ["I'm allergic to penicillin.","Soy alérgico a la penicilina.","AIM a-LÉR-yik tu pe-ni-SÍ-lin."],
+ ["Please call my family.","Por favor llame a mi familia.","PLIS KÓL MAI FÁ-mi-li."],
+ ["Is someone here who speaks Spanish?","¿Hay alguien que hable español?","IS SÁM-uan JÍR JU SPÍKS ES-pa-nish?"],
+ ["I need an interpreter, please.","Necesito un intérprete, por favor.","AI NÍD an in-TÉR-pre-ter, PLIS."],
+ ["How long will I have to wait?","¿Cuánto tiempo tendré que esperar?","JÁU LONG UÍL AI JAV tu UÉI-t?"],
+ ["Can I see the doctor now?","¿Puedo ver al doctor ahora?","KAN AI SÍ de DÁK-ter NÁU?"],
+ ["The nurse will take your blood pressure.","La enfermera le tomará la presión.","de NÉRS UÍL TÉIK YOR BLÁD PRÉ-shur."],
+ ["Please take a deep breath.","Por favor respire profundo.","PLIS TÉIK a DÍP BRÉZ."],
+ ["Can you tell me where it hurts?","¿Puede decirme dónde le duele?","KAN IU TÉL MI UÉR IT JÉRTS?"],
+ ["Do you have a fever?","¿Tiene fiebre?","DU IU JAV a FÍ-ver?"],
+ ["Open your mouth, please.","Abra la boca, por favor.","Ó-pen YOR MÁUZ, PLIS."],
+ ["Roll up your sleeve, please.","Súbase la manga, por favor.","ROL ÁP YOR SLÍV, PLIS."],
+ ["Do you smoke or drink alcohol?","¿Fuma o toma alcohol?","DU IU SMÓUK or DRINK Á-col?"],
+ ["Have you had this before?","¿Ya había tenido esto antes?","JAV IU JAD DÍS bi-FÓR?"],
+ ["When did the pain start?","¿Cuándo empezó el dolor?","UÉN DID de PÉIN STÁRT?"],
+ ["Is the pain constant or does it come and go?","¿El dolor es constante o va y viene?","IS de PÉIN KÁN-stant or DÁS IT KÁM and GÓU?"],
+ ["I'm dizzy when I stand up.","Me mareo cuando me levanto.","AIM DÍ-si UÉN AI STÁND ÁP."],
+ ["I can't sleep at night.","No puedo dormir por las noches.","AI KANT SLÍP at NÁIT."],
+ ["My eyes are itchy and red.","Me pican y se me enrojecen los ojos.","MAI ÁIS AR ÍCHI and RÉD."],
+ ["I have a rash on my arm.","Tengo una erupción en el brazo.","AI JAV a RÁSH on MAI ÁRM."],
+ ["I lost my appetite last week.","Perdí el apetito la semana pasada.","AI LÓST MAI Á-pe-tait LÁST UÍK."],
+ ["Do I need an X-ray?","¿Necesito una radiografía?","DU AI NÍD an ÉKS-reí?"],
+ ["Will I need stitches?","¿Necesitaré puntos?","UÍL AI NÍD STÍ-ches?"],
+ ["Is it broken or just sprained?","¿Está roto o solo torcido?","IS IT BRÓ-ken or YÁST SPRÉIND?"],
+ ["You need to rest for a few days.","Necesita descansar unos días.","IU NÍD tu REST for a FIÚ DÉIS."],
+ ["Drink plenty of water.","Tome mucha agua.","DRINK PLÉN-ti av UÓ-ter."],
+ ["Take one tablet every eight hours.","Tome una tableta cada ocho horas.","TÉIK UÁN TÁ-blet EV-ri ÉIT ÁU-ers."],
+ ["Don't drive until you feel better.","No maneje hasta que se sienta mejor.","DOUNT DRÁIV ON-TIL IU FÍL BÉ-ter."],
+ ["Come back if the fever gets worse.","Regrese si la fiebre empeora.","KÁM BÁK IF de FÍ-ver GUETS UÓRS."],
+ ["Call 911 if you can't breathe.","Llame al 911 si no puede respirar.","KÓL NÁIN-UÁN-UÁN IF IU KANT BRÍZ."],
+ ["I'll write you a prescription.","Le voy a escribir una receta.","AIL RÁIT IU a pres-KRÍP-shon."],
+ ["The pharmacy is on the first floor.","La farmacia está en el primer piso.","de FÁR-ma-si IS on de FÉRST FLÓR."],
+ ["Do you have health insurance?","¿Tiene seguro médico?","DU IU JAV JÉLTH in-SHÚ-rans?"],
+ ["I'd like to see a specialist.","Quisiera ver a un especialista.","AID LÁIK tu SÍ a ES-pe-SHÁ-list."],
+ ["Can I get a second opinion?","¿Puedo pedir una segunda opinión?","KAN AI GÉT a SÉ-kond o-PÍN-yon?"],
+ ["I need to go to the emergency room.","Necesito ir a urgencias.","AI NÍD tu GÓU tu de i-MÉR-yen-si RÚM."],
+ ["The waiting room is full.","La sala de espera está llena.","de UÉI-tin RÚM IS FÚL."],
+ ["My child has a high temperature.","Mi hijo tiene temperatura alta.","MAI CHÁIL-d JAS a JÁI TÉM-pri-cher."],
+ ["She is three years old.","Ella tiene tres años.","SHI IS TRÍ IÍRS ÓULD."],
+ ["Please fill out this form.","Por favor llene este formulario.","PLIS FÍL AUT DÍS FÓRM."],
+ ["What is your date of birth?","¿Cuál es su fecha de nacimiento?","UÁT IS YOR DÉIT av BÉRZ?"],
+ ["Do you have any allergies?","¿Tiene alguna alergia?","DU IU JAV ÉNI Á-ler-yis?"],
+ ["I take blood pressure medicine.","Tomo medicina para la presión.","AI TÉIK BLÁD PRÉ-shur MÉ-di-sin."],
+ ["I had surgery two years ago.","Me operaron hace dos años.","AI JAD SÉR-yeri TÚ IÍRS a-GÓU."],
+ ["I'm feeling much better today.","Me siento mucho mejor hoy.","AIM FÍ-lin MÁCH BÉ-ter tu-DÉI."],
+ ["Thank you for taking care of me.","Gracias por cuidarme.","ZÁNK IU for TÉIK KÉR av MI."],
+ ["Is it contagious?","¿Es contagioso?","IS IT kon-TÉI-dyus?"],
+ ["Should I wear a mask?","¿Debo usar cubrebocas?","SHÚD AI UÉR a MÁSK?"],
+ ["Can I go home today?","¿Puedo irme a casa hoy?","KAN AI GÓU JÓM tu-DÉI?"],
+ ["My back has been hurting all week.","Me duele la espalda toda la semana.","MAI BÁK JAS BIN JÉR-tin ÓL UÍK."],
+ ["I can't move my shoulder.","No puedo mover el hombro.","AI KANT MÚV MAI SHÓUL-der."],
+ ["The swelling is getting bigger.","La hinchazón está creciendo.","de SUÉL-in IS GÉ-tin BÍ-ger."],
+ ["I feel tired all the time.","Me siento cansado todo el tiempo.","AI FÍL TAIRD ÓL de TÁIM."],
+ ["I'd like a second blanket, please.","Quisiera otra cobija, por favor.","AID LÁIK a SÉ-kond BLÁN-ket, PLIS."],
+ ["Could you help me stand up?","¿Me ayuda a ponerme de pie?","KUD IU JÉLP MI STÁND ÁP?"],
+ ["Where is the X-ray room?","¿Dónde está la sala de rayos X?","UÉR IS de ÉKS-reí RÚM?"],
+ ["The results will be ready tomorrow.","Los resultados estarán listos mañana.","de ri-SÁL-tis UÍL BI RÉ-di tu-MÁ-ro."],
+ ["Please sign here to agree.","Firme aquí para autorizar.","PLIS SÁIN JÍR tu a-GRÍ."],
+ ["I don't have insurance.","No tengo seguro.","AI DOUNT JAV in-SHÚ-rans."],
+ ["Do I have to pay now?","¿Tengo que pagar ahora?","DU AI JAV tu PÉI NÁU?"],
+ ["Can you explain the diagnosis again?","¿Puede explicar el diagnóstico otra vez?","KAN IU ex-PLÉIN de DÁI-ag-NÓ-sis a-GÉN?"],
+ ["I don't understand the instructions.","No entiendo las instrucciones.","AI DOUNT an-der-STÁND di ins-TRÁK-shons."],
+ ["My son fell and hit his head.","Mi hijo se cayó y se golpeó la cabeza.","MAI SÁN FÉL and JÍT JÍS JÉD."],
+ ["She has a sore on her foot.","Ella tiene una llaga en el pie.","SHI JAS a SÓR on JER FÚT."],
+ ["Is the doctor available?","¿El doctor está disponible?","IS de DÁK-ter a-VÉI-la-bol?"],
+ ["I'd like a glass of water, please.","Quisiera un vaso de agua, por favor.","AID LÁIK a GLÁS av UÓ-ter, PLIS."],
+ ["The bathroom is down the hall.","El baño está al final del pasillo.","de BÁZ-rum IS DÁUN de JÓL."],
+ ["Please keep your voice low.","Por favor baje la voz.","PLIS KÍP YOR VÓIS LÓU."],
+ ["My back pain is getting worse.","El dolor de espalda empeora.","MAI BÁK PÉIN IS GÉ-tin UÓRS."],
+ ["I need to see a dentist too.","También necesito ver a un dentista.","AI NÍD tu SÍ a DÉN-tist TÚ."],
+ ["Take off your shoes and socks.","Quítese los zapatos y los calcetines.","TÉIK OF YOR SHÚS and SÁKS."],
+ ["I hope I'll get better soon.","Espero mejorarme pronto.","AI JÓUP AIL GÉT BÉ-ter SÚN."],
+ ["Do you have a wheelchair?","¿Tienen una silla de ruedas?","DU IU JAV a UÍL-CHÉR?"],
+ ["The doctor will see you in a moment.","El doctor lo atenderá en un momento.","de DÁK-ter UÍL SÍ IU in a MÓ-ment."],
+ ["I'm here to pick up my results.","Vengo a recoger mis resultados.","AIM JÍR tu PÍK ÁP MAI ri-SÁL-tis."],
+ ["Is there a pharmacy nearby?","¿Hay una farmacia cerca?","IS DÉR a FÁR-ma-si NÍR-bai?"],
+ ["Thank you, doctor. See you next week.","Gracias, doctor. Nos vemos la próxima semana.","ZÁNK IU, DÁK-ter. SÍ IU NÉKST UÍK."]
+]);
+
+/* ---- js/data/frases-situaciones-3.js ---- */
+/* Frases adicionales: NEGOCIOS, TIENDA y BANCO. Formato: [inglés, español, pronunciación MX]. */
+addFrases("negocios", [
+ ["Thank you for meeting with us today.","Gracias por reunirse con nosotros hoy.","ZÁNK IU for MÍ-tin UÍZ AS tu-DÉI."],
+ ["Let me introduce our team.","Permítanme presentarles a nuestro equipo.","LET MI in-tro-DÚS AUR TÍM."],
+ ["We're interested in a long-term partnership.","Nos interesa una alianza a largo plazo.","UIR IN-tres-tid in a LÓNG-TÉRM PÁRT-ner-ship."],
+ ["Our prices are very competitive.","Nuestros precios son muy competitivos.","AUR PRÁI-sis AR VÉ-ri kom-PÉ-ti-tiv."],
+ ["What is your minimum order?","¿Cuál es su pedido mínimo?","UÁT IS YOR MÍ-ni-mum Ó-der?"],
+ ["We can offer a discount for bulk orders.","Podemos ofrecer descuento por pedidos grandes.","UI KAN Ó-fer a DÍS-kaunt for BÁLK Ó-ders."],
+ ["The payment is due in thirty days.","El pago vence en treinta días.","de PÉI-ment IS DIÚ in ZÉR-ti DÉIS."],
+ ["Please send the signed contract.","Por favor envíe el contrato firmado.","PLIS SÉND de SÁIND KÁN-trakt."],
+ ["We need a written agreement.","Necesitamos un acuerdo por escrito.","UI NÍD a RÍ-ten a-GRÍ-ment."],
+ ["Our legal team will review it.","Nuestro equipo legal lo revisará.","AUR LÍ-gal TÍM UÍL ri-VIÚ it."],
+ ["Let's discuss the terms.","Hablemos de las condiciones.","LETS dis-KÁS de TÉRMS."],
+ ["The margin is too low for us.","El margen es muy bajo para nosotros.","de MÁR-yin IS TÚ LÓU for AS."],
+ ["We want to expand into Mexico.","Queremos expandirnos a México.","UI UÁNT tu ex-PÁND IN-tu MÉK-si-ko."],
+ ["Our revenue grew by ten percent.","Nuestros ingresos crecieron diez por ciento.","AUR RÉ-viu-u GRIU BÁI TÉN per-SÉNT."],
+ ["We're looking for new investors.","Buscamos nuevos inversionistas.","UIR LÚ-kin for NIÚ in-VÉS-tors."],
+ ["The business plan is ready.","El plan de negocios está listo.","de BÍZ-nes PLÁN IS RÉ-di."],
+ ["Our startup has three employees.","Nuestra startup tiene tres empleados.","AUR START-ap JAS TRÍ em-PLÓI-is."],
+ ["We're launching in the spring.","Lanzamos en primavera.","UIR LÁN-chin in de SPRIN."],
+ ["Can you give us a quote?","¿Puede darnos una cotización?","KAN IU GÍV AS a KUÓ-ut?"],
+ ["The deal is closed.","El trato está cerrado.","de DÍL IS KLÓUZD."],
+ ["We agreed on a price of ten thousand dollars.","Acordamos un precio de diez mil dólares.","UI a-GRÍD ON a PRÁIS av TÉN THÁU-sand DÁ-lars."],
+ ["Our margin improved this quarter.","Nuestro margen mejoró este trimestre.","AUR MÁR-yin im-PRÚVD DÍS KUÓR-ter."],
+ ["We need to cut costs.","Necesitamos reducir costos.","UI NÍD tu KÁT KÓSTS."],
+ ["The board approved the budget.","La junta aprobó el presupuesto.","de BÓRD a-PRÚVD de BÁ-yet."],
+ ["Let's schedule a follow-up meeting.","Agendemos una reunión de seguimiento.","LETS SKÉ-yul a FÓ-lou-ÁP MÍ-tin."],
+ ["I'll send you the proposal by email.","Le envío la propuesta por correo.","AIL SÉND IU de pro-PÓ-sal bai Í-meil."],
+ ["We're open to negotiation.","Estamos abiertos a negociar.","UIR ÓU-pen tu ni-GÓ-shi-EI-shon."],
+ ["Our competitors are growing fast.","Nuestros competidores crecen rápido.","AUR kom-PÉ-ti-tors AR GRÓ-in FÁST."],
+ ["We have a strong brand in the market.","Tenemos una marca fuerte en el mercado.","UI JAV a STRÓNG BRÁND in de MÁR-ket."],
+ ["Our customers are mostly businesses.","Nuestros clientes son sobre todo empresas.","AUR KÁS-tu-mers AR MÓ-stli BÍZ-nes-is."],
+ ["We need to close the sale this week.","Necesitamos cerrar la venta esta semana.","UI NÍD tu KLÓUZ de SÉIL DÍS UÍK."],
+ ["Please confirm the order by email.","Por favor confirme el pedido por correo.","PLIS kon-FÉRM de Ó-der bai Í-meil."],
+ ["The shipment will arrive on Monday.","El envío llegará el lunes.","de SHÍP-ment UÍL a-RÁIV on MÁN-dei."],
+ ["We're expecting a delivery tomorrow.","Esperamos una entrega mañana.","UIR ex-PÉK-tin a di-LÍ-vri tu-MÁ-ro."],
+ ["Our supplier is in China.","Nuestro proveedor está en China.","AUR sa-PLÁI-er IS in CHÁI-na."],
+ ["We import raw materials.","Importamos materias primas.","UI im-PÓRT RÓ ma-TÍ-riols."],
+ ["The export tax is high.","El impuesto a la exportación es alto.","di EKS-pórt TÁKS IS JÁI."],
+ ["Can you explain the pricing model?","¿Puede explicar el modelo de precios?","KAN IU ex-PLÉIN de PRÁI-sin MÓ-del?"],
+ ["We're looking for a long-term client.","Buscamos un cliente a largo plazo.","UIR LÚ-kin for a LÓNG-TÉRM KLÁI-ent."],
+ ["The client wants a discount.","El cliente quiere un descuento.","de KLÁI-ent UÁNTS a DÍS-kaunt."],
+ ["We can't go below this price.","No podemos bajar de este precio.","UI KANT GÓU BI-LÓU DÍS PRÁIS."],
+ ["Our product has a warranty of one year.","Nuestro producto tiene garantía de un año.","AUR PRÁ-dakt JAS a UÁ-ran-ti av UÁN YÍR."],
+ ["Thank you for your business.","Gracias por su preferencia.","ZÁNK IU for YOR BÍZ-nes."],
+ ["We value long-term relationships.","Valoramos las relaciones a largo plazo.","UI VÁL-yu LÓNG-TÉRM ri-LÉI-shons."],
+ ["Do you have a business license?","¿Tiene licencia comercial?","DU IU JAV a BÍZ-nes LÁI-sens?"],
+ ["Our office is in downtown.","Nuestra oficina está en el centro.","AUR Á-fis IS in DÁUN-taun."],
+ ["We're hiring for the sales team.","Estamos contratando para el equipo de ventas.","UIR JÁI-rin for de SÉILS TÍM."],
+ ["The company was founded in 2010.","La empresa fue fundada en 2010.","de KÁM-pa-ni UÓS FÁUN-ded in TÚ ZÍRO TÚ TÉN."],
+ ["We have offices in three countries.","Tenemos oficinas en tres países.","UI JAV Á-fi-sis in TRÍ KÁN-tris."],
+ ["Our revenue comes from subscriptions.","Nuestros ingresos vienen de suscripciones.","AUR RÉ-viu-u KÁMS from sab-SKRIP-shons."],
+ ["What's your return on investment?","¿Cuál es su retorno de inversión?","UÁTS YOR ri-TÉRN on in-VÉST-ment?"],
+ ["We want to build a partnership.","Queremos construir una alianza.","UI UÁNT tu BÍLD a PÁRT-ner-ship."],
+ ["The meeting is confidential.","La reunión es confidencial.","de MÍ-tin IS kon-fi-DÉN-shal."],
+ ["Please sign the non-disclosure agreement.","Por favor firme el acuerdo de confidencialidad.","PLIS SÁIN de NÁN dis-KLÓU-yur a-GRÍ-ment."],
+ ["We're changing our strategy.","Estamos cambiando nuestra estrategia.","UIR CHÉIN-yin AUR STRÁ-ti-yi."],
+ ["Our goal is to double sales.","Nuestra meta es duplicar las ventas.","AUR GÓL IS tu DÁ-bol SÉILS."],
+ ["The market is very competitive.","El mercado es muy competitivo.","de MÁR-ket IS VÉ-ri kom-PÉ-ti-tiv."],
+ ["I'd like to schedule a demo.","Quisiera agendar una demostración.","AID LÁIK tu SKÉ-yul a DÉ-mo."],
+ ["Our software saves time and money.","Nuestro software ahorra tiempo y dinero.","AUR SÓFT-uer SÉIVS TÁIM and MÁ-ni."],
+ ["Do you offer a free trial?","¿Ofrecen prueba gratuita?","DU IU Ó-fer a FRÍ TRÁI-al?"],
+ ["Our clients renew every year.","Nuestros clientes renuevan cada año.","AUR KLÁI-ents ri-NIÚ EV-ri YÍR."],
+ ["We're looking to hire a manager.","Buscamos contratar un gerente.","UIR LÚ-kin tu JÁIR a MÁ-na-yer."],
+ ["Our CEO will join the call.","Nuestro director general se unirá a la llamada.","AUR SÍ-Í-Ó UÍL YÓIN de KÓL."],
+ ["Please review the attached report.","Por favor revise el reporte adjunto.","PLIS ri-VIÚ di a-TÁCHT ri-PÓRT."],
+ ["We are proud of our results.","Estamos orgullosos de nuestros resultados.","UIR PRÁUD av AUR ri-SÁL-tis."],
+ ["The company is looking for partners.","La empresa busca socios.","de KÁM-pa-ni IS LÚ-kin for PÁRT-ners."],
+ ["What is the payment method?","¿Cuál es el método de pago?","UÁT IS de PÉI-ment MÉ-tod?"],
+ ["We accept transfers and checks.","Aceptamos transferencias y cheques.","UI ak-SÉPT trans-FÉR-ens and CHÉKS."],
+ ["Our bank account is in dollars.","Nuestra cuenta bancaria está en dólares.","AUR BÁNK a-KÁUNT IS in DÁ-lars."],
+ ["The invoice includes taxes.","La factura incluye impuestos.","di ÍN-vois in-KLÚ-ds TÁK-sis."],
+ ["We're going to renegotiate the deal.","Vamos a renegociar el trato.","UIR GÓ-in tu ri-ni-GÓ-shi-EIT de DÍL."],
+ ["Your proposal is very interesting.","Su propuesta es muy interesante.","YOR pro-PÓ-sal IS VÉ-ri IN-tres-tin."],
+ ["I think we can reach an agreement.","Creo que podemos llegar a un acuerdo.","AI ZÍNK UI KAN RÍCH an a-GRÍ-ment."],
+ ["We need to finalize the details.","Necesitamos cerrar los detalles.","UI NÍD tu FÁI-na-láiz de DI-TÉILS."],
+ ["This is a win-win situation.","Es una situación en la que todos ganan.","DÍS IS a UÍN-UÍN SÍ-tu-EI-shon."],
+ ["We're expanding our sales team.","Estamos ampliando nuestro equipo de ventas.","UIR ex-PÁN-din AUR SÉILS TÍM."],
+ ["The contract starts next month.","El contrato comienza el próximo mes.","de KÁN-trakt STÁRTS NÉKST MÁNT."],
+ ["Please check the terms and conditions.","Por favor revise los términos y condiciones.","PLIS CHÉK de TÉRMS and kon-DÍ-shons."],
+ ["Let's sign the letter of intent.","Firmemos la carta de intención.","LETS SÁIN de LÉ-ter av in-TÉN-shon."],
+ ["We will pay in installments.","Pagaremos a plazos.","UI UÍL PÉI in in-STÓL-ments."],
+ ["Our profits went down this year.","Nuestras ganancias bajaron este año.","AUR PRÓ-fits UÉNT DÁUN DÍS YÍR."],
+ ["We want to grow sustainably.","Queremos crecer de forma sostenible.","UI UÁNT tu GRÓU sas-TÉI-na-bli."],
+ ["Our company is certified.","Nuestra empresa está certificada.","AUR KÁM-pa-ni IS SÉR-ti-fáid."],
+ ["Thank you for the opportunity.","Gracias por la oportunidad.","ZÁNK IU for di a-por-TIÚ-ni-ti."],
+ ["Let's stay in touch.","Mantengámonos en contacto.","LETS STÉI in TÁCH."],
+ ["We look forward to working with you.","Esperamos trabajar con usted.","UI LÚK FÓR-uerd tu UÖR-kin UÍZ IU."],
+ ["I'll follow up with an email tomorrow.","Le escribiré un correo mañana.","AIL FÓ-lóu ÁP UÍZ an Í-meil tu-MÁ-ro."],
+ ["Our target market is young adults.","Nuestro mercado meta son adultos jóvenes.","AUR TÁR-get MÁR-ket IS YÁNG a-DÁLTS."],
+ ["We do business in many countries.","Hacemos negocios en muchos países.","UI DÚ BÍZ-nes in MÉ-ni KÁN-tris."],
+ ["Please send your résumé and portfolio.","Por favor envíe su currículum y portafolio.","PLIS SÉND YOR RÉ-su-mé and port-FÓ-lio."],
+ ["The quarterly report is due Friday.","El reporte trimestral vence el viernes.","de KUÓR-ter-li ri-PÓRT IS DIÚ FRÁI-dei."],
+ ["We are very satisfied with the service.","Estamos muy satisfechos con el servicio.","UIR VÉ-ri SÁ-tis-fáid UÍZ de SÉR-vis."],
+ ["Could you send a proposal with prices?","¿Podría enviar una propuesta con precios?","KUD IU SÉND a pro-PÓ-sal UÍZ PRÁI-sis?"],
+ ["We'd like to renew the contract.","Quisiéramos renovar el contrato.","UID LÁIK tu ri-NIÚ de KÁN-trakt."],
+ ["Good luck with the new venture!","¡Buena suerte con el nuevo proyecto!","GUD LÁK UÍZ de NIÚ VÉN-chur!"]
+]);
+
+addFrases("tienda", [
+ ["Hi, welcome to our store!","¡Hola, bienvenido a nuestra tienda!","JAI, UÉL-kom tu AUR STÓR!"],
+ ["Are you looking for anything specific?","¿Busca algo en especial?","AR IU LÚ-kin for É-ni-zing spe-SÍ-fik?"],
+ ["I'm just browsing, thanks.","Solo estoy viendo, gracias.","AIM YÁST BRÁU-sin, ZÁNKS."],
+ ["Where are the shoes?","¿Dónde están los zapatos?","UÉR AR de SHÚS?"],
+ ["Do you have this in blue?","¿Tiene esto en azul?","DU IU JAV DÍS in BLÚ?"],
+ ["Do you have a smaller size?","¿Tiene una talla más chica?","DU IU JAV a SMÓ-ler SÁIS?"],
+ ["What size are you?","¿Qué talla usa?","UÁT SÁIS AR IU?"],
+ ["This is too big for me.","Esto me queda muy grande.","DÍS IS TÚ BÍG for MI."],
+ ["It fits perfectly.","Me queda perfecto.","IT FÍTS PÉR-fek-tli."],
+ ["The shirt is too tight.","La camisa me queda muy apretada.","de SHÉRT IS TÚ TÁIT."],
+ ["Can I try this on?","¿Puedo probarme esto?","KAN AI TRÁI DÍS ON?"],
+ ["Where is the fitting room?","¿Dónde está el probador?","UÉR IS de FÍ-tin RÚM?"],
+ ["How much is this jacket?","¿Cuánto cuesta esta chamarra?","JÁU MÁCH IS DÍS YÁ-ket?"],
+ ["Is there a discount on this?","¿Hay descuento en esto?","IS DÉR a DÍS-kaunt on DÍS?"],
+ ["Is this on sale?","¿Esto está en oferta?","IS DÍS on SÉIL?"],
+ ["Do you have a coupon?","¿Tiene algún cupón?","DU IU JAV a KÚ-pon?"],
+ ["The price is on the tag.","El precio está en la etiqueta.","de PRÁIS IS on de TÁG."],
+ ["Can you give me a better price?","¿Me puede dar un mejor precio?","KAN IU GÍV MI a BÉ-ter PRÁIS?"],
+ ["I'll pay in cash.","Voy a pagar en efectivo.","AIL PÉI in KÁSH."],
+ ["Do you accept credit cards?","¿Aceptan tarjetas de crédito?","DU IU ak-SÉPT KRÉ-dit KÁRDS?"],
+ ["Can I pay with my phone?","¿Puedo pagar con mi celular?","KAN AI PÉI UÍZ MAI FÓN?"],
+ ["Could you put this in a bag?","¿Podría ponerlo en una bolsa?","KUD IU PÚT DÍS in a BÁG?"],
+ ["I don't need a bag, thanks.","No necesito bolsa, gracias.","AI DOUNT NÍD a BÁG, ZÁNKS."],
+ ["Could I get a receipt, please?","¿Me da el recibo, por favor?","KUD AI GÉT a ri-SÍT, PLIS?"],
+ ["Can I return this?","¿Puedo devolver esto?","KAN AI ri-TÉRN DÍS?"],
+ ["I want to exchange it for a different color.","Quiero cambiarlo por otro color.","AI UÁNT tu eks-CHÉINDY it for a DÍ-fe-rent KÁ-ler."],
+ ["Do you have a return policy?","¿Tienen política de devoluciones?","DU IU JAV a ri-TÉRN PÁ-li-si?"],
+ ["I'm looking for a gift for my mom.","Busco un regalo para mi mamá.","AIM LÚ-kin for a GÍFT for MAI MÁM."],
+ ["Do you gift wrap?","¿Hacen envoltura para regalo?","DU IU GÍFT RÁP?"],
+ ["Where do I find the batteries?","¿Dónde encuentro las pilas?","UÉR DU AI FÁIND de BÁ-te-ris?"],
+ ["Do you have this in stock?","¿Tienen esto en existencia?","DU IU JAV DÍS in STÓK?"],
+ ["When will it be back in stock?","¿Cuándo volverá a estar disponible?","UÉN UÍL IT BI BÁK in STÓK?"],
+ ["Can you check the stock for me?","¿Puede revisar el inventario por mí?","KAN IU CHÉK de STÓK for MI?"],
+ ["The store closes at nine tonight.","La tienda cierra a las nueve esta noche.","de STÓR KLÓU-ses at NÁIN tu-NÁIT."],
+ ["Do you open on Sundays?","¿Abren los domingos?","DU IU Ó-pen on SÁN-dei?"],
+ ["Where is the cashier?","¿Dónde está la caja?","UÉR IS de ka-SHÍR?"],
+ ["Is there a line at the register?","¿Hay fila en la caja?","IS DÉR a LÁIN at de RÉ-yis-ter?"],
+ ["I'm next, thank you.","Sigo yo, gracias.","AIM NÉKST, ZÁNK IU."],
+ ["Do you have a loyalty card?","¿Tiene tarjeta de cliente frecuente?","DU IU JAV a LÓI-al-ti KARD?"],
+ ["Could you wrap it up, please?","¿Podría envolverlo, por favor?","KUD IU RÁP it ÁP, PLIS?"],
+ ["This shirt comes in three colors.","Esta camisa viene en tres colores.","DÍS SHÉRT KÁMS in TRÍ KÁ-lers."],
+ ["Do you have a larger size?","¿Tiene una talla más grande?","DU IU JAV a LÁR-yer SÁIS?"],
+ ["These jeans are too long.","Estos pantalones de mezclilla son muy largos.","DÍS YÍNS AR TÚ LÓNG."],
+ ["I need new running shoes.","Necesito tenis nuevos para correr.","AI NÍD NIÚ RÁ-nin SHÚS."],
+ ["What material is this made of?","¿De qué material está hecho esto?","UÁT ma-TÍ-ri-al IS DÍS MÉID AV?"],
+ ["Is it cotton or polyester?","¿Es de algodón o poliéster?","IS IT KÁ-ton or PÓ-li-es-ter?"],
+ ["Is it machine washable?","¿Se puede lavar en lavadora?","IS IT ma-SHÍN UÁ-sha-bol?"],
+ ["Do you have a warranty?","¿Tiene garantía?","DU IU JAV a UÁ-ran-ti?"],
+ ["The screen is broken.","La pantalla está rota.","de SKRÍN IS BRÓ-ken."],
+ ["I'd like to buy a phone charger.","Quisiera comprar un cargador de celular.","AID LÁIK tu BÁI a FÓN CHÁR-yer."],
+ ["Do you sell phone cases?","¿Venden fundas para celular?","DU IU SÉL FÓN KÉI-sis?"],
+ ["How much is the shipping?","¿Cuánto cuesta el envío?","JÁU MÁCH IS de SHÍP-ing?"],
+ ["Can you deliver it to my house?","¿Pueden entregarlo en mi casa?","KAN IU di-LÍ-ver it tu MAI JÁUS?"],
+ ["I'd like to order it online.","Quisiera pedirlo en línea.","AID LÁIK tu Ó-der it ÓN-lain."],
+ ["When will it arrive?","¿Cuándo llegará?","UÉN UÍL IT a-RÁIV?"],
+ ["The package is damaged.","El paquete llegó dañado.","de PÁ-kids IS DÁ-mid-yd."],
+ ["Can I get a refund?","¿Me pueden reembolsar?","KAN AI GÉT a RÍ-fand?"],
+ ["I'd like to speak to the manager.","Quisiera hablar con el gerente.","AID LÁIK tu SPÍK tu de MÁ-na-yer."],
+ ["Do you have a fitting room for kids?","¿Tienen probador para niños?","DU IU JAV a FÍ-tin RÚM for KÍDS?"],
+ ["Is this a limited edition?","¿Es una edición limitada?","IS DÍS a LÍ-mi-ted i-DÍ-shon?"],
+ ["Do you have it in a different style?","¿Lo tiene en otro estilo?","DU IU JAV it in a DÍ-fe-rent STÁIL?"],
+ ["I'm looking for a black dress.","Busco un vestido negro.","AIM LÚ-kin for a BLÁK DRÉS."],
+ ["This dress is beautiful.","Este vestido es hermoso.","DÍS DRÉS IS BIÚ-ti-ful."],
+ ["What do you think of this color?","¿Qué opina de este color?","UÁT DU IU ZÍNK av DÍS KÁ-ler?"],
+ ["The price is too high for me.","El precio es muy alto para mí.","de PRÁIS IS TÚ JÁI for MI."],
+ ["Is there a cheaper option?","¿Hay una opción más barata?","IS DÉR a CHÍ-per ÁP-shon?"],
+ ["I'm on a budget today.","Hoy tengo presupuesto limitado.","AIM ON a BÁ-yet tu-DÉI."],
+ ["Do you have a membership program?","¿Tienen programa de membresía?","DU IU JAV a MÉM-ber-ship PRÓ-gram?"],
+ ["Can I use this coupon online?","¿Puedo usar este cupón en línea?","KAN AI IÚS DÍS KÚ-pon ÓN-lain?"],
+ ["The fitting room is occupied.","El probador está ocupado.","de FÍ-tin RÚM IS Á-kiu-paid."],
+ ["Please keep the receipt.","Por favor guarde el recibo.","PLIS KÍP de ri-SÍT."],
+ ["Do you have a bigger basket?","¿Tiene una canasta más grande?","DU IU JAV a BÍ-ger BÁS-ket?"],
+ ["I'm buying a gift card.","Estoy comprando una tarjeta de regalo.","AIM BÁI-in a GÍFT KARD."],
+ ["Could you check the price for me?","¿Podría verificar el precio por mí?","KUD IU CHÉK de PRÁIS for MI?"],
+ ["The sale ends on Sunday.","La rebaja termina el domingo.","de SÉIL ÉNDS on SÁN-dei."],
+ ["Everything is fifty percent off.","Todo tiene cincuenta por ciento de descuento.","ÉV-ri-zing IS FÍF-ti per-SÉNT OF."],
+ ["Can I try a sample?","¿Puedo probar una muestra?","KAN AI TRÁI a SÁM-pol?"],
+ ["I'll come back later.","Regreso después.","AIL KÁM BÁK LÉI-ter."],
+ ["Do you have a size guide?","¿Tienen una guía de tallas?","DU IU JAV a SÁIS GÁID?"],
+ ["The sweater is made of wool.","El suéter está hecho de lana.","de SUÉ-ter IS MÉID av UÚL."],
+ ["I need a gift receipt, please.","Necesito un recibo de regalo, por favor.","AI NÍD a GÍFT ri-SÍT, PLIS."],
+ ["Is this item final sale?","¿Este artículo es venta final?","IS DÍS Á-ti-kol FÁI-nal SÉIL?"],
+ ["Can I see that one in the window?","¿Puedo ver ese de la vitrina?","KAN AI SÍ DÁT UÁN in de UÍN-dou?"],
+ ["How do I use this product?","¿Cómo uso este producto?","JÁU DU AI IÚS DÍS PRÁ-dakt?"],
+ ["Do you have a recipe book?","¿Tienen un libro de recetas?","DU IU JAV a RÉ-si-pi BÚK?"],
+ ["I'd like a different flavor.","Quisiera un sabor diferente.","AID LÁIK a DÍ-fe-rent FLÉI-ver."],
+ ["Is this suitable for children?","¿Esto es apto para niños?","IS DÍS SÚ-ta-bol for CHÍL-dren?"],
+ ["The toy is for ages three and up.","El juguete es para mayores de tres años.","de TÓI IS for ÉI-yis TRÍ and ÁP."],
+ ["Could you show me that other bag?","¿Me muestra esa otra bolsa?","KUD IU SHÓU MI DÁT ÁDER BÁG?"],
+ ["I'm getting a few things today.","Hoy compro varias cosas.","AIM GÉ-tin a FIÚ ZÍNGS tu-DÉI."],
+ ["Thank you, I'll be right back.","Gracias, regreso enseguida.","ZÁNK IU, AIL BI RÁIT BÁK."],
+ ["Have a nice day!","¡Que tenga un buen día!","JÁV a NÁIS DÉI!"],
+ ["Do you have any more of these?","¿Tiene más de estos?","DU IU JAV ÉNI MÓR av DÍS?"],
+ ["This one is on clearance.","Este está en liquidación.","DÍS UÁN IS on KLÍ-rans."],
+ ["I'd like to buy this and that.","Quisiera comprar esto y aquello.","AID LÁIK tu BÁI DÍS and DÁT."]
+]);
+
+addFrases("banco", [
+ ["Good morning, how can I help you?","Buenos días, ¿en qué le puedo ayudar?","GUD MÓR-ning, JÁU KAN AI JÉLP IU?"],
+ ["I'd like to make a deposit.","Quisiera hacer un depósito.","AID LÁIK tu MÉIK a di-PÁ-sit."],
+ ["I want to check my balance.","Quiero revisar mi saldo.","AI UÁNT tu CHÉK MAI BÁ-lans."],
+ ["Can I withdraw two thousand pesos?","¿Puedo retirar dos mil pesos?","KAN AI uiz-DRÓ TÚ THÁU-sand PÉ-sos?"],
+ ["I need to open a checking account.","Necesito abrir una cuenta de cheques.","AI NÍD tu Ó-pen a CHÉ-king a-KÁUNT."],
+ ["Do you have savings accounts?","¿Tienen cuentas de ahorro?","DU IU JAV SÉI-vings a-KÁUNTS?"],
+ ["What are the fees for this account?","¿Cuáles son las comisiones de esta cuenta?","UÁT AR de FÍS for DÍS a-KÁUNT?"],
+ ["Is there a minimum balance?","¿Hay un saldo mínimo?","IS DÉR a MÍ-ni-mum BÁ-lans?"],
+ ["I'd like to transfer money to my sister.","Quiero transferir dinero a mi hermana.","AID LÁIK tu trans-FÉR MÁ-ni tu MAI SÍS-ter."],
+ ["How long does a transfer take?","¿Cuánto tarda una transferencia?","JÁU LONG DÁS a trans-FÉR TÉIK?"],
+ ["I'd like to pay this bill.","Quisiera pagar este recibo.","AID LÁIK tu PÉI DÍS BÍL."],
+ ["Can I set up automatic payments?","¿Puedo programar pagos automáticos?","KAN AI SÉT ÁP ÓT-o-MÁ-tik PÉI-ments?"],
+ ["I'd like to cancel the card.","Quisiera cancelar la tarjeta.","AID LÁIK tu KÁN-sel de KARD."],
+ ["My card was stolen.","Me robaron la tarjeta.","MAI KARD UÁZ STÓ-len."],
+ ["I think there's a mistake on my statement.","Creo que hay un error en mi estado de cuenta.","AI ZÍNK DÉRS a mis-TÉIK on MAI STÉIT-ment."],
+ ["Can you explain this charge?","¿Puede explicarme este cargo?","KAN IU ex-PLÉIN DÍS CHÁRDY?"],
+ ["I forgot my PIN.","Olvidé mi NIP.","AI for-GÓT MAI PÍN."],
+ ["I need to reset my password.","Necesito restablecer mi contraseña.","AI NÍD tu ri-SÉT MAI PÁS-uord."],
+ ["Is my account blocked?","¿Mi cuenta está bloqueada?","IS MAI a-KÁUNT BLÁKT?"],
+ ["How do I activate my card?","¿Cómo activo mi tarjeta?","JÁU DU AI ÁC-ti-veit MAI KARD?"],
+ ["Can I get a new debit card?","¿Puedo obtener una tarjeta de débito nueva?","KAN AI GÉT a NIÚ DÉ-bit KARD?"],
+ ["I'd like a loan for a car.","Quisiera un préstamo para un coche.","AID LÁIK a LÓN for a KÁR."],
+ ["What is the interest rate?","¿Cuál es la tasa de interés?","UÁT IS de ÍN-trest RÉIT?"],
+ ["How many monthly payments are there?","¿Cuántos pagos mensuales hay?","JÁU MÉ-ni MÁN-zli PÉI-ments AR DÉR?"],
+ ["Do I need a credit history?","¿Necesito historial crediticio?","DU AI NÍD a KRÉ-dit JÍS-to-ri?"],
+ ["What documents do I need?","¿Qué documentos necesito?","UÁT DÁ-kiu-ments DU AI NÍD?"],
+ ["I have my ID and proof of address.","Traigo mi identificación y comprobante de domicilio.","AI JAV MAI ÁI-DÍ and PRÚF av a-DRÉS."],
+ ["Can I open an account online?","¿Puedo abrir una cuenta en línea?","KAN AI Ó-pen an a-KÁUNT ÓN-lain?"],
+ ["I'd like to deposit a check.","Quisiera depositar un cheque.","AID LÁIK tu di-PÁ-sit a CHÉK."],
+ ["The check was returned.","El cheque fue devuelto.","de CHÉK UÁZ ri-TÉRND."],
+ ["How much is the monthly fee?","¿Cuánto es la comisión mensual?","JÁU MÁCH IS de MÁN-zli FÍ."],
+ ["Can I get a bank statement?","¿Me puede dar un estado de cuenta?","KAN AI GÉT a BÁNK STÉIT-ment?"],
+ ["I need a copy of my statement.","Necesito una copia de mi estado de cuenta.","AI NÍD a KÁ-pi av MAI STÉIT-ment."],
+ ["Is my money insured?","¿Mi dinero está asegurado?","IS MAI MÁ-ni IN-shurd?"],
+ ["What's the exchange rate today?","¿Cuál es el tipo de cambio hoy?","UÁTS de eks-CHÉINDY RÉIT tu-DÉI?"],
+ ["I want to buy dollars.","Quiero comprar dólares.","AI UÁNT tu BÁI DÁ-lars."],
+ ["Can I make an international transfer?","¿Puedo hacer una transferencia internacional?","KAN AI MÉIK an in-ter-NÁ-shonal trans-FÉR?"],
+ ["Do you have a mobile app?","¿Tienen aplicación para celular?","DU IU JAV a MÓ-bol ÁP?"],
+ ["I can't log in to my account.","No puedo entrar a mi cuenta.","AI KANT LÓG IN tu MAI a-KÁUNT."],
+ ["The ATM ate my card.","El cajero se tragó mi tarjeta.","di EI-TI-EM ÉIT MAI KARD."],
+ ["I need to speak with an advisor.","Necesito hablar con un asesor.","AI NÍD tu SPÍK UÍZ an ad-VÁI-zer."],
+ ["What time do you close?","¿A qué hora cierran?","UÁT TÁIM DU IU KLÓUZ?"],
+ ["Can I make an appointment?","¿Puedo hacer una cita?","KAN AI MÉIK an a-POINT-ment?"],
+ ["I'd like to increase my credit limit.","Quisiera aumentar mi límite de crédito.","AID LÁIK tu in-KRÍS MAI KRÉ-dit LÍ-mit."],
+ ["Is there a fee for late payments?","¿Hay un cargo por pagos atrasados?","IS DÉR a FÍ for LÉIT PÉI-ments?"],
+ ["I want to pay off my loan early.","Quiero pagar mi préstamo antes.","AI UÁNT tu PÉI OF MAI LÓN ÉR-li."],
+ ["How do I apply for a credit card?","¿Cómo solicito una tarjeta de crédito?","JÁU DU AI a-PLÁI for a KRÉ-dit KARD?"],
+ ["Do you offer investment accounts?","¿Ofrecen cuentas de inversión?","DU IU Ó-fer in-VÉST-ment a-KÁUNTS?"],
+ ["I want to save for a house.","Quiero ahorrar para una casa.","AI UÁNT tu SÉIV for a JÁUS."],
+ ["How much can I save each month?","¿Cuánto puedo ahorrar cada mes?","JÁU MÁCH KAN AI SÉIV ÍCH MÁNT?"],
+ ["The bank is closed on Sunday.","El banco está cerrado el domingo.","de BÁNK IS KLÓUZD on SÁN-dei."],
+ ["Please take a number.","Por favor tome un número.","PLIS TÉIK a NÁM-ber."],
+ ["I'm next in line.","Soy el siguiente en la fila.","AIM NÉKST in LÁIN."],
+ ["Can I speak to a teller?","¿Puedo hablar con un cajero?","KAN AI SPÍK tu a TÉ-ler?"],
+ ["I'd like to change my address.","Quisiera cambiar mi dirección.","AID LÁIK tu CHÉINDY MAI a-DRÉS."],
+ ["I got a new phone number.","Tengo un número de celular nuevo.","AI GÓT a NIÚ FÓN NÁM-ber."],
+ ["Please sign on the dotted line.","Firme en la línea punteada, por favor.","PLIS SÁIN on de DÓ-ted LÁIN."],
+ ["The account is in my name.","La cuenta está a mi nombre.","di a-KÁUNT IS in MAI NÉIM."],
+ ["Do you have an account for a company?","¿Tienen una cuenta para empresas?","DU IU JAV an a-KÁUNT for a KÁM-pa-ni?"],
+ ["I'd like a safe deposit box.","Quisiera una caja de seguridad.","AID LÁIK a SÉIF di-PÁ-sit BÁKS."],
+ ["Is there a limit on withdrawals?","¿Hay límite de retiros?","IS DÉR a LÍ-mit on uiz-DRÓ-als?"],
+ ["I need cash for the weekend.","Necesito efectivo para el fin de semana.","AI NÍD KÁSH for de UÍK-end."],
+ ["What is the daily limit?","¿Cuál es el límite diario?","UÁT IS de DÉI-li LÍ-mit?"],
+ ["I'd like to pay with a QR code.","Quisiera pagar con código QR.","AID LÁIK tu PÉI UÍZ a KIÚ-AR KÓUD."],
+ ["I'm locked out of my account.","Me bloquearon la cuenta.","AIM LÁKT AUT av MAI a-KÁUNT."],
+ ["Can you unlock my card?","¿Puede desbloquear mi tarjeta?","KAN IU on-LÓK MAI KARD?"],
+ ["Please verify your identity.","Por favor verifique su identidad.","PLIS VÉ-ri-fai YOR ai-DÉN-ti-ti."],
+ ["I'm calling about a fraud alert.","Llamo por una alerta de fraude.","AIM KÓ-lin a-BÁUT a FRÓD a-LÉRT."],
+ ["I didn't make that purchase.","Yo no hice esa compra.","AI DÍ-dent MÉIK DÁT PÉR-chas."],
+ ["The transaction was declined.","La transacción fue rechazada.","de trans-ÁK-shon UÁZ di-KLÁIND."],
+ ["How long does the verification take?","¿Cuánto tarda la verificación?","JÁU LONG DÁS de ve-ri-fi-KÉI-shon TÉIK?"],
+ ["I'd like to open a joint account.","Quisiera abrir una cuenta conjunta.","AID LÁIK tu Ó-pen a YÓINT a-KÁUNT."],
+ ["Do I earn interest on this account?","¿Esta cuenta genera intereses?","DU AI ÉRN ÍN-trest on DÍS a-KÁUNT?"],
+ ["What is the annual percentage rate?","¿Cuál es la tasa anual?","UÁT IS de ÁN-iu-al per-SÉN-teich REIT?"],
+ ["I'd like a loan with a lower rate.","Quisiera un préstamo con tasa más baja.","AID LÁIK a LÓN UÍZ a LÓ-er REIT."],
+ ["Can I pay the loan in advance?","¿Puedo pagar el préstamo por adelantado?","KAN AI PÉI de LÓN in ad-VÁNS?"],
+ ["The payment is due on the fifteenth.","El pago vence el día quince.","de PÉI-ment IS DIÚ on de FÍF-tín."],
+ ["Please keep your receipt for the deposit.","Guarde su comprobante del depósito.","PLIS KÍP YOR ri-SÍT for de di-PÁ-sit."],
+ ["What is the balance of my account?","¿Cuál es el saldo de mi cuenta?","UÁT IS de BÁ-lans av MAI a-KÁUNT?"],
+ ["I want to close my account.","Quiero cerrar mi cuenta.","AI UÁNT tu KLÓUS MAI a-KÁUNT."],
+ ["Is there a fee to close the account?","¿Hay un cargo por cerrar la cuenta?","IS DÉR a FÍ tu KLÓUS de a-KÁUNT?"],
+ ["I'd like to send money abroad.","Quisiera enviar dinero al extranjero.","AID LÁIK tu SÉND MÁ-ni a-BRÓD."],
+ ["Do you accept foreign currency?","¿Aceptan moneda extranjera?","DU IU ak-SÉPT FÓ-ren KÉ-ren-si?"],
+ ["I need a certified check.","Necesito un cheque certificado.","AI NÍD a SÉR-ti-fáid CHÉK."],
+ ["Can you print a receipt?","¿Puede imprimir un comprobante?","KAN IU PRÍNT a ri-SÍT?"],
+ ["Thank you for your patience.","Gracias por su paciencia.","ZÁNK IU for YOR PÉI-shens."],
+ ["The line is very long today.","La fila está muy larga hoy.","de LÁIN IS VÉ-ri LÓNG tu-DÉI."],
+ ["Could you call me back later?","¿Podría llamarme más tarde?","KUD IU KÓL MI BÁK LÉI-ter?"],
+ ["Have a good day, see you soon.","Que tenga buen día, hasta pronto.","JÁV a GUD DÉI, SÍ IU SÚN."],
+ ["Is my savings account earning interest?","¿Mi cuenta de ahorro genera intereses?","IS MAI SÉI-vings a-KÁUNT ÉR-nin ÍN-trest?"],
+ ["I'd like to see my transaction history.","Quisiera ver mi historial de transacciones.","AID LÁIK tu SÍ MAI trans-ÁK-shon JÍS-to-ri."],
+ ["Can I get a printed statement?","¿Me puede dar un estado de cuenta impreso?","KAN AI GÉT a PRÍN-ted STÉIT-ment?"],
+ ["The card will arrive in five days.","La tarjeta llegará en cinco días.","de KARD UÍL a-RÁIV in FÁIV DÉIS."],
+ ["I'd like to add my wife to the account.","Quisiera agregar a mi esposa a la cuenta.","AID LÁIK tu ÁD MAI UÁIF tu de a-KÁUNT."],
+ ["I hope this helps. Have a nice day!","Espero que esto le ayude. ¡Que tenga buen día!","AI JÓUP DÍS JÉLPS. JÁV a NÁIS DÉI!"]
+]);
+
+/* ---- js/data/reglas.js ---- */
+/* Reglas de gramática, de lo básico a lo avanzado.
+   Campos: nivel · titulo · que (qué es) · porque (por qué funciona así) · formula ·
+           ej: [[inglés, español, pronunciación MX], ...] · q: [pregunta, [opciones], índice correcto] */
+const REGLAS = [
+ {nivel:"Básico", titulo:"Orden básico de la oración",
+  que:"En inglés la oración sigue el orden sujeto + verbo + complemento. Cambiar el orden casi siempre cambia el sentido.",
+  porque:"El inglés casi no usa terminaciones para indicar quién hace la acción; el lugar de cada palabra lo dice.",
+  formula:"Sujeto + verbo + complemento",
+  ej:[["She reads books.","Ella lee libros.","SHI RÍDS BÚKS."],["My brother drives a truck.","Mi hermano maneja un camión.","MAI BRÁ-der DRÁIVS a TRÁK."]],
+  q:["¿Cuál es el orden correcto?",["Reads she books.","She reads books.","Books reads she."],1]},
+
+ {nivel:"Básico", titulo:"Verbo to be en presente (am, is, are)",
+  que:"Be cambia según el sujeto: I am; you, we, they are; he, she, it is. Sirve para identidad, estado y lugar.",
+  porque:"Es el verbo más irregular del inglés, por eso conviene aprender sus tres formas juntas.",
+  formula:"Sujeto + am/is/are + complemento · Negativa: + not · Pregunta: invertir sujeto y verbo",
+  ej:[["I am a teacher.","Soy maestra.","AI AM a TÍ-cher."],["They are at home.","Ellos están en casa.","ZÉI AR at JÓM."]],
+  q:["¿Qué forma va con 'they'?",["am","is","are"],2]},
+
+ {nivel:"Básico", titulo:"Pronombres personales: sujeto y objeto",
+  que:"El sujeto (I, you, he, she, it, we, they) hace la acción. El objeto (me, you, him, her, it, us, them) la recibe.",
+  porque:"El inglés no cambia el pronombre según el género del objeto; la posición en la oración dice si es sujeto u objeto.",
+  formula:"Sujeto antes del verbo · Objeto después del verbo",
+  ej:[["She loves him.","Ella lo quiere.","SHI LÁVS JIM."],["They called us.","Ellos nos llamaron.","ZÉI KÓLD AS."]],
+  q:["¿Cómo se dice 'a mí' como objeto?",["I","me","my"],1]},
+
+ {nivel:"Básico", titulo:"Artículos: a, an y the",
+  que:"A/an se usan con un sustantivo contable en singular que no es específico; an va antes de sonido vocal (an apple). The se usa cuando el sustantivo es específico o único.",
+  porque:"El inglés marca si hablas de algo cualquiera (a) o de algo que ambos conocen (the).",
+  formula:"a + consonante · an + vocal · the + sustantivo específico",
+  ej:[["I need a pen.","Necesito una pluma.","AI NÍD a PÉN."],["The sun is hot today.","El sol está caliente hoy.","de SÁN IS JÁT tu-DÉI."]],
+  q:["Completa: ___ apple",["A","An","The"],1]},
+
+ {nivel:"Básico", titulo:"Plurales regulares e irregulares",
+  que:"Casi siempre se agrega -s (cat → cats). Con -s, -sh, -ch, -x o -z se agrega -es (box → boxes). Consonante + y cambia a -ies (baby → babies). Hay plurales irregulares (child → children).",
+  porque:"El plural se oye al final de la palabra, por eso la terminación cambia de sonido según la letra final.",
+  formula:"Sustantivo + -s / -es / -ies · irregulares se memorizan",
+  ej:[["Two cats and three boxes.","Dos gatos y tres cajas.","TÚ KÁTS and TRÍ BÁKS-es."],["The children play outside.","Los niños juegan afuera.","de CHÍL-dren PLÉI AÁT-sáid."]],
+  q:["¿Plural de 'child'?",["childs","children","childes"],1]},
+
+ {nivel:"Básico", titulo:"Posesivos: adjetivos y pronombres",
+  que:"Los adjetivos posesivos (my, your, his, her, its, our, their) van antes del sustantivo y no cambian según lo poseído. Los pronombres posesivos (mine, yours, his...) reemplazan al sustantivo.",
+  porque:"En español el posesivo concuerda con lo que se posee (su, sus); en inglés concuerda solo con quien lo posee.",
+  formula:"my book · the book is mine",
+  ej:[["This is my house.","Esta es mi casa.","DÍS IS MAI JÁUS."],["That bag is yours.","Esa bolsa es tuya.","DÁT BÁG IS YORS."]],
+  q:["¿Cómo se dice 'tuyo' como pronombre?",["your","yours","you"],1]},
+
+ {nivel:"Básico", titulo:"Have y has para posesión",
+  que:"Have se usa con I, you, we y they; has con he, she e it. Expresa posesión o relación.",
+  porque:"Igual que be, have cambia en tercera persona singular; la -s de has marca a él, ella o ello.",
+  formula:"I/you/we/they have · he/she/it has",
+  ej:[["I have two sisters.","Tengo dos hermanas.","AI JAV TÚ SÍS-ters."],["She has a red car.","Ella tiene un coche rojo.","SHI JAS a RÉD KÁR."]],
+  q:["Completa: She ___ a dog.",["have","has","had"],1]},
+
+ {nivel:"Básico", titulo:"Presente simple y la -s de la tercera persona",
+  que:"Se usa para hábitos, rutinas y hechos generales. En he, she e it se agrega -s: he works, she studies.",
+  porque:"El presente simple habla de lo que pasa siempre o con regularidad, no de lo que pasa ahora.",
+  formula:"Sujeto + verbo (+ s con he/she/it)",
+  ej:[["I drink coffee every morning.","Tomo café todas las mañanas.","AI DRINK CÓ-fi EV-ri MÓR-ning."],["He works in an office.","Él trabaja en una oficina.","JI UÖRKS in an Á-fis."]],
+  q:["¿Cuál es correcta para 'ella trabaja'?",["She work","She works","She working"],1]},
+
+ {nivel:"Básico", titulo:"Negativas y preguntas con do / does",
+  que:"En presente simple, don't o doesn't niegan, y do/does al inicio hace la pregunta. El verbo principal vuelve a su forma base.",
+  porque:"Do lleva la persona y el tiempo; así el verbo principal no cambia.",
+  formula:"I/you/we/they don't + base · he/she/it doesn't + base · Do/Does + sujeto + base?",
+  ej:[["She doesn't like rain.","A ella no le gusta la lluvia.","SHI DÁ-sent LÁIK RÉIN."],["Do you speak English?","¿Hablas inglés?","DU IU SPÍK IN-glish?"]],
+  q:["Completa: He ___ like coffee.",["don't","doesn't","isn't"],1]},
+
+ {nivel:"Básico", titulo:"There is y there are (hay)",
+  que:"Sirve para decir que algo existe. There is va con singular y there are con plural.",
+  porque:"El inglés necesita un sujeto siempre; 'there' ocupa ese lugar cuando no hay un sujeto claro.",
+  formula:"There is + singular · There are + plural",
+  ej:[["There is a book on the table.","Hay un libro en la mesa.","DÉR IS a BÚK on de TÉI-bol."],["There are two chairs.","Hay dos sillas.","DÉR AR TÚ CHÉRS."]],
+  q:["¿Cómo se dice 'hay tres perros'?",["There is three dogs","There are three dogs","There have three dogs"],1]},
+
+ {nivel:"Básico", titulo:"Demostrativos: this, that, these, those",
+  que:"This y these son para lo cercano; that y those para lo lejano. This y that son singular; these y those son plural.",
+  porque:"Combinan distancia y número, algo que el español también hace con esto, eso y aquello.",
+  formula:"this/that + singular · these/those + plural",
+  ej:[["This pen is new.","Esta pluma es nueva.","DÍS PÉN IS NIÚ."],["Those shoes are expensive.","Esos zapatos son caros.","DÓS SHÚS AR IKS-PÉN-sivs."]],
+  q:["Algo cercano y en plural:",["that","this","these"],2]},
+
+ {nivel:"Básico", titulo:"Adjetivos: posición y orden",
+  que:"El adjetivo va antes del sustantivo (a red car) y no cambia por plural ni por género. Si hay varios, el orden habitual es: opinión, tamaño, color, origen, material y sustantivo.",
+  porque:"El adjetivo no concuerda con el sustantivo; así la gramática es más simple, pero el orden debe ser el correcto.",
+  formula:"artículo + opinión + tamaño + color + sustantivo",
+  ej:[["She has a beautiful blue dress.","Ella tiene un vestido azul precioso.","SHI JAS a BIÚ-ti-ful BLÚ DRÉS."],["They have big red cars.","Ellos tienen coches rojos grandes.","ZÉI JAV BÍG RÉD KÁRS."]],
+  q:["¿Dónde va el adjetivo?",["Después del sustantivo","Antes del sustantivo","Al final de la oración"],1]},
+
+ {nivel:"Básico", titulo:"Preguntas con palabras interrogativas",
+  que:"Empiezan con what, where, when, who, why, how, which o whose. Después va el auxiliar (do, does, be) y el sujeto.",
+  porque:"La palabra interrogativa pide la información que buscas; el auxiliar hace la pregunta.",
+  formula:"Palabra-wh + auxiliar + sujeto + verbo?",
+  ej:[["Where do you live?","¿Dónde vives?","UÉR DU IU LÍV?"],["What time is it?","¿Qué hora es?","UÁT TÁIM IS IT?"]],
+  q:["¿Qué palabra pregunta 'cuándo'?",["Where","When","Why"],1]},
+
+ {nivel:"Básico", titulo:"Some, any, much, many",
+  que:"Some va en afirmativas; any en negativas y preguntas. Much va con incontables (much water) y many con contables (many books).",
+  porque:"Some suena a 'algunos' en afirmativa; any aparece cuando la cantidad es incierta o nula.",
+  formula:"some/any + sustantivo · much/many + sustantivo",
+  ej:[["I have some money.","Tengo algo de dinero.","AI JAV SÁM MÁ-ni."],["Do you have any questions?","¿Tienes alguna pregunta?","DU IU JAV ÉNI KUÉS-chons?"]],
+  q:["Completa: I don't have ___ time.",["some","any","many"],1]},
+
+ {nivel:"Básico", titulo:"Preposiciones de tiempo: in, on, at",
+  que:"In para meses, años y partes del día (in May, in the morning). On para días y fechas (on Monday). At para horas exactas (at 5 o'clock).",
+  porque:"Cada preposición marca un tamaño de tiempo: un periodo amplio, un día o un punto exacto.",
+  formula:"in + periodo · on + día · at + hora",
+  ej:[["We travel in July.","Viajamos en julio.","UI TRÁ-vel in yu-LÁI."],["The class is on Monday at 9.","La clase es el lunes a las 9.","de KLÁS IS on MÁN-dei at NÁIN."]],
+  q:["Completa: The meeting is ___ 8 o'clock.",["in","on","at"],2]},
+
+ {nivel:"Intermedio", titulo:"Presente continuo (be + -ing)",
+  que:"Be + verbo con -ing expresa una acción que pasa ahora o alrededor del momento que hablas.",
+  porque:"Muestra que la acción está en curso y no es un hábito permanente.",
+  formula:"am/is/are + base-ing",
+  ej:[["I am reading now.","Estoy leyendo ahora.","AI AM RÍ-din NÁU."],["She is cooking dinner.","Ella está cocinando la cena.","SHI IS KÚ-kin DÍ-ner."]],
+  q:["Completa: They ___ watching TV now.",["are","is","do"],0]},
+
+ {nivel:"Intermedio", titulo:"Presente simple frente a presente continuo",
+  que:"El simple habla de hábitos (I work every day). El continuo habla de lo que pasa en este momento (I'm working now).",
+  porque:"El aspecto cambia el sentido: el simple es regular; el continuo es temporal.",
+  formula:"Simple = siempre / con frecuencia · Continuo = ahora",
+  ej:[["He plays soccer on Sundays.","Él juega fútbol los domingos.","JI PLÉIS SÓ-ker on SÁN-deis."],["He is playing soccer right now.","Él está jugando fútbol ahora.","JI IS PLÉI-in SÓ-ker RÁIT NÁU."]],
+  q:["'Ellos estudian cada día' se dice:",["They are studying every day.","They study every day.","They studied every day."],1]},
+
+ {nivel:"Intermedio", titulo:"Pasado de be: was y were",
+  que:"I, he, she e it usan was; you, we y they usan were. Sirve para estados y lugares en el pasado.",
+  porque:"Be en pasado tiene dos formas, igual que en presente: depende del sujeto.",
+  formula:"was / were + complemento",
+  ej:[["I was tired last night.","Estaba cansada anoche.","AI UÓS TAIRD LÁST NÁIT."],["They were at the party.","Ellos estuvieron en la fiesta.","ZÉI UÉR at de PÁR-ti."]],
+  q:["Completa: You ___ late yesterday.",["was","were","are"],1]},
+
+ {nivel:"Intermedio", titulo:"Pasado simple regular: -ed y sus tres sonidos",
+  que:"Se agrega -ed (walk → walked). Si la base termina en -e: solo -d (like → liked). Consonante + y: -ied (study → studied). Se pronuncia -t (walked), -d (played) o -id (wanted).",
+  porque:"La terminación cambia de sonido según la letra final de la base; la pronunciación depende del sonido, no de la escritura.",
+  formula:"base + -ed · con las reglas de ortografía y de sonido",
+  ej:[["We walked to school.","Caminamos a la escuela.","UI UÓKT tu SKÚL."],["She wanted a new bag.","Ella quería una bolsa nueva.","SHI UÁN-tid a NIÚ BÁG."]],
+  q:["¿Cómo se pronuncia -ed en 'played'?",["-t","-d","-id"],1]},
+
+ {nivel:"Intermedio", titulo:"Pasado simple irregular",
+  que:"Muchos verbos cambian por completo: go → went, see → saw, have → had, take → took. Hay que memorizarlos en grupos.",
+  porque:"Son verbos muy antiguos y muy usados; sus formas se conservaron desde hace siglos.",
+  formula:"base → pasado (cambio propio)",
+  ej:[["I went to the market.","Fui al mercado.","AI UÉNT tu de MÁR-ket."],["We saw a movie last night.","Vimos una película anoche.","UI SÓ a MÚ-vi LÁST NÁIT."]],
+  q:["Pasado de 'take':",["taked","took","taken"],1]},
+
+ {nivel:"Intermedio", titulo:"Negativas y preguntas en pasado simple",
+  que:"Para negar: didn't + base (didn't go). Para preguntar: Did + sujeto + base (did you go?). El verbo vuelve a su forma base.",
+  porque:"Did lleva el tiempo; así el verbo principal no se repite en pasado.",
+  formula:"didn't + base · Did + sujeto + base?",
+  ej:[["I didn't see the news.","No vi las noticias.","AI DÍ-dent SÍ de NIÚS."],["Did they arrive on time?","¿Llegaron a tiempo?","DID ZÉI a-RÁIV on TÁIM?"]],
+  q:["Completa: She ___ go to school yesterday.",["didn't","doesn't","wasn't"],0]},
+
+ {nivel:"Intermedio", titulo:"Futuro con will",
+  que:"Will + base expresa decisiones tomadas en el momento y predicciones.",
+  porque:"Will no cambia según el sujeto; es un auxiliar de futuro para cualquier persona.",
+  formula:"will + base",
+  ej:[["I will call you later.","Te llamaré más tarde.","AI UÍL KÓL IU LÉI-ter."],["It will rain tomorrow.","Va a llover mañana.","IT UÍL RÉIN tu-MÁ-ro."]],
+  q:["Decisión tomada en el momento ('Ya te llamo'):",["I will call you","I'm going to call you","I called you"],0]},
+
+ {nivel:"Intermedio", titulo:"Going to: planes y señales",
+  que:"Be going to + base expresa planes ya decididos o señales de que algo va a pasar.",
+  porque:"Muestra una intención previa o una evidencia en el presente.",
+  formula:"am/is/are going to + base",
+  ej:[["We are going to travel next month.","Vamos a viajar el próximo mes.","UI AR GÓ-in tu TRÁ-vel NÉKST MÁNT."],["Look at those clouds, it's going to rain.","Mira esas nubes, va a llover.","LÚK at DÓS KLÁUDS, ITS GÓ-in tu RÉIN."]],
+  q:["Plan ya decidido:",["I will travel","I'm going to travel","I traveled"],1]},
+
+ {nivel:"Intermedio", titulo:"Can y could",
+  que:"Can expresa habilidad o permiso en presente. Could es el pasado de habilidad o una petición más cortés.",
+  porque:"Los modales no cambian con la persona: I can, he can. Siempre van seguidos de la base sin to.",
+  formula:"can/could + base",
+  ej:[["I can swim very well.","Sé nadar muy bien.","AI KAN SUÍM VÉ-ri UÉL."],["Could you help me, please?","¿Podría ayudarme, por favor?","KUD IU JÉLP MI, PLIS?"]],
+  q:["Petición cortés:",["Can you help me?","Could you help me?","Do you help me?"],1]},
+
+ {nivel:"Intermedio", titulo:"Must, have to y should",
+  que:"Must y have to expresan obligación; must suena a la obligación de quien habla y have to a una regla externa. Should da un consejo.",
+  porque:"Must viene de la voz de quien habla; have to viene de afuera, de una ley, un jefe o una regla.",
+  formula:"must / have to / should + base",
+  ej:[["You must wear a seat belt.","Debes usar el cinturón.","IU MÁST UÉR a SÍT BÉLT."],["You should drink more water.","Deberías tomar más agua.","IU SHÚD DRINK MÓR UÓ-ter."]],
+  q:["Consejo:",["You must sleep","You should sleep","You have sleep"],1]},
+
+ {nivel:"Intermedio", titulo:"Comparativos",
+  que:"Adjetivos cortos: -er (taller). Adjetivos largos: more + adjetivo (more interesting). Than sirve para comparar.",
+  porque:"La forma depende del número de sílabas: con dos sílabas o más, more es más natural.",
+  formula:"adjetivo + -er + than · more + adjetivo + than",
+  ej:[["My house is bigger than yours.","Mi casa es más grande que la tuya.","MAI JÁUS IS BÍ-ger DAN YORS."],["This book is more interesting than that one.","Este libro es más interesante que ese.","DÍS BÚK IS MÓR IN-tres-tin DÁN DÁT UÁN."]],
+  q:["Completa: She is ___ than me.",["tall","taller","more tall"],1]},
+
+ {nivel:"Intermedio", titulo:"Superlativos",
+  que:"Adjetivos cortos: the + -est (the tallest). Largos: the most + adjetivo. Siempre con the.",
+  porque:"Señala el punto más alto dentro de un grupo, por eso va con the.",
+  formula:"the + adjetivo-est · the most + adjetivo",
+  ej:[["He is the tallest in the class.","Es el más alto del salón.","JI IS de TÓ-lest in de KLÁS."],["It's the most expensive hotel here.","Es el hotel más caro de aquí.","ITS de MÓST ÉK-SPÉN-sív JÓ-tel JÍR."]],
+  q:["¿Cuál es el superlativo de 'good'?",["the goodest","the best","the most good"],1]},
+
+ {nivel:"Intermedio", titulo:"Contables e incontables",
+  que:"Los contables tienen plural (apples); los incontables no (water, rice, information). Many va con contables; much con incontables.",
+  porque:"Lo incontable se mide en cantidades: a glass of water, no 'a water'.",
+  formula:"many + contable · much + incontable",
+  ej:[["There are many apples.","Hay muchas manzanas.","DÉR AR MÉ-ni Á-pols."],["There is much water.","Hay mucha agua.","DÉR IS MÁCH UÓ-ter."]],
+  q:["Completa: How ___ money do you have?",["many","much","few"],1]},
+
+ {nivel:"Intermedio", titulo:"Imperativo",
+  que:"Se usa la forma base del verbo sin sujeto: Sit down. Please suaviza el tono. Don't + base es la forma negativa.",
+  porque:"Las órdenes en inglés son directas; por eso se usa please para ser cortés.",
+  formula:"Base (+ please) · Don't + base",
+  ej:[["Close the door, please.","Cierra la puerta, por favor.","CLÓUZ de DÓR, PLIS."],["Don't be late.","No llegues tarde.","DOUNT BI LÉIT."]],
+  q:["Orden negativa:",["Not go","Don't go","Doesn't go"],1]},
+
+ {nivel:"Intermedio", titulo:"Gerundio e infinitivo",
+  que:"Algunos verbos van seguidos de -ing (enjoy reading). Otros van con to + base (want to go). Algunos aceptan ambos.",
+  porque:"Cada verbo tiene su patrón de combinación; se aprende con la práctica y en grupos.",
+  formula:"verbo + -ing · verbo + to + base",
+  ej:[["I enjoy learning English.","Disfruto aprender inglés.","AI en-YÓI LÉR-nin IN-glish."],["She wants to travel.","Ella quiere viajar.","SHI UÁNTS tu TRÁ-vel."]],
+  q:["Después de 'enjoy':",["to read","reading","read"],1]},
+
+ {nivel:"Intermedio", titulo:"Presente perfecto: experiencia y resultados",
+  que:"Have/has + participio. Expresa experiencia sin fecha (I have visited Canada) o un resultado que sigue vigente (I have lost my keys).",
+  porque:"Conecta el pasado con el presente: lo que pasó todavía importa ahora.",
+  formula:"have/has + participio",
+  ej:[["I have visited Canada.","He visitado Canadá.","AI JAV VÍ-sited KÁ-na-da."],["She has finished her homework.","Ella ya terminó su tarea.","SHI JAS FÍ-nisht JER JÓM-uerk."]],
+  q:["¿Cuál expresa experiencia de vida?",["I have visited Canada.","I visited Canada yesterday.","I visit Canada."],0]},
+
+ {nivel:"Intermedio", titulo:"Presente perfecto frente a pasado simple",
+  que:"Pasado simple: acción terminada en un tiempo definido (yesterday, in 2010). Presente perfecto: sin tiempo definido, o con since/for hasta ahora.",
+  porque:"Si mencionas cuándo ocurrió, usa pasado simple; si el momento no importa o llega hasta ahora, usa perfecto.",
+  formula:"yesterday / in 2010 → pasado · since / for / ever / never → perfecto",
+  ej:[["I saw him yesterday.","Lo vi ayer.","AI SÓ JIM IÉS-ter-dei."],["I have known him since 2015.","Lo conozco desde 2015.","AI JAV NÓUN JIM SÍNS TÚ ZÍRO TÚ FÍF-tín."]],
+  q:["Completa: I ___ here since 2020.",["was","have been","went"],1]},
+
+ {nivel:"Avanzado", titulo:"Pasado continuo",
+  que:"Was/were + -ing: acción en progreso en el pasado, muchas veces interrumpida por otra acción en pasado simple.",
+  porque:"El continuo pinta el fondo de la historia; el simple marca el evento que lo interrumpe.",
+  formula:"was/were + -ing (when + pasado simple)",
+  ej:[["I was sleeping when the phone rang.","Dormía cuando sonó el teléfono.","AI UÓS SLÍ-pin UÉN de FÓN RÁNG."],["They were watching TV at 8.","Ellos veían la tele a las 8.","ZÉI UÉR UÁ-chin TI-VI at ÉIT."]],
+  q:["Fondo de una acción pasada:",["I was reading","I read","I have read"],0]},
+
+ {nivel:"Avanzado", titulo:"Pasado perfecto",
+  que:"Had + participio: una acción pasada que ocurrió antes de otra acción pasada.",
+  porque:"Pone en orden dos eventos del pasado; el primero lleva had.",
+  formula:"had + participio (antes de + pasado simple)",
+  ej:[["When I arrived, she had left.","Cuando llegué, ella ya se había ido.","UÉN AI a-RÁIVD, SHI JAD LEFT."],["He had eaten before we came.","Él ya había comido antes de que llegáramos.","JI JAD ÍT-en bi-FÓR UI KÉIM."]],
+  q:["¿Cuál pasó primero?",["I had eaten, then he came","He came, then I had eaten","Both at the same time"],0]},
+
+ {nivel:"Avanzado", titulo:"Presente perfecto continuo",
+  que:"Have/has been + -ing: una acción que empezó en el pasado y sigue o acaba de terminar, con énfasis en la duración.",
+  porque:"Destaca el proceso y el tiempo transcurrido; el perfecto simple destaca el resultado.",
+  formula:"have/has been + -ing (since / for)",
+  ej:[["I have been studying for two hours.","Llevo dos horas estudiando.","AI JAV BIN STÁ-dyin for TÚ ÁUERS."],["She has been working here since May.","Ella trabaja aquí desde mayo.","SHI JAS BIN UÖR-kin JÍR SÍNS MÉI."]],
+  q:["Completa: They ___ waiting for an hour.",["have been","had been","are been"],0]},
+
+ {nivel:"Avanzado", titulo:"Futuro continuo",
+  que:"Will be + -ing: acción en progreso en un momento futuro.",
+  porque:"Describe lo que estará pasando en ese momento, sin implicar una decisión.",
+  formula:"will be + -ing",
+  ej:[["This time tomorrow I will be flying.","Mañana a esta hora estaré volando.","DÍS TÁIM tu-MÁ-ro AI UÍL BI FLÁI-in."],["She will be working at noon.","Ella estará trabajando al mediodía.","SHI UÍL BI UÖR-kin at NÚN."]],
+  q:["Acción en progreso en el futuro:",["I will be sleeping at 10","I will sleep at 10","I sleep at 10"],0]},
+
+ {nivel:"Avanzado", titulo:"Futuro perfecto",
+  que:"Will have + participio: acción que estará terminada antes de un momento futuro.",
+  porque:"Marca un límite: para ese momento, la acción ya estará completa.",
+  formula:"will have + participio (by + tiempo)",
+  ej:[["By June, I will have finished the course.","Para junio habré terminado el curso.","BÁI YÚN, AI UÍL JAV FÍ-nisht de KÓRS."],["They will have left by noon.","Ellos se habrán ido para el mediodía.","ZÉI UÍL JAV LEFT bai NÚN."]],
+  q:["Para junio, ya habré terminado el curso:",["I will finish by June","I will have finished by June","I finish by June"],1]},
+
+ {nivel:"Avanzado", titulo:"Condicionales 0 y 1",
+  que:"Condicional 0: if + presente, presente (hechos generales). Condicional 1: if + presente, will + base (algo posible en el futuro).",
+  porque:"El inglés usa presente en la cláusula con if aunque la idea sea de futuro.",
+  formula:"If + presente, presente · If + presente, will + base",
+  ej:[["If you heat ice, it melts.","Si calientas hielo, se derrite.","IF IU JÍT ÁIS, IT MÉLTS."],["If it rains, we will stay home.","Si llueve, nos quedaremos en casa.","IF IT RÉINS, UI UÍL STÉI JÓM."]],
+  q:["Condicional 1 correcto:",["If it will rain, we stay","If it rains, we will stay","If it rain, we will stayed"],1]},
+
+ {nivel:"Avanzado", titulo:"Condicionales 2 y 3",
+  que:"Segundo: if + pasado, would + base (situación irreal en el presente). Tercero: if + had + participio, would have + participio (irreal en el pasado).",
+  porque:"El pasado en la cláusula con if marca distancia de la realidad; would have expresa el 'hubiera'.",
+  formula:"2: if + pasado, would + base · 3: if + had + participio, would have + participio",
+  ej:[["If I were rich, I would travel.","Si fuera rica, viajaría.","IF AI UÉR RÍCH, AI UÚD TRÁ-vel."],["If she had studied, she would have passed.","Si hubiera estudiado, habría aprobado.","IF SHI JAD STÁ-did, SHI UÚD JAV PÁST."]],
+  q:["Condicional 3 (hubiera):",["If I had known, I would have come","If I knew, I would come","If I know, I will come"],0]},
+
+ {nivel:"Avanzado", titulo:"Wish: deseos y lamentos",
+  que:"I wish + pasado expresa un deseo sobre algo que no es real hoy. I wish + had + participio expresa un lamento sobre el pasado.",
+  porque:"Es una situación irreal, como en el condicional 2 y 3.",
+  formula:"I wish + pasado · I wish + had + participio",
+  ej:[["I wish I had more time.","Ojalá tuviera más tiempo.","AI UÍSH AI JAD MÓR TÁIM."],["I wish I had studied harder.","Ojalá hubiera estudiado más.","AI UÍSH AI JAD STÁ-did JÁR-der."]],
+  q:["Lamento algo del pasado:",["I wish I have gone","I wish I had gone","I wish I went"],1]},
+
+ {nivel:"Avanzado", titulo:"Used to y would para hábitos pasados",
+  que:"Used to + base expresa un hábito o estado pasado que ya no existe. Would + base solo sirve para hábitos pasados, no para estados.",
+  porque:"Used to marca un cambio: antes sí pasaba, ahora ya no.",
+  formula:"used to + base · would + base (solo hábitos)",
+  ej:[["I used to live in Monterrey.","Antes vivía en Monterrey.","AI YÚST tu LÍV in mon-te-RÉI."],["We would walk to school every day.","Caminábamos a la escuela todos los días.","UI UÚD UÓK tu SKÚL EV-ri DÉI."]],
+  q:["¿Cuál indica un hábito que ya no existe?",["I use to live","I used to live","I am used to live"],1]},
+
+ {nivel:"Avanzado", titulo:"Voz pasiva",
+  que:"Be + participio. El objeto de la acción pasa a ser el sujeto; el agente se omite o va con by.",
+  porque:"Se enfoca en la acción o en quien la recibe, o cuando no importa quién la hace.",
+  formula:"be + participio (by + agente)",
+  ej:[["The letter was written yesterday.","La carta se escribió ayer.","de LÉ-ter UÓS RÍ-ten IÉS-ter-dei."],["The park is cleaned by the city.","El parque lo limpia la ciudad.","de PÁRK IS KLÍND bai de SÍ-ti."]],
+  q:["Pasiva en presente simple:",["The cake is made every day","The cake makes every day","The cake made every day"],0]},
+
+ {nivel:"Avanzado", titulo:"Estilo indirecto (reported speech)",
+  que:"Al reportar lo que alguien dijo, el tiempo retrocede un paso: 'I am tired' → 'He said he was tired'. También cambian pronombres y referencias de tiempo.",
+  porque:"El reporte se cuenta desde otro momento, por eso el verbo se corre hacia el pasado.",
+  formula:"said / told + that + pasado (retroceso del tiempo)",
+  ej:[["She said she was busy.","Ella dijo que estaba ocupada.","SHI SÉD SHI UÓS BÍ-si."],["He told me he would call.","Me dijo que llamaría.","JI TÓLD MI JI UÚD KÓL."]],
+  q:["Estilo indirecto de 'I am happy':",["He said he is happy","He said he was happy","He said he be happy"],1]},
+
+ {nivel:"Avanzado", titulo:"Oraciones relativas: who, which, that, where, whose",
+  que:"Who para personas, which para cosas, that para personas o cosas, where para lugares y whose para posesión. Unen dos ideas en una oración.",
+  porque:"Evitan repetir el sustantivo y añaden información que identifica al sustantivo.",
+  formula:"sustantivo + who/which/that/where/whose + oración",
+  ej:[["The woman who called is my aunt.","La mujer que llamó es mi tía.","de UÚ-man JU KÓLD IS MAI ÁNT."],["This is the house where I was born.","Esta es la casa donde nací.","DÍS IS de JÁUS UÉR AI UÓS BÓRN."]],
+  q:["Para personas:",["which","who","where"],1]},
+
+ {nivel:"Avanzado", titulo:"Phrasal verbs",
+  que:"Verbo + partícula (look up, give up, turn off). El significado cambia y no siempre es literal. Algunos se separan: turn the light off.",
+  porque:"Son muy comunes en el inglés hablado; conviene aprenderlos como una unidad.",
+  formula:"verbo + partícula (+ objeto)",
+  ej:[["Look up the word in the dictionary.","Busca la palabra en el diccionario.","LÚK ÁP de UÖRD in de DÍK-sho-ne-ri."],["Don't give up!","¡No te rindas!","DOUNT GÍV ÁP!"]],
+  q:["'Give up' significa:",["dar","rendirse","entregar"],1]},
+
+ {nivel:"Avanzado", titulo:"Subjuntivo (forma base)",
+  que:"Después de verbos como suggest, recommend o insist, y de frases como it's important that, se usa la base sin -s: I suggest he go.",
+  porque:"El inglés usa la forma base para sugerir, pedir u obligar; no cambia con la persona.",
+  formula:"suggest/recommend/insist + that + sujeto + base",
+  ej:[["I suggest that she call her doctor.","Sugiero que ella llame a su doctor.","AI sa-YÉST DÁT SHI KÓL JER DÁK-ter."],["It's important that he be on time.","Es importante que él llegue a tiempo.","ITS im-PÓR-tant DÁT JI BI ÓN TÁIM."]],
+  q:["Sugerencia correcta:",["I suggest that he goes","I suggest that he go","I suggest that he went"],1]},
+
+ {nivel:"Avanzado", titulo:"Inversión y énfasis",
+  que:"Después de expresiones negativas o restrictivas, el auxiliar va antes del sujeto: Never have I seen this. Not only did she sing, but she also danced.",
+  porque:"Da énfasis y es común en el inglés formal, en discursos y textos escritos.",
+  formula:"Never / Rarely / Hardly + auxiliar + sujeto + verbo",
+  ej:[["Never have I felt so happy.","Nunca me había sentido tan feliz.","NÉ-ver JAV AI FÉLT SÓU JÁ-pi."],["Not only did she sing, but she also danced.","No solo cantó, también bailó.","NÁT ÓN-li DID SHI SÍNG, BÁT SHI ÓL-so DÁN-st."]],
+  q:["Forma invertida correcta:",["Never I have seen","Never have I seen","Never I seen"],1]},
+
+ {nivel:"Avanzado", titulo:"Modales perfectos: should have, might have, could have",
+  que:"Modal + have + participio habla del pasado con crítica, posibilidad o arrepentimiento, sin certeza.",
+  porque:"Should have critica algo que no pasó; might have expresa una posibilidad que no se confirma.",
+  formula:"should / might / could + have + participio",
+  ej:[["You should have called me.","Debiste llamarme.","IU SHÚD JAV KÓLD MI."],["He might have missed the bus.","Quizá perdió el camión.","JI MÁIT JAV MÍST de BÁS."]],
+  q:["'Debiste haber estudiado':",["You should study","You should have studied","You must studied"],1]},
+
+ {nivel:"Avanzado", titulo:"Causativo: have / get something done",
+  que:"Have/get + objeto + participio: alguien más hace la acción por ti.",
+  porque:"Quien tiene la acción no la hace directamente; la encarga a otra persona.",
+  formula:"have/get + objeto + participio",
+  ej:[["I had my car washed yesterday.","Mandé lavar mi coche ayer.","AI JAD MAI KÁR UÁSHT IÉS-ter-dei."],["She got her hair cut.","Se cortó el cabello (con alguien).","SHI GÓT JER JÉR KÁT."]],
+  q:["Mandar pintar la casa:",["I had the house painted","I painted the house","I had paint the house"],0]},
+
+ {nivel:"Avanzado", titulo:"Conectores de contraste: although, despite, however",
+  que:"Although + oración; despite o in spite of + sustantivo o -ing; however empieza una oración nueva con coma.",
+  porque:"Expresan contraste. Despite y in spite of nunca van seguidos de una oración con sujeto y verbo.",
+  formula:"although + oración · despite + sustantivo o -ing",
+  ej:[["Although it was late, we kept working.","Aunque era tarde, seguimos trabajando.","ol-DÓ IT UÓS LÉIT, UI KÍPT UÖR-kin."],["Despite the rain, we went out.","A pesar de la lluvia, salimos.","dis-PÁIT de RÉIN, UI UÉNT AÁT."]],
+  q:["Completa: ___ the traffic, we arrived on time.",["Although","Despite","However"],1]},
+
+ {nivel:"Avanzado", titulo:"Énfasis con it was ... that",
+  que:"It was + elemento + that + resto de la oración: resalta una parte concreta.",
+  porque:"Destaca la información importante, igual que el español con 'fue ... quien' o 'lo que ... es'.",
+  formula:"It is / It was + elemento + that + resto",
+  ej:[["It was John who broke the window.","Fue John quien rompió la ventana.","IT UÓS YÁN JÚ BRÓK de UÍN-dou."],["It's the price that worries me.","Lo que me preocupa es el precio.","ITS de PRÁIS DÁT UÉ-ris MI."]],
+  q:["Énfasis en 'Maria' para 'Maria took the car':",["It was Maria that took the car","Maria was that took the car","It Maria took the car"],0]}
+];
+
 /* ---- js/practica.js ---- */
 /* =========================================================
    PRÁCTICA INTERACTIVA: cuatro juegos cortos
@@ -21539,7 +23072,8 @@ document.addEventListener("click", e => {
 const RENDER = {
   inicio: renderInicio, ruta: renderRuta, vocabulario: renderVocab, verbos: renderVerbos,
   pronunciacion: renderPron, estrategias: renderEst, canciones: renderSongs,
-  ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica, contextos: renderContextos
+  ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica, contextos: renderContextos,
+  reglas: renderReglas
 };
 function route(){
   let h = (location.hash || "#inicio").slice(1);
@@ -21947,7 +23481,7 @@ function renderVerbos(){
       <thead><tr><th>Sujeto</th><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr></thead>
       <tbody>${PERSONS.map(x => `<tr><td>${PERSON_LABEL[x]}</td><td><b class="cf">${esc(c.aff[x])}</b></td><td>${esc(c.neg[x])}</td><td>${c.q[x] === "—" ? "—" : esc(c.q[x]) + "?"}</td></tr>`).join("")}</tbody>
     </table></div>
-    <p style="margin-top:12px"><b>Cuándo usarlo con este verbo:</b> ${esc(v[7])}</p>
+    ${v[7] ? `<p style="margin-top:12px"><b>Cuándo usarlo con este verbo:</b> ${esc(v[7])}</p>` : ""}
     <p><b>Ejemplo:</b> <i>${esc(v[8])}</i></p>
     <div class="row"><button class="say" data-say="${esc(v[8])}">Escuchar ejemplo</button></div>`;
   renderTodos();
@@ -21969,7 +23503,21 @@ function renderTodos(){
    SITUACIONES (escuela, trabajo, restaurante, hospital...)
    ========================================================= */
 let ctxCur = "escuela";
+let ctxQ = "";
 function ctxSel(id){ ctxCur = id; renderContextos(); }
+function quitaAcentos(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function ctxActual(){ return CONTEXTOS.find(x => x.id === ctxCur) || CONTEXTOS[0]; }
+function ctxFrasesHTML(c){
+  const q = quitaAcentos(ctxQ.trim().toLowerCase());
+  const lista = c.frases.filter(([en, es]) => !q || quitaAcentos((en + " " + es).toLowerCase()).includes(q));
+  const filas = lista.map(([en, es, pr]) => `<tr><td><b>${esc(en)}</b></td><td>${esc(es)}</td><td class="mx">${esc(pr)}</td><td><button class="sl-say" data-say="${esc(en)}" aria-label="Escuchar ${esc(en)}">▶</button></td></tr>`).join("");
+  return `<p class="small">Mostrando ${lista.length} de ${c.frases.length} frases.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Inglés</th><th>Español</th><th>Pronunciación MX</th><th></th></tr></thead>
+      <tbody>${filas || `<tr><td colspan="4">Ninguna frase coincide con la búsqueda.</td></tr>`}</tbody>
+    </table></div>`;
+}
+function ctxBusca(v){ ctxQ = v; $("#ctxFrasesWrap").innerHTML = ctxFrasesHTML(ctxActual()); }
 
 function renderContextos(){
   const c = CONTEXTOS.find(x => x.id === ctxCur) || CONTEXTOS[0];
@@ -21988,10 +23536,8 @@ function renderContextos(){
       <p style="margin-top:12px"><b>Consejo:</b> ${esc(c.tip)}</p>
     </div>
     <h3>Frases que más vas a usar</h3>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Inglés</th><th>Español</th><th>Pronunciación MX</th><th></th></tr></thead>
-      <tbody>${c.frases.map(([en, es, pr]) => `<tr><td><b>${esc(en)}</b></td><td>${esc(es)}</td><td class="mx">${esc(pr)}</td><td>${boton(en)}</td></tr>`).join("")}</tbody>
-    </table></div>
+    <input type="search" id="ctxBuscar" value="${esc(ctxQ)}" placeholder="Buscar en las frases (inglés o español)…" aria-label="Buscar frases" oninput="ctxBusca(this.value)" style="width:100%;max-width:420px;margin-bottom:8px">
+    <div id="ctxFrasesWrap">${ctxFrasesHTML(c)}</div>
     <h3>Vocabulario</h3>
     <div class="tablewrap"><table>
       <thead><tr><th>Inglés</th><th>Español</th><th>Pronunciación MX</th><th></th></tr></thead>
@@ -22007,6 +23553,75 @@ function renderContextos(){
           <div class="sl-pr">${esc(pr)}</div>
         </div></div>`).join("")}</div>`;
 }
+
+/* =========================================================
+   GRAMÁTICA (reglas con explicación, fórmula, ejemplos y mini-quiz)
+   ========================================================= */
+const regRes = {};   /* índice de regla -> opción elegida en el mini-quiz */
+
+function regTarjeta(r, i){
+  const [pregunta, opciones, correcta] = r.q;
+  const elegida = regRes[i];
+  const contestada = elegida !== undefined;
+  const ops = opciones.map((o, k) => {
+    let cls = "";
+    if (contestada) cls = k === correcta ? "ok" : (k === elegida ? "mal" : "");
+    return `<button class="quiz-op ${cls}" ${contestada ? "disabled" : ""} onclick="regResponde(${i},${k})">${esc(o)}</button>`;
+  }).join("");
+  const fb = !contestada ? "" : (elegida === correcta
+    ? `<p class="quiz-fb ok">¡Correcto!</p>`
+    : `<p class="quiz-fb mal">No es esa. La respuesta correcta es: <b>${esc(opciones[correcta])}</b></p>`);
+  return `<article class="card regla" id="regla-${i}">
+    <div><span class="tag">${esc(r.nivel)}</span> <span class="tag t">Regla ${i + 1}</span></div>
+    <h3>${esc(r.titulo)}</h3>
+    <p>${esc(r.que)}</p>
+    <p><b>Fórmula:</b> <code>${esc(r.formula)}</code></p>
+    <details><summary><b>¿Por qué funciona así?</b></summary><p>${esc(r.porque)}</p></details>
+    <div class="tablewrap" style="margin-top:10px"><table class="mini">
+      <thead><tr><th>Inglés</th><th>Español</th><th>Pronunciación MX</th><th></th></tr></thead>
+      <tbody>${r.ej.map(([en, es, pr]) => `<tr><td><b>${esc(en)}</b></td><td>${esc(es)}</td><td class="mx">${esc(pr)}</td><td><button class="sl-say" data-say="${esc(en)}" aria-label="Escuchar ${esc(en)}">▶</button></td></tr>`).join("")}</tbody>
+    </table></div>
+    <div class="quiz">
+      <p><b>Mini-quiz:</b> ${esc(pregunta)}</p>
+      <div class="quiz-ops">${ops}</div>
+      ${fb}
+    </div>
+  </article>`;
+}
+
+function regResponde(i, k){
+  if (regRes[i] !== undefined) return;
+  regRes[i] = k;
+  const el = document.getElementById("regla-" + i);
+  if (el) el.outerHTML = regTarjeta(REGLAS[i], i);
+  regCuenta();
+}
+
+function regCuenta(){
+  const resp = Object.keys(regRes);
+  const bien = resp.filter(k => REGLAS[k].q[2] === regRes[k]).length;
+  const c = $("#regCuenta");
+  if (c) c.textContent = `Quiz: ${bien} de ${resp.length} respondidas bien (${REGLAS.length} reglas en total)`;
+}
+
+function regFiltrar(){
+  const out = $("#regOut");
+  if (!out) return;
+  const niv = $("#regNivel").value;
+  const q = quitaAcentos($("#regBuscar").value.trim().toLowerCase());
+  const lista = REGLAS.map((r, i) => ({ r, i })).filter(({ r }) => {
+    if (niv && r.nivel !== niv) return false;
+    if (!q) return true;
+    return quitaAcentos((r.titulo + " " + r.que + " " + r.formula + " " + r.porque).toLowerCase()).includes(q);
+  });
+  $("#regMostrando").textContent = `Mostrando ${lista.length} de ${REGLAS.length} reglas.`;
+  out.innerHTML = lista.length
+    ? lista.map(({ r, i }) => regTarjeta(r, i)).join("")
+    : `<p>No hay reglas con ese texto o nivel. Prueba otra palabra o cambia el nivel.</p>`;
+  regCuenta();
+}
+
+function renderReglas(){ regFiltrar(); }
 
 /* =========================================================
    PRONUNCIACIÓN
