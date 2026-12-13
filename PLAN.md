@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 60 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas |
+| Lecciones 1 a 100 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloque 1 terminado) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 61 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 101 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -71,7 +71,7 @@ Después activa GitHub Pages igual que en el paso 6 de la Opción A.
 
 ## 3. Checklist de lecciones por bloque
 
-Cada fila es un **lote de 10 niveles**. Un lote se marca como terminado cuando sus 10 lecciones
+Cada fila es un **lote**: de 10 niveles en el Bloque 1 (1 a 60) y de 20 a 40 niveles desde el 61, a pedido de Kevin para avanzar más rápido. Un lote se marca como terminado cuando todas sus lecciones
 tienen explicación, vocabulario (5 a 8 palabras), al menos 4 ejercicios y, si aplica, una canción,
 y pasan `node tools/validar-datos.js`.
 
@@ -85,10 +85,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [x] 31 a 40 · La casa, muebles, preposiciones, hay/no hay, tareas del hogar, pedir ayuda, describir casa, rentar, servicios y repaso
 - [x] 41 a 50 · Profesiones, lugares de trabajo, horarios, verbos del trabajo, salario, habilidades, oficina, jefe y clientes, y repaso
 - [x] 51 a 60 · Comidas: desayuno, alimentos, frutas, restaurante, bebidas, cocina, utensilios, sabores, compras y repaso
-- [ ] 61 a 70 · Transporte y moverse en la ciudad
-- [ ] 71 a 80 · Hora exacta y calendario completo
-- [ ] 81 a 90 · Verbos de la vida diaria (repaso con ejemplos nuevos)
-- [ ] 91 a 100 · Repaso del bloque 1 y examen de bloque
+- [x] 61 a 100 · Transporte y ciudad, hora exacta, fechas y calendario, verbos de la vida diaria, repasos de los niveles 1 a 90 y examen del bloque (lotes de 40 niveles)
 
 ### Bloque 2 · Tiempo y rutina (niveles 101 a 200) · A1
 
@@ -222,8 +219,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente lote:** niveles 61 a 70 · Transporte y moverse en la ciudad.
-- **Dónde se escriben las lecciones:** en un archivo nuevo `js/data/lecciones-61-70.js` (el generador lo detecta solo).
+- **Siguiente lote:** niveles 101 a 140 · Bloque 2, Tiempo y rutina (cuatro lotes de 10 del checklist, en un solo turno).
+- **Dónde se escriben las lecciones:** en un archivo nuevo `js/data/lecciones-101-140.js` (el generador lo detecta solo). Si la lista es muy larga, partirla en dos archivos está bien.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -243,3 +240,4 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-12 | Lote 31 a 40 (casa, muebles, preposiciones, tareas del hogar, rentar casa, servicios, repaso). Total: 40 lecciones. |
 | 2026-12-13 | Lote 51 a 60 (comidas, alimentos, frutas, restaurante, bebidas, cocina, utensilios, sabores, compras, repaso). Total: 60 lecciones. |
 | 2026-12-13 | Se prepararon `LICENSE` (MIT) y `LICENSE-CONTENIDO.md` (CC BY-NC-SA 4.0). README actualizado con la licencia. |
+| 2026-12-13 | Lotes 61 a 100 (transporte, ciudad, hora, fechas, meses, calendario, verbos de la vida diaria, repasos y examen del Bloque 1). Total: 100 lecciones, 401 ejercicios. Bloque 1 terminado. |
