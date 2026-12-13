@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13
+> Última actualización: 2026-12-13 (Bloque 6 terminado: lecciones 1 a 600)
 
 ---
 
@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 500 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 5 terminados) |
+| Lecciones 1 a 600 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 6 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 501 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 601 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -141,16 +141,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 6 · Mundo laboral (niveles 501 a 600) · B1 → B2
 
-- [ ] 501 a 510 · Vocabulario de oficina
-- [ ] 511 a 520 · Entrevista de trabajo: presentarte y responder
-- [ ] 521 a 530 · Currículum y carta de presentación
-- [ ] 531 a 540 · Correos formales
-- [ ] 541 a 550 · Reuniones y presentaciones
-- [ ] 551 a 560 · Negociar y dar retroalimentación
-- [ ] 561 a 570 · Horarios y puntualidad
-- [ ] 571 a 580 · Quejas y problemas laborales
-- [ ] 581 a 590 · Números, porcentajes y gráficas
-- [ ] 591 a 600 · Repaso del bloque 6 y examen de bloque
+- [x] 501 a 510 · Vocabulario de oficina
+- [x] 511 a 520 · Entrevista de trabajo: presentarte y responder
+- [x] 521 a 530 · Currículum y carta de presentación
+- [x] 531 a 540 · Correos formales
+- [x] 541 a 550 · Reuniones y presentaciones
+- [x] 551 a 560 · Negociar y dar retroalimentación
+- [x] 561 a 570 · Horarios y puntualidad
+- [x] 571 a 580 · Quejas y problemas laborales
+- [x] 581 a 590 · Números, porcentajes y gráficas
+- [x] 591 a 600 · Repaso del bloque 6 y examen de bloque
 
 ### Bloque 7 · Viajes y servicios (niveles 601 a 700) · B2
 
@@ -219,8 +219,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 501 a 600 · Bloque 6, Mundo laboral (B1 → B2).
-- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-501-525.js`, `lecciones-526-550.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
+- **Siguiente bloque:** niveles 601 a 700 · Bloque 7, Viajes y servicios (B2).
+- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-601-625.js`, `lecciones-626-650.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -245,3 +245,4 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 3 completo (lecciones 201 a 300): pasado regular e irregular, pasado continuo, presente perfecto, futuro con will, condicional tipo 1, going to, used to, historias y examen del bloque. Total: 300 lecciones, 1201 ejercicios. |
 | 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
 | 2026-12-13 | Bloque 5 completo (lecciones 401 a 500): condicionales tipo 2 y 3, relativos, voz pasiva, estilo indirecto, phrasal verbs, conectores y gerundio o infinitivo, con repasos y examen del bloque. Total: 500 lecciones, 2001 ejercicios. |
+| 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
