@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Bloque 10 terminado: lecciones 1 a 1000, curso completo)
+> Última actualización: 2026-12-13 (Versión 2: verbos en 11 tiempos, canciones con subtítulos y pronunciación, sección Práctica)
 
 ---
 
@@ -12,10 +12,11 @@
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
 | Lecciones 1 a 1000 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 10 terminados) |
-| Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
+| Verbos: 30 con conjugador en 11 tiempos (afirmativa, negativa y pregunta por sujeto) | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
-| Canciones (5 originales + 2 de dominio público) | ✅ Completas |
+| Canciones: 16 (12 originales y 4 de dominio público), con subtítulos en español y pronunciación en cada línea | ✅ Completas (versión 2) |
+| Práctica interactiva: 4 juegos (ordenar oraciones, tiempos verbales, emparejar, escucha y completa) | ✅ Funciona (versión 2) |
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
@@ -204,6 +205,18 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [x] 981 a 990 · Entrevistas profesionales avanzadas: método STAR, salario, errores, liderazgo, seguimiento
 - [x] 991 a 1000 · Examen final: lectura, gramática, vocabulario de precisión, escritura, pronunciación, modismos, escucha
 
+## 3b. Versión 2: mejoras (2026-12-13)
+
+- [x] Conjugador: 11 tiempos (presente simple y continuo, pasado simple y continuo, presente perfecto y perfecto continuo, pasado perfecto, futuro con will, going to y continuo, condicional con would).
+- [x] Conjugador: cada tiempo muestra afirmativa, negativa y pregunta para cada sujeto (I, you, he, she, we, they). El verbo be no tiene formas de perfecto continuo ni de futuro continuo, y así se indica.
+- [x] Situaciones de uso para los cinco tiempos nuevos (`js/data/tiempos-extra.js`).
+- [x] Canciones: cada línea tiene traducción al español y pronunciación MX debajo (`js/data/canciones-traducidas.js`).
+- [x] Canciones: 6 nuevas (4 originales: What Time Is It?, Where Are You From?, Let's Go Shopping, I Lost My Keys; 2 de dominio público: Mary Had a Little Lamb, Hickory Dickory Dock). Total: 16.
+- [x] Canciones: botón para escuchar cada línea y casilla para ocultar los subtítulos.
+- [x] Sección nueva "Práctica" (`js/practica.js`) con cuatro juegos: ordena la oración, elige el tiempo verbal según sujeto y forma, empareja inglés con español, y escucha y completa la última palabra de una línea de canción.
+- [x] Textos desactualizados corregidos (conjugador, canciones, pie de página).
+- [ ] Pendiente para una versión 3: más juegos (dictado, verbos irregulares en memoria), audio de voz nativa, y revisar a mano las traducciones de canciones.
+
 ---
 
 ## 4. Decisiones pendientes (las decide Kevin)
@@ -246,6 +259,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
 | 2026-12-13 | Bloque 5 completo (lecciones 401 a 500): condicionales tipo 2 y 3, relativos, voz pasiva, estilo indirecto, phrasal verbs, conectores y gerundio o infinitivo, con repasos y examen del bloque. Total: 500 lecciones, 2001 ejercicios. |
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
+| 2026-12-13 | Versión 2: conjugador en 11 tiempos con afirmativa, negativa y pregunta; subtítulos y pronunciación en cada línea de canción; 6 canciones nuevas; sección Práctica con 4 juegos; textos corregidos. Total: 16 canciones, 4001 ejercicios sin cambios. Validado y probado en navegador (400 ejercicios correctos en el bloque 901 a 1000, juegos sin errores). |
 | 2026-12-13 | Bloque 10 completo (lecciones 901 a 1000, Maestría C2): escritura académica, ensayo argumentativo, presentaciones avanzadas, pronunciación fina, variantes EE. UU. y Reino Unido, lectura literaria, traducción y mediación, escritura creativa, entrevistas profesionales y examen final. Total: 1000 lecciones, 4001 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). Curso completo. |
 | 2026-12-13 | Bloque 9 completo (lecciones 801 a 900): idioms, phrasal verbs avanzados, registro formal e informal, collocations, modales perfectos, inversión y énfasis, subjuntivo, estructuras formales, lectura de artículos y examen del bloque. Total: 900 lecciones, 3601 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Bloque 8 completo (lecciones 701 a 800): acuerdo y desacuerdo, argumentos, hipótesis, presentaciones, anécdotas, gráficas y datos, resúmenes, debate, noticias y examen del bloque. Total: 800 lecciones, 3201 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |

@@ -122,6 +122,31 @@ details summary{cursor:pointer;font-weight:800;color:var(--teal);margin:8px 0}
 .fc-stats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
 .fc-stats span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.85rem}
 .tabsrow{display:flex;gap:6px;flex-wrap:wrap}
+/* ---- v2: conjugador completo, canciones con subtítulos, práctica ---- */
+table.conj{min-width:620px;max-width:none}
+.cf{color:var(--teal)}
+.sl{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.sl:last-child{border-bottom:0}
+.sl-say{padding:6px 10px;min-width:36px}
+.sl-en{font-family:var(--display);font-size:1.12rem;color:var(--ink);font-weight:600}
+.sl-es{color:var(--muted);font-style:italic;margin-top:2px}
+.sl-pr{color:var(--teal);font-weight:800;font-size:.95rem;margin-top:2px;letter-spacing:.02em}
+.sin-es .sl-es{display:none}
+.chip{display:inline-block;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:4px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--teal);color:#062b28;border-color:transparent}
+.chip.sel{outline:3px solid var(--gold);outline-offset:2px}
+.chip:disabled{opacity:.45;cursor:default}
+.pr-card{max-width:860px}
+.pr-line{min-height:58px;background:#150d09;border:1px dashed var(--line);border-radius:14px;padding:10px;margin:12px 0}
+.pr-bank{min-height:50px;padding:4px 0}
+.pr-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0}
+.opt{background:var(--card2);color:var(--ink);border:1px solid var(--line);text-align:left;font-size:1.05rem}
+.pr-pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.pr-col{display:flex;flex-direction:column;align-items:stretch}
+.pr-col .chip{margin:4px 0;text-align:left}
+.pr-fill{font-size:1.15rem;margin:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pr-fill .ans{min-width:160px}
+@media(max-width:600px){.pr-pairs{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -138,6 +163,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--teal);margin:8px 0}
       <a href="#pronunciacion">Pronunciación</a>
       <a href="#estrategias">Estrategias</a>
       <a href="#canciones">Canciones</a>
+      <a href="#practica">Práctica</a>
       <a href="#ejercicios">Ejercicios</a>
       <a href="#tarjetas">Tarjetas</a>
     </nav>
@@ -183,7 +209,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--teal);margin:8px 0}
   </div>
 
   <div class="note">Tu progreso (lecciones completadas, ejercicios correctos y tarjetas dominadas) se guarda en este navegador. Si cambias de equipo o borras los datos del navegador, empiezas de nuevo.</div>
-  <div class="foot">Ruta Inglés · Contenido original para aprendizaje. Las dos canciones de dominio público son letras antiguas sin derechos vigentes; todas las demás canciones fueron escritas para esta plataforma.</div>
+  <div class="foot">Ruta Inglés · Contenido original para aprendizaje. Las canciones de dominio público (por ejemplo Twinkle, Row Row Row Your Boat, Mary Had a Little Lamb y Hickory Dickory Dock) son letras antiguas sin derechos vigentes; las demás fueron escritas para esta plataforma.</div>
 </section>
 
 <!-- ============ RUTA ============ -->
@@ -205,7 +231,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--teal);margin:8px 0}
 <!-- ============ VERBOS ============ -->
 <section class="view" data-view="verbos" id="v-verbos">
   <h2 style="margin-top:0">Verbos</h2>
-  <p class="lead">Primero el conjugador: elige un verbo y un tiempo para ver las seis personas. Después, la explicación de cuándo usar cada tiempo y por qué, que es lo que más confunde a quien aprende desde cero.</p>
+  <p class="lead">Primero el conjugador: elige un verbo y uno de los 11 tiempos para ver, para cada sujeto, la forma afirmativa, la negativa y la pregunta. Después, la explicación de cuándo usar cada tiempo y por qué, que es lo que más confunde a quien aprende desde cero.</p>
 
   <div class="card" style="margin:16px 0">
     <div class="row">
@@ -267,8 +293,17 @@ details summary{cursor:pointer;font-weight:800;color:var(--teal);margin:8px 0}
 <!-- ============ CANCIONES ============ -->
 <section class="view" data-view="canciones" id="v-canciones">
   <h2 style="margin-top:0">Canciones</h2>
-  <p class="lead">Cinco canciones originales escritas para esta ruta, con rima y ritmo para que las recuerdes. Además, dos canciones infantiles de dominio público. Cada una trae su significado en español y el punto gramatical que enseña.</p>
+  <p class="lead">Dieciséis canciones con rima y ritmo: originales escritas para esta ruta y algunas de dominio público. Cada línea trae su traducción al español y debajo su pronunciación para mexicanos. Toca ▶ para escucharla.</p>
   <div class="grid" id="songGrid" style="margin-top:16px"></div>
+</section>
+
+<!-- ============ PRÁCTICA ============ -->
+<section class="view" data-view="practica" id="v-practica">
+  <h2 style="margin-top:0">Práctica interactiva</h2>
+  <p class="lead">Cuatro juegos cortos para usar lo que ya viste: ordenar oraciones, elegir el tiempo verbal correcto según el sujeto, emparejar palabras y completar canciones de oído. Los puntos son de esta visita.</p>
+  <div class="row" id="prTabs" style="margin:14px 0"></div>
+  <p class="small" id="prScore"></p>
+  <div id="prArea"></div>
 </section>
 
 <!-- ============ EJERCICIOS ============ -->
@@ -732,10 +767,16 @@ const VERBS = [
 
 const TENSES = [
  ["Presente simple (hábitos)","Hábitos, rutinas y hechos: I work every day."],
- ["Pasado simple (ya terminó)","Acción terminada en un momento concreto: I worked yesterday."],
  ["Presente continuo (ahora)","Algo que pasa en este momento: I am working now."],
+ ["Pasado simple (ya terminó)","Acción terminada en un momento concreto: I worked yesterday."],
+ ["Pasado continuo (fondo del pasado)","Acción en progreso en el pasado, interrumpida por otra: I was working when you called."],
  ["Presente perfecto (experiencia)","Experiencia o resultado que sigue hoy: I have worked here before."],
- ["Futuro (will)","Decisión o predicción en el momento: I will work tomorrow."]
+ ["Presente perfecto continuo (desde hace)","Algo que empezó antes y sigue ahora, con for o since: I have been working since 2020."],
+ ["Pasado perfecto (antes de otro pasado)","Lo que ya había terminado antes de otra acción pasada: I had worked before she arrived."],
+ ["Futuro (will)","Decisión o predicción en el momento: I will work tomorrow."],
+ ["Futuro (going to)","Plan ya pensado o señal visible: I am going to work tomorrow."],
+ ["Futuro continuo (en un momento futuro)","Acción en progreso en un momento del futuro: I will be working at nine."],
+ ["Condicional (would)","Situación hipotética o petición cortés: I would work more if I could."]
 ];
 const PERSONS = ["I","you","he","she","we","they"];
 const PERSON_LABEL = {I:"Yo (I)",you:"Tú (you)",he:"Él (he)",she:"Ella (she)",we:"Nosotros (we)",they:"Ellos (they)"};
@@ -20527,6 +20568,16 @@ VERBS.push(
  ["use","uses","used","used","using","usar","YÚZ","Usar algo o un servicio: use the bathroom. Como verbo, la s final suena como z.","I use my phone every day. / Can I use the bathroom?"]
 );
 
+/* ---- js/data/tiempos-extra.js ---- */
+/* Situaciones de uso para los tiempos nuevos (se agregan a SITU de base.js). */
+SITU.push(
+ ["Pasado continuo","Lo que estaba pasando cuando ocurrió otra cosa","Describe el fondo de una historia: lo que estaba en progreso. Lo que interrumpe va en pasado simple. Con when, la acción interrumpida va en pasado continuo.","I was cooking when the phone rang.","I cooking when you called → I was cooking when you called."],
+ ["Presente perfecto continuo","Lo que empezó antes y sigue ahora","Usa for (duración) o since (punto de inicio) cuando la acción sigue o acaba de terminar y enfatiza el proceso. Para cuánto llevas, esta es la forma.","I have been learning English for two years.","I am learning English since 2024 → I have been learning English since 2024."],
+ ["Pasado perfecto","Lo que ya había pasado antes de otra cosa","Solo se usa cuando hay dos acciones en el pasado y necesitas dejar claro cuál fue primero. Por eso casi siempre va con before, after o when.","When I arrived, the class had already started.","She had went → she had gone."],
+ ["Futuro continuo","Una acción en progreso en un momento futuro","Se usa para decir lo que estará pasando en un momento del futuro, o para preguntar por planes sin sonar a orden: Will you be using the car tonight?","This time tomorrow I will be flying to Cancún.","I will be fly at nine → I will be flying at nine."],
+ ["Condicional (would)","Hipótesis, deseos y peticiones corteses","Would sirve para hablar de situaciones hipotéticas (si pudiera) y para pedir algo con cortesía. Con would like es la forma más natural en un restaurante o una tienda.","I would like a coffee, please.","I like would a coffee → I would like a coffee."]
+);
+
 /* ---- js/data/canciones-extra.js ---- */
 /* Canciones originales para las lecciones 25, 28 y 29 (se agregan a SONGS de base.js). */
 Object.assign(SONGS, {
@@ -20543,6 +20594,299 @@ Object.assign(SONGS, {
    gist:"¿Alguna vez has estado en España? ¿Alguna vez has volado en avión? Yo nunca he estado en España, pero ya canté este estribillo.",
    aprende:"Presente perfecto con ever, never y already."}
 });
+
+/* ---- js/data/canciones-traducidas.js ---- */
+/* Subtítulos en español y pronunciación para CADA línea de cada canción.
+   Cada canción tiene: lineas (inglés), es (español, misma longitud) y pr (pronunciación MX, misma longitud).
+   También agrega seis canciones nuevas: cuatro originales y dos de dominio público.
+   Las letras de dominio público son antiguas (anteriores a 1930), sin derechos vigentes. */
+
+/* ---- 1. Subtítulos y pronunciación de las canciones existentes ---- */
+const SUBS = {
+ hello:{
+  es:["Hola, hola, el sol ya salió,","Buenos días, amigo, llenemos mi taza.","Hola, ¿cómo estás? Gusto en conocerte,","¡Estoy bien, gracias! ¿Y tú también?","Di hola, di hola,","Sonríe y saluda, y déjalo ir.","Buenas noches, buen día, adiós, amigo,","¡Gracias, gracias, y la canción terminará!"],
+  pr:["JE-lou, JE-lou, de SAN is AP,","GUD MÓR-ning, FREND, lets FIL mai KAP.","JAI, JAU ar IU? NAIS tu MIIT IU,","AIM FAIN, ZÁNK IU! and IU, TU!","SEI JE-LOU, SEI JE-LOU,","SMAIL and UEIV, and LET it GOU.","GUD NAIT, GUD DEI, gu-BAI, mai FREND,","ZÁNK IU, ZÁNK IU, and de SONG UIL END."]
+ },
+ twinkle:{
+  es:["Brilla, brilla, estrellita,","Me pregunto qué eres tú.","Allá arriba, en el mundo, tan alto,","Como un diamante en el cielo."],
+  pr:["TUÍN-kol, TUÍN-kol, LÍ-tol STAR,","JAU ai UÁN-der UAT IU AR!","AP a-BÁV de UÓRLD sou JAI,","LAIK a DÁI-a-mond in de SKAI."]
+ },
+ tobe:{
+  es:["Yo soy estudiante, tú eres amigo,","Él es mi maestro, aquí estamos otra vez.","Ella es doctora, ellos están en la escuela,","Es un día feliz, y eso está padre.","Yo soy, tú eres, él es, ella es,","Nosotros somos, ellos son: el verbo es 'to be'!"],
+  pr:["ai AM a STIU-dent, IU AR a FREND,","ji IS mai TÍ-cher, UI AR JIR a-GÉN.","shi IS a DÁK-ter, DEI AR at SKUL,","it IS a JÁ-pi DEI, and DAT IS KUL.","ai AM, IU AR, ji IS, shi IS,","UI AR, DEI AR: de VERB IS tu BI!"]
+ },
+ have:{
+  es:["Yo tengo un perro, y tú tienes un gato,","Ella tiene un sombrero, y ya está.","Nosotros tenemos una casa, ellos un carro,","Cada uno tiene un sueño, y no está lejos.","Have, has, have, has:","¡Dilo rápido y hazlo durar!"],
+  pr:["ai JAV a DOG, and IU JAV a KAT,","shi JAS a JAT, and DAT IS DAT.","UI JAV a JAUS, DEI JAV a KAR,","ÍCH UÁN JAS a DRIM, and ITS NOT FAR.","JAV, JAS, JAV, JAS,","SEI IT FAST and MEIK IT LAST!"]
+ },
+ past:{
+  es:["Ayer caminé a la escuela,","Jugué un juego y seguí la regla.","Hablamos y reímos, fuimos al parque,","Luego comimos y regresamos antes del anochecer.","Caminé, jugué, fui, comí,","¡Ayer fue un día para celebrar!"],
+  pr:["IÉS-ter-dei ai UÓKT tu SKUL,","ai PLEID a GEIM and FÁ-lod de RUL.","UI TÓKT and LAFT, UI UENT tu de PARK,","DEN UI EIT and UENT JOM bi-FOR DARK.","UÓKT, PLEID, UENT, EIT,","IÉS-ter-dei UÓS a DEI tu SÉ-le-breit!"]
+ },
+ modals:{
+  es:["Puedo nadar y puedo correr,","Deberías intentarlo, es muy divertido.","Ella no maneja, pero sí puede cocinar,","Debemos leerlo, ¡échale un vistazo!","Can, could, should, must: puedo, podría, debería, debo,","¡Palabritas pequeñas, pero gran confianza!"],
+  pr:["ai KAN SUIM and ai KAN RÁN,","IU SHUD TRAI, ITS LOTS of FÁN.","shi KANT DRAIV, BÁT shi KAN KUK,","UI MÁST RID IT, TEIK a LUK!","KAN, KUD, SHUD, MÁST,","SMOL LÍ-tol UÉRDS, BÁT BIG TRÁST!"]
+ },
+ row:{
+  es:["Rema, rema, rema tu bote,","suavemente por el río.","Alegremente, alegremente, alegremente, alegremente,","La vida es solo un sueño."],
+  pr:["ROU, ROU, ROU IOR BOUT,","YÉNT-li DAUN de STRIM.","MÉ-ri-li, MÉ-ri-li, MÉ-ri-li, MÉ-ri-li,","LAIF IS BÁT a DRIM."]
+ },
+ bigger:{
+  es:["Este es más grande, ese es chico,","El azul es más rápido, el rojo es más alto.","Mejor, más grande, más rápido también,","¿Es más caro? ¡Bueno, depende de ti!"],
+  pr:["DIS UAN IS BÍ-ger, DAT UAN IS SMOL,","de BLU UANS FÁS-ter, de RED UANS TOL.","BÉ-ter, BÍ-ger, FÁS-ter TU,","IS it MOR ek-SPÉN-siv? UEL, ITS AP tu IU!"]
+ },
+ going:{
+  es:["Voy a viajar, voy a ver,","voy a aprender las palabras conmigo.","Va a llover, mira el cielo,","vamos a bailar y a decir adiós."],
+  pr:["AIM GÓ-in tu TRÁ-vol, AIM GÓ-in tu SÍ,","AIM GÓ-in tu LÉRN de UÉR-dz uiz MÍ.","ITS GÓ-in tu REIN, LUK at de SKAI,","UIR GÓ-in tu DANS and SEI gu-BAI."]
+ },
+ ever:{
+  es:["¿Alguna vez has estado en España?","¿Alguna vez has volado en avión?","Yo nunca he estado en España,","pero ya canté este estribillo."],
+  pr:["JAV IU ÉVER BIN tu SPEIN?","JAV IU ÉVER FLOU a PLEIN?","ai JAV NÉ-ver BIN tu SPEIN,","BÁT ai JAV ol-RÉ-di SUNG DIS ri-FREIN."]
+ }
+};
+Object.keys(SUBS).forEach(k => Object.assign(SONGS[k], SUBS[k]));
+
+/* ---- 2. Canciones nuevas ---- */
+Object.assign(SONGS, {
+ time:{titulo:"What Time Is It?",origen:"Original (creada para esta ruta)",nivel:"Nivel 10",
+   lineas:["What time is it? Tell me, please,","It's seven o'clock, it's time to leave.","At noon we eat, at night we sleep,","On Monday, Tuesday, every week.","What time is it? Look at the clock,","Now it's time to say, 'Let's walk!'"],
+   es:["¿Qué hora es? Dime, por favor,","Son las siete en punto, es hora de salir.","Al mediodía comemos, de noche dormimos,","El lunes, el martes, cada semana.","¿Qué hora es? Mira el reloj,","¡Ahora es hora de decir: vámonos!"],
+   pr:["UÁT TAIM IS IT? TEL MI, PLIS,","ITS SÉ-ven o-KLÁK, ITS TAIM tu LIV.","at NÚN UI IT, at NAIT UI SLIP,","on MÁN-dei, TIÚS-dei, É-ve-ri UIK.","UÁT TAIM IS IT? LUK at de KLÁK,","NAU ITS TAIM tu SEI, LETS UÓK!"],
+   gist:"Preguntar la hora, decir la hora y hablar de los momentos del día y de la semana.",
+   aprende:"What time is it, it's + hora, at con horas y at night/noon, on con días."},
+ where:{titulo:"Where Are You From?",origen:"Original (creada para esta ruta)",nivel:"Nivel 9",
+   lineas:["Where are you from? Tell me, friend,","I'm from Mexico, that's where I'm from.","What do you do? Where do you live?","Ask, listen, learn, and give!"],
+   es:["¿De dónde eres? Dime, amigo,","Soy de México, de ahí soy.","¿A qué te dedicas? ¿Dónde vives?","¡Pregunta, escucha, aprende y responde!"],
+   pr:["UÉR AR IU FROM? TEL MI, FREND,","AIM FROM MÉK-si-ko, DATS UÉR AIM FROM.","UÁT DU IU DÚ? UÉR DU IU LIV?","ÁSK, LÍ-sen, LÉRN, and GIV!"],
+   gist:"Preguntar de dónde es alguien, a qué se dedica y dónde vive.",
+   aprende:"Preguntas wh- (where, what, where) con do/are, y from para el origen."},
+ shop:{titulo:"Let's Go Shopping",origen:"Original (creada para esta ruta)",nivel:"Nivel 16",
+   lineas:["How much is it? How much is that?","Some bread, some fruit, a bag of rice,","Any cheese? No, not any today.","Many apples, much milk, a lot to buy."],
+   es:["¿Cuánto cuesta? ¿Cuánto cuesta eso?","Algo de pan, algo de fruta, una bolsa de arroz,","¿Queso? No, hoy no hay.","Muchas manzanas, mucha leche, mucho que comprar."],
+   pr:["JAU MÁCH IS IT? JAU MÁCH IS DAT?","SÁM BRED, SÁM FRUT, a BAG of RÁIS,","ÉNI CHIIS? NOU, NOT ÉNI tu-DÉI.","MÉ-ni Á-pols, MÁCH MILK, a LOT tu BÁI."],
+   gist:"Preguntar precios y hablar de cantidades en el mercado.",
+   aprende:"How much, some, any, many, a lot of, con sustantivos contables e incontables."},
+ keys:{titulo:"I Lost My Keys",origen:"Original (creada para esta ruta)",nivel:"Nivel 231",
+   lineas:["I have lost my keys, I can't find them now,","I have looked in my bag and under the bed.","Have you seen them? Have you ever seen?","Not yet, but I've already started to sing!"],
+   es:["Perdí mis llaves, no las encuentro ahora,","he buscado en mi bolsa y debajo de la cama.","¿Las has visto? ¿Alguna vez las has visto?","¡Todavía no, pero ya empecé a cantar!"],
+   pr:["ai JAV LOST mai KIIS, ai KANT FAIND DEM NAU,","ai JAV LUKT in mai BAG and ÁN-der de BED.","JAV IU SIIN DEM? JAV IU ÉVER SIIN?","NOT IET, BÁT AIV ol-RÉ-di STAR-tid tu SING!"],
+   gist:"Perder las llaves, buscarlas por todas partes y preguntar si alguien las ha visto.",
+   aprende:"Presente perfecto con have/has + participio (lost, looked, seen) para algo que sigue hoy."},
+ mary:{titulo:"Mary Had a Little Lamb",origen:"Dominio público (poema de Sarah Josepha Hale, 1830)",nivel:"Práctica libre",
+   lineas:["Mary had a little lamb,","Little lamb, little lamb,","Mary had a little lamb, its fleece was white as snow.","And everywhere that Mary went, the lamb was sure to go."],
+   es:["María tenía un corderito,","corderito, corderito,","María tenía un corderito, su lana era blanca como la nieve.","Y a donde fuera María, el corderito iba seguro."],
+   pr:["MÉ-ri JAD a LÍ-tol LAM,","LÍ-tol LAM, LÍ-tol LAM,","MÉ-ri JAD a LÍ-tol LAM, ITS FLIS UÁS UÁIT as SNOU.","and É-ve-ri-UEIR DAT MÉ-ri UENT, de LAM UÁS SHUR tu GOU."],
+   gist:"María tenía un corderito blanco que la seguía a todas partes.",
+   aprende:"Pasado de tener (had), was y everywhere; repetición de palabras para memorizar."},
+ hickory:{titulo:"Hickory Dickory Dock",origen:"Dominio público (rima infantil inglesa, 1744)",nivel:"Práctica libre",
+   lineas:["Hickory, dickory, dock,","The mouse ran up the clock.","The clock struck one, the mouse ran down,","Hickory, dickory, dock!"],
+   es:["Hickory, dickory, dock,","el ratón subió por el reloj.","el reloj dio la una, el ratón bajó corriendo,","¡Hickory, dickory, dock!"],
+   pr:["JÍ-ko-ri, DÍ-ko-ri, DOK,","de MAUS RAN AP de KLÁK.","de KLÁK STRAK UÁN, de MAUS RAN DAUN,","JÍ-ko-ri, DÍ-ko-ri, DOK!"],
+   gist:"Un ratón sube por el reloj, el reloj da la una y el ratón baja corriendo.",
+   aprende:"Pasado simple irregular (ran, struck) y direcciones con up y down."}
+});
+
+/* ---- js/practica.js ---- */
+/* =========================================================
+   PRÁCTICA INTERACTIVA: cuatro juegos cortos
+   (se carga antes de app.js; usa $, esc, norm, shuffle, say, toast de app.js)
+   ========================================================= */
+const PR_GAMES = [["orden","Ordena la oración"],["tiempos","Tiempos verbales"],["empareja","Empareja palabras"],["escucha","Escucha y completa"]];
+const MODE_LABEL = {aff:"Afirmativa", neg:"Negativa", q:"Pregunta"};
+let prGameKey = "orden";
+let prScore = {ok:0, total:0};
+let prState = {};
+
+function renderPractica(){
+  const tabs = $("#prTabs");
+  if (!tabs.innerHTML){
+    tabs.innerHTML = PR_GAMES.map(([k,t]) => `<button data-pr="${k}" onclick="prGame('${k}')">${t}</button>`).join("");
+  }
+  prGame(prGameKey);
+}
+function prGame(k){
+  prGameKey = k;
+  document.querySelectorAll("#prTabs button").forEach(b => b.classList.toggle("ghost", b.dataset.pr !== k));
+  prScoreShow();
+  if (k === "orden") prOrden();
+  else if (k === "tiempos") prTiempos();
+  else if (k === "empareja") prEmpareja();
+  else prEscucha();
+}
+function prScoreShow(){ $("#prScore").textContent = `Esta visita: ${prScore.ok} de ${prScore.total} bien`; }
+function prCount(ok){ prScore.total++; if (ok) prScore.ok++; prScoreShow(); }
+
+/* ---------- 1. Ordena la oración ---------- */
+function prOrden(){
+  const pool = ALL_VOCAB
+    .filter(v => !/[\/→]/.test(v.ex))
+    .filter(v => { const n = v.ex.split(" ").length; return n >= 3 && n <= 9; });
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  const words = item.ex.split(" ");
+  prState = { item, bank: shuffle(words.map((w,i) => ({w, i}))), ans: [] };
+  prDrawOrden();
+}
+function prDrawOrden(){
+  const s = prState;
+  const answer = s.ans.map(t => `<button class="chip on" onclick="prBack(${t.i})">${esc(t.w)}</button>`).join("")
+    || `<span class="small">Aquí aparece tu oración: toca las palabras de abajo.</span>`;
+  $("#prArea").innerHTML = `<div class="card pr-card">
+    <p class="small">Pista: <b>${esc(s.item.en)}</b> significa <b>${esc(s.item.es)}</b>.</p>
+    <div class="pr-line">${answer}</div>
+    <div class="pr-bank">${s.bank.map(t => `<button class="chip" onclick="prPick(${t.i})">${esc(t.w)}</button>`).join("")}</div>
+    <div class="row" style="margin-top:14px">
+      <button onclick="prCheckOrden()">Comprobar</button>
+      <button class="ghost" onclick="prOrden()">Otra oración</button>
+      <button class="say" data-say="${esc(s.item.ex)}">Escuchar</button>
+    </div>
+    <p class="fb" id="prFb"></p>
+  </div>`;
+}
+function prPick(i){
+  const t = prState.bank.find(x => x.i === i); if (!t) return;
+  prState.bank = prState.bank.filter(x => x.i !== i); prState.ans.push(t); prDrawOrden();
+}
+function prBack(i){
+  const t = prState.ans.find(x => x.i === i); if (!t) return;
+  prState.ans = prState.ans.filter(x => x.i !== i); prState.bank.push(t); prDrawOrden();
+}
+function prCheckOrden(){
+  const s = prState;
+  if (s.bank.length){ toast("Usa todas las palabras antes de comprobar."); return; }
+  const ok = norm(s.ans.map(t => t.w).join(" ")) === norm(s.item.ex);
+  prCount(ok);
+  const fb = $("#prFb");
+  fb.style.color = ok ? "var(--green)" : "var(--red)";
+  fb.innerHTML = ok ? "¡Correcto! Siguiente oración…" : `Casi. La oración correcta es: <b>${esc(s.item.ex)}</b>`;
+  if (ok) setTimeout(() => { if (prGameKey === "orden") prOrden(); }, 1100);
+}
+
+/* ---------- 2. Tiempos verbales por sujeto ---------- */
+function prTiempos(){
+  let v, ti;
+  do {
+    v = VERBS[Math.floor(Math.random() * VERBS.length)];
+    ti = Math.floor(Math.random() * TENSES.length);
+  } while (v[0] === "be" && (ti === 5 || ti === 9));
+  const x = PERSONS[Math.floor(Math.random() * PERSONS.length)];
+  const mode = ["aff","neg","q"][Math.floor(Math.random() * 3)];
+  const right = conjFull(v, ti)[mode][x];
+  const others = [...new Set(TENSES.map((_,k) => k).filter(k => k !== ti)
+    .map(k => conjFull(v, k)[mode][x]).filter(f => f !== right))];
+  const opts = shuffle([right, ...shuffle(others).slice(0,3)]);
+  prState = {v, ti, x, mode, right, opts, answered:false};
+  prDrawTiempos();
+}
+function prDrawTiempos(){
+  const s = prState, q = s.mode === "q" ? "?" : "";
+  $("#prArea").innerHTML = `<div class="card pr-card">
+    <p class="small">Sujeto: <b>${PERSON_LABEL[s.x]}</b> · Verbo: <b>${esc(s.v[0])}</b> (${esc(s.v[5])}) · Forma: <b>${MODE_LABEL[s.mode]}</b></p>
+    <h3>${esc(TENSES[s.ti][0])}</h3>
+    <p class="small">${esc(TENSES[s.ti][1])}</p>
+    <div class="pr-opts">${s.opts.map((o,i) => `<button class="opt" onclick="prTAnswer(${i})">${esc(o)}${q}</button>`).join("")}</div>
+    <div class="row"><button class="ghost" onclick="prTiempos()">Otra pregunta</button></div>
+    <p class="fb" id="prFb"></p>
+  </div>`;
+}
+function prTAnswer(i){
+  const s = prState; if (s.answered) return;
+  s.answered = true;
+  const ok = s.opts[i] === s.right;
+  prCount(ok);
+  const q = s.mode === "q" ? "?" : "";
+  const fb = $("#prFb");
+  fb.style.color = ok ? "var(--green)" : "var(--red)";
+  fb.innerHTML = ok ? "¡Correcto!" : `La forma correcta es: <b>${esc(s.right)}${q}</b>`;
+  say(s.right + q);
+}
+
+/* ---------- 3. Empareja palabras ---------- */
+function prEmpareja(){
+  const seen = new Set();
+  const pool = shuffle(ALL_VOCAB).filter(v => !seen.has(v.en) && seen.add(v.en)).slice(0,6);
+  prState = {pool, sel:null, done:[], L: shuffle(pool.map((_,i) => i)), R: shuffle(pool.map((_,i) => i))};
+  prDrawEmp();
+}
+function prDrawEmp(){
+  const s = prState;
+  const col = (order, key, lab) => order.map(i => {
+    const isDone = s.done.includes(i);
+    const isSel = key === "L" && s.sel === i;
+    const txt = key === "L" ? s.pool[i].en : s.pool[i].es;
+    const act = key === "L" ? `prEmpL(${i})` : `prEmpR(${i})`;
+    return `<button class="chip ${isDone ? "on" : ""} ${isSel ? "sel" : ""}" ${isDone ? "disabled" : ""} onclick="${act}">${esc(txt)}</button>`;
+  }).join("");
+  const allDone = s.done.length === s.pool.length;
+  $("#prArea").innerHTML = `<div class="card pr-card">
+    <p class="small">Toca una palabra en inglés y después su significado en español.</p>
+    <div class="pr-pairs">
+      <div class="pr-col">${col(s.L, "L")}</div>
+      <div class="pr-col">${col(s.R, "R")}</div>
+    </div>
+    <p class="fb" style="color:var(--green)">${allDone ? "¡Completaste el juego!" : ""}</p>
+    <div class="row"><button onclick="prEmpareja()">Nuevas palabras</button></div>
+  </div>`;
+}
+function prEmpL(i){
+  const s = prState; if (s.done.includes(i)) return;
+  s.sel = i; say(s.pool[i].en); prDrawEmp();
+}
+function prEmpR(j){
+  const s = prState; if (s.sel === null || s.done.includes(j)) return;
+  const ok = s.sel === j;
+  prCount(ok);
+  if (ok){ s.done.push(j); } else { toast("No es pareja. Intenta de nuevo."); }
+  s.sel = null; prDrawEmp();
+}
+
+/* ---------- 4. Escucha y completa (canciones) ---------- */
+function prEscucha(){
+  const keys = Object.keys(SONGS).filter(k => SONGS[k].lineas.length > 0);
+  const k = keys[Math.floor(Math.random() * keys.length)];
+  const li = Math.floor(Math.random() * SONGS[k].lineas.length);
+  const line = SONGS[k].lineas[li];
+  const m = line.match(/([A-Za-z]+)[^A-Za-z]*$/);
+  if (!m){ prEscucha(); return; }
+  prState = {k, li, line, word: m[1], before: line.slice(0, m.index), es: SONGS[k].es ? SONGS[k].es[li] : "", shown:false};
+  prDrawEscucha();
+  say(line);
+}
+function prDrawEscucha(){
+  const s = prState;
+  $("#prArea").innerHTML = `<div class="card pr-card">
+    <p class="small">Canción: <b>${esc(SONGS[s.k].titulo)}</b> · Escucha la línea y escribe la última palabra.</p>
+    <p class="pr-fill">${esc(s.before)}<input id="prWord" class="ans" autocomplete="off" spellcheck="false" aria-label="Palabra que falta" placeholder="…" onkeydown="if(event.key==='Enter'){event.preventDefault();prEscCheck()}"></p>
+    <div class="row">
+      <button class="say" data-say="${esc(s.line)}">▶ Escuchar línea</button>
+      <button onclick="prEscCheck()">Comprobar</button>
+      <button class="ghost" onclick="prEscSub()">Ver subtítulo</button>
+      <button class="ghost" onclick="prEscAns()">Ver respuesta</button>
+      <button class="ghost" onclick="prEscucha()">Otra línea</button>
+    </div>
+    <p class="fb" id="prFb"></p>
+    <p class="small" id="prSub"></p>
+  </div>`;
+  setTimeout(() => { const i = $("#prWord"); if (i) i.focus(); }, 30);
+}
+function prEscCheck(){
+  const s = prState, inp = $("#prWord");
+  if (!inp) return;
+  if (!norm(inp.value)){ toast("Escribe la palabra primero."); return; }
+  const ok = norm(inp.value) === norm(s.word);
+  prCount(ok);
+  const fb = $("#prFb");
+  fb.style.color = ok ? "var(--green)" : "var(--red)";
+  fb.innerHTML = ok ? "¡Correcto!" : "Casi. Escucha otra vez o pulsa Ver respuesta.";
+}
+function prEscSub(){
+  const el = $("#prSub"); if (el) el.innerHTML = `Subtítulo: <i>${esc(prState.es)}</i>`;
+}
+function prEscAns(){
+  const inp = $("#prWord"); if (!inp) return;
+  inp.value = prState.word;
+  const fb = $("#prFb"); fb.style.color = "var(--gold)";
+  fb.innerHTML = `La palabra es <b>${esc(prState.word)}</b>.`;
+}
 
 /* ---- js/app.js ---- */
 /* Lógica de la app: router, ruta, ejercicios, vocabulario, verbos, tarjetas */
@@ -20602,7 +20946,7 @@ document.addEventListener("click", e => {
 const RENDER = {
   inicio: renderInicio, ruta: renderRuta, vocabulario: renderVocab, verbos: renderVerbos,
   pronunciacion: renderPron, estrategias: renderEst, canciones: renderSongs,
-  ejercicios: renderEj, tarjetas: renderFlash
+  ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica
 };
 function route(){
   let h = (location.hash || "#inicio").slice(1);
@@ -20711,13 +21055,23 @@ function vcardHTML(v){
 
 function songCard(id){
   const s = SONGS[id];
+  const rows = s.lineas.map((en,i) => `<div class="sl">
+      <button class="say sl-say" data-say="${esc(en)}" aria-label="Escuchar línea ${i+1}">▶</button>
+      <div>
+        <div class="sl-en">${esc(en)}</div>
+        <div class="sl-es">${esc(s.es ? s.es[i] : "")}</div>
+        <div class="sl-pr">${esc(s.pr ? s.pr[i] : "")}</div>
+      </div></div>`).join("");
   return `<div class="card">
     <span class="tag">${s.nivel}</span><span class="tag t">${esc(s.origen)}</span>
     <h3>${s.titulo}</h3>
-    <div class="song-lines">${s.lineas.map(esc).join("<br>")}</div>
+    <div class="song-lines">${rows}</div>
+    <div class="row">
+      <button class="say" data-say="${esc(s.lineas.join('. '))}">▶ Escuchar canción completa</button>
+      <label class="small"><input type="checkbox" checked onchange="this.closest('.card').classList.toggle('sin-es',!this.checked)"> Mostrar subtítulos en español</label>
+    </div>
     <p><b>Significado:</b> ${esc(s.gist)}</p>
     <p><b>Aprendes:</b> ${esc(s.aprende)}</p>
-    <div class="row"><button class="say" data-say="${esc(s.lineas.join('. '))}">▶ Escuchar</button></div>
   </div>`;
 }
 
@@ -20823,19 +21177,64 @@ function renderVocab(){
 /* =========================================================
    VERBOS
    ========================================================= */
-function conj(v, t){
+/* Forma del verbo en los 11 tiempos, en afirmativa, negativa y pregunta, para cada sujeto. */
+const SUBJ_WORD = {I:"I",you:"you",he:"he",she:"she",we:"we",they:"they"};
+function capFirst(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function conjFull(v, t){
   const [b,s,p,pp,ing] = v;
-  const AUX_BE = {I:"am",you:"are",he:"is",she:"is",we:"are",they:"are"};
-  const AUX_HAVE = {I:"have",you:"have",he:"has",she:"has",we:"have",they:"have"};
-  const out = {};
+  const isBe = b === "be";
+  const BE_PRES = {I:"am",you:"are",he:"is",she:"is",we:"are",they:"are"};
+  const BE_PAST = {I:"was",you:"were",he:"was",she:"was",we:"were",they:"were"};
+  const HAVE = {I:"have",you:"have",he:"has",she:"has",we:"have",they:"have"};
+  const out = {aff:{}, neg:{}, q:{}};
+  // "be" no se usa en perfecto continuo ni en futuro continuo: no tiene esas formas.
+  const sinForma = isBe && (t === 5 || t === 9);
   PERSONS.forEach(x => {
-    let f;
-    if (t === 0)      f = b === "be" ? AUX_BE[x] : (x === "he" || x === "she") ? s : b;
-    else if (t === 1) f = b === "be" ? ((x === "I" || x === "he" || x === "she") ? "was" : "were") : p;
-    else if (t === 2) f = AUX_BE[x] + " " + ing;
-    else if (t === 3) f = AUX_HAVE[x] + " " + pp;
-    else              f = "will " + b;
-    out[x] = f;
+    if (sinForma){ out.aff[x] = out.neg[x] = out.q[x] = "—"; return; }
+    const sub = SUBJ_WORD[x];
+    const third = x === "he" || x === "she";
+    let a, n, q;
+    // Cada tiempo define: afirmativa, negativa y pregunta.
+    if (t === 0) {            // presente simple
+      if (isBe) { a = BE_PRES[x]; n = a + " not"; q = capFirst(a) + " " + sub; }
+      else {
+        a = third ? s : b;
+        n = (third ? "does" : "do") + " not " + b;
+        q = (third ? "Does" : "Do") + " " + sub + " " + b;
+      }
+    }
+    else if (t === 1) {       // presente continuo
+      a = BE_PRES[x] + " " + ing; n = BE_PRES[x] + " not " + ing; q = capFirst(BE_PRES[x]) + " " + sub + " " + ing;
+    }
+    else if (t === 2) {       // pasado simple
+      if (isBe) { a = BE_PAST[x]; n = a + " not"; q = capFirst(a) + " " + sub; }
+      else { a = p; n = "did not " + b; q = "Did " + sub + " " + b; }
+    }
+    else if (t === 3) {       // pasado continuo
+      a = BE_PAST[x] + " " + ing; n = BE_PAST[x] + " not " + ing; q = capFirst(BE_PAST[x]) + " " + sub + " " + ing;
+    }
+    else if (t === 4) {       // presente perfecto
+      a = HAVE[x] + " " + pp; n = HAVE[x] + " not " + pp; q = capFirst(HAVE[x]) + " " + sub + " " + pp;
+    }
+    else if (t === 5) {       // presente perfecto continuo
+      a = HAVE[x] + " been " + ing; n = HAVE[x] + " not been " + ing; q = capFirst(HAVE[x]) + " " + sub + " been " + ing;
+    }
+    else if (t === 6) {       // pasado perfecto
+      a = "had " + pp; n = "had not " + pp; q = "Had " + sub + " " + pp;
+    }
+    else if (t === 7) {       // futuro will
+      a = "will " + b; n = "will not " + b; q = "Will " + sub + " " + b;
+    }
+    else if (t === 8) {       // going to
+      a = BE_PRES[x] + " going to " + b; n = BE_PRES[x] + " not going to " + b; q = capFirst(BE_PRES[x]) + " " + sub + " going to " + b;
+    }
+    else if (t === 9) {       // futuro continuo
+      a = "will be " + ing; n = "will not be " + ing; q = "Will " + sub + " be " + ing;
+    }
+    else {                    // condicional
+      a = "would " + b; n = "would not " + b; q = "Would " + sub + " " + b;
+    }
+    out.aff[x] = a; out.neg[x] = n; out.q[x] = q;
   });
   return out;
 }
@@ -20859,13 +21258,14 @@ function renderVerbos(){
   const vi = +$("#vbSel").value || 0;
   const ti = +$("#vbTense").value || 0;
   const v = VERBS[vi], t = TENSES[ti];
-  const c = conj(v, ti);
+  const c = conjFull(v, ti);
   $("#vbOut").innerHTML = `
     <h3 style="margin-top:0">${v[0]} · ${v[5]} <span class="small" style="font-family:var(--body)">(pronunciación: ${v[6]})</span></h3>
     <p class="small"><b>${t[0]}:</b> ${t[1]}</p>
-    <div class="tablewrap" style="margin-top:10px"><table class="mini" style="min-width:0">
-      <thead><tr><th>Persona</th><th>Forma</th></tr></thead>
-      <tbody>${PERSONS.map(x => `<tr><td>${PERSON_LABEL[x]}</td><td><b style="font-size:1.1rem">${c[x]}</b></td></tr>`).join("")}</tbody>
+    ${v[0]==="be" && (ti===5||ti===9) ? `<p class="small">El verbo <b>be</b> no tiene esta forma en inglés: usa el tiempo simple que le corresponde (has been, will be).</p>` : ""}
+    <div class="tablewrap" style="margin-top:10px"><table class="mini conj">
+      <thead><tr><th>Sujeto</th><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr></thead>
+      <tbody>${PERSONS.map(x => `<tr><td>${PERSON_LABEL[x]}</td><td><b class="cf">${esc(c.aff[x])}</b></td><td>${esc(c.neg[x])}</td><td>${c.q[x] === "—" ? "—" : esc(c.q[x]) + "?"}</td></tr>`).join("")}</tbody>
     </table></div>
     <p style="margin-top:12px"><b>Cuándo usarlo con este verbo:</b> ${esc(v[7])}</p>
     <p><b>Ejemplo:</b> <i>${esc(v[8])}</i></p>
