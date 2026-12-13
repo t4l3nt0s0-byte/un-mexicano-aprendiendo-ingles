@@ -24,8 +24,8 @@ Todo lo hecho y lo pendiente está en [`PLAN.md`](PLAN.md): checklist por bloque
 
 | Niveles | Estado |
 |---|---|
-| 1 a 30 | Lección completa: explicación, vocabulario, ejercicios y canción cuando aplica |
-| 31 a 1000 | Estructura y bloque listos; falta el contenido de cada lección |
+| 1 a 60 | Lección completa: explicación, vocabulario, ejercicios y canción cuando aplica |
+| 61 a 1000 | Estructura y bloque listos; falta el contenido de cada lección |
 
 El progreso (lecciones completadas, ejercicios, cajas de tarjetas) se guarda en el
 `localStorage` del navegador. No hay cuentas ni sincronización entre dispositivos.
@@ -33,15 +33,19 @@ El progreso (lecciones completadas, ejercicios, cajas de tarjetas) se guarda en 
 ## Estructura
 
 ```
-index.html               Página principal (estructura y pestañas)
-css/styles.css           Estilos
-js/app.js                Lógica: router, ruta, ejercicios, vocabulario, verbos, tarjetas
-js/data/base.js          Bloques, lecciones 1-14, canciones, verbos, pronunciación, estrategias
-js/data/lecciones-15-30.js   Lecciones 15 a 30
-js/data/verbos-extra.js      Verbos adicionales
-js/data/canciones-extra.js   Canciones de las lecciones 25, 28 y 29
+index.html               Página lista para usar (un solo archivo: CSS, datos y JavaScript incluidos)
+src/index.html           Plantilla de la página (fuente)
+css/styles.css           Estilos (fuente)
+js/app.js                Lógica (fuente)
+js/data/*.js             Contenido por lotes de lecciones (fuente)
 tools/validar-datos.js   Revisa que el contenido tenga el formato correcto
+tools/construir.js       Genera index.html de un solo archivo a partir de las fuentes
+PLAN.md                  Checklist de avance y pasos para subir
+LICENSE                 Licencia MIT del código
+LICENSE-CONTENIDO.md    Licencia CC BY-NC-SA 4.0 del contenido didáctico
 ```
+
+Para publicar, basta con subir `index.html`. Después de cambiar el contenido, ejecuta `node tools/construir.js`.
 
 ## Ver en local
 
@@ -63,8 +67,8 @@ El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
 
 ## Agregar una lección
 
-Agrega un bloque `LESSONS.push({...})` en `js/data/lecciones-15-30.js` (o en un archivo nuevo
-como `js/data/lecciones-31-45.js`, que debes incluir en `index.html` antes de `js/app.js`):
+Crea un archivo nuevo en `js/data/` con el nombre del lote (por ejemplo `lecciones-61-70.js`); el
+generador lo detecta solo. Dentro escribe bloques `LESSONS.push({...})`:
 
 ```js
 LESSONS.push({
@@ -99,5 +103,7 @@ node tools/validar-datos.js
 
 ## Licencia
 
-Pendiente de definir por el autor. Antes de hacer el repositorio público, elige una licencia
-(por ejemplo MIT o CC BY-NC-SA 4.0) y agrégala como archivo `LICENSE`.
+El proyecto usa dos licencias, una para cada tipo de contenido:
+
+- **Código** (HTML, CSS, JavaScript de `js/app.js`, `src/`, `tools/`): [MIT](LICENSE). Permite usar, copiar, modificar y vender el código, siempre que se conserve el aviso de licencia.
+- **Contenido didáctico** (lecciones, explicaciones, vocabulario, ejercicios y canciones de `js/data/`): [CC BY-NC-SA 4.0](LICENSE-CONTENIDO.md). Permite compartir y adaptar el contenido con crédito al autor, sin uso comercial, y obliga a compartir las adaptaciones con la misma licencia.

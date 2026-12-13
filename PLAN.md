@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-12
+> Última actualización: 2026-12-13
 
 ---
 
@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 40 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas |
+| Lecciones 1 a 60 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,15 +19,15 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 41 a 1000 | ⬜ Pendiente (ver sección 3) |
-| Licencia del repositorio | ⬜ Pendiente (ver sección 4) |
+| Lecciones 61 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
 ---
 
 ## 2. Cómo subir a GitHub
 
-> **Regla de oro (desde hoy):** sube **solo `index.html`** y **`PLAN.md`**. El `index.html`
+> **Regla de oro:** sube **`index.html`**, **`PLAN.md`**, **`README.md`**, **`LICENSE`** y **`LICENSE-CONTENIDO.md`**. El `index.html`
 > ya lleva dentro todo el CSS y el JavaScript, así que no necesita las carpetas `css/` ni `js/`.
 > Si esas carpetas ya subieron antes, no hace falta borrarlas; son solo las fuentes.
 > Por qué: si solo subes `index.html` y no están las carpetas, la página se ve sin estilos y sin datos.
@@ -37,10 +37,10 @@
 
 Ya tienes el repositorio creado, así que solo actualizas dos archivos.
 
-- [ ] 1. Descarga **`index.html`** y **`PLAN.md`** (los adjunté en el chat).
+- [ ] 1. Descarga los cinco archivos que adjunté en el chat: **`index.html`**, **`PLAN.md`**, **`README.md`**, **`LICENSE`** y **`LICENSE-CONTENIDO.md`**.
 - [ ] 2. Abre tu repositorio `ruta-ingles` en GitHub.
 - [ ] 3. Pulsa **Add file → Upload files**.
-- [ ] 4. Arrastra **solo** `index.html` y `PLAN.md`. Si te pregunta si reemplazar, di que sí.
+- [ ] 4. Arrastra los cinco archivos. Si te pregunta si reemplazar, di que sí.
 - [ ] 5. Abajo, pulsa **Commit changes**.
 - [ ] 6. Espera 1 a 2 minutos y recarga tu sitio: `https://TU-USUARIO.github.io/ruta-ingles/`.
 
@@ -64,7 +64,7 @@ Después activa GitHub Pages igual que en el paso 6 de la Opción A.
 
 ### Cómo actualizar después
 
-- [ ] Reemplaza **`index.html`** y **`PLAN.md`** (son los únicos que cambian).
+- [ ] Reemplaza **`index.html`** y **`PLAN.md`** (cambian en cada lote). `README.md`, `LICENSE` y `LICENSE-CONTENIDO.md` solo cuando cambien.
 - [ ] En GitHub: **Add file → Upload files → Commit changes**. (O con git: `git add . && git commit -m "..." && git push`.)
 
 ---
@@ -83,8 +83,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [x] 11 a 20 · Presente continuo, pasado simple, pronunciación, modales, pronombres, mercado, lugares, direcciones, ropa, cuerpo
 - [x] 21 a 30 · Clima, rutina, gustos, some/any/much/many, comparativos, superlativos, pasado de to be, going to, presente perfecto, llamadas
 - [x] 31 a 40 · La casa, muebles, preposiciones, hay/no hay, tareas del hogar, pedir ayuda, describir casa, rentar, servicios y repaso
-- [ ] 41 a 50 · Trabajo y ocupaciones básicas
-- [ ] 51 a 60 · Comidas: desayuno, comida, cena y cocina
+- [x] 41 a 50 · Profesiones, lugares de trabajo, horarios, verbos del trabajo, salario, habilidades, oficina, jefe y clientes, y repaso
+- [x] 51 a 60 · Comidas: desayuno, alimentos, frutas, restaurante, bebidas, cocina, utensilios, sabores, compras y repaso
 - [ ] 61 a 70 · Transporte y moverse en la ciudad
 - [ ] 71 a 80 · Hora exacta y calendario completo
 - [ ] 81 a 90 · Verbos de la vida diaria (repaso con ejemplos nuevos)
@@ -211,7 +211,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 4. Decisiones pendientes (las decide Kevin)
 
-- [ ] **Licencia:** elegir (por ejemplo MIT o CC BY-NC-SA 4.0) y agregar archivo `LICENSE`.
+- [ ] **Licencia:** preparada: MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`). Falta que Kevin confirme la elección y que se suban esos dos archivos.
 - [ ] **Nombre final** de la plataforma (hoy: "Ruta Inglés").
 - [ ] **Repositorio público o privado** en GitHub.
 - [ ] **Audio:** ¿se quedan las voces del navegador o se graban audios con voz nativa?
@@ -222,13 +222,13 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente lote:** niveles 41 a 50 · Trabajo y ocupaciones básicas.
-- **Dónde se escriben las lecciones:** en un archivo nuevo `js/data/lecciones-41-50.js` (el generador lo detecta solo).
+- **Siguiente lote:** niveles 61 a 70 · Transporte y moverse en la ciudad.
+- **Dónde se escriben las lecciones:** en un archivo nuevo `js/data/lecciones-61-70.js` (el generador lo detecta solo).
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
   3. Marcar `[x]` en la sección 3 y anotar el cambio en la sección 6.
-  4. Subir a GitHub solo `index.html` y `PLAN.md`.
+  4. Subir a GitHub `index.html` y `PLAN.md` (y `README.md`, `LICENSE` y `LICENSE-CONTENIDO.md` si cambiaron).
 
 ---
 
@@ -239,4 +239,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-12 | Versión inicial: lecciones 1 a 14. Se separaron CSS, datos y lógica. |
 | 2026-12-12 | Lecciones 15 a 30, 10 verbos nuevos, 3 canciones nuevas, validador, README y este plan. |
 | 2026-12-12 | Se creó el `index.html` de un solo archivo (`tools/construir.js`). Solo se sube `index.html` y `PLAN.md`. |
+| 2026-12-12 | Lote 41 a 50 (profesiones, trabajo, horarios, salario, oficina, repaso). Total: 50 lecciones. |
 | 2026-12-12 | Lote 31 a 40 (casa, muebles, preposiciones, tareas del hogar, rentar casa, servicios, repaso). Total: 40 lecciones. |
+| 2026-12-13 | Lote 51 a 60 (comidas, alimentos, frutas, restaurante, bebidas, cocina, utensilios, sabores, compras, repaso). Total: 60 lecciones. |
+| 2026-12-13 | Se prepararon `LICENSE` (MIT) y `LICENSE-CONTENIDO.md` (CC BY-NC-SA 4.0). README actualizado con la licencia. |
