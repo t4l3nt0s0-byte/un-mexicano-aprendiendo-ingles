@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Bloque 7 terminado: lecciones 1 a 700)
+> Última actualización: 2026-12-13 (Bloque 8 terminado: lecciones 1 a 800)
 
 ---
 
@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 700 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 7 terminados) |
+| Lecciones 1 a 800 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 8 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 701 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 801 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -167,16 +167,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 8 · Opinión y argumento (niveles 701 a 800) · C1
 
-- [ ] 701 a 710 · Expresar acuerdo y desacuerdo
-- [ ] 711 a 720 · Argumentar con razones
-- [ ] 721 a 730 · Hipótesis y especulación: might, could
-- [ ] 731 a 740 · Presentar un tema
-- [ ] 741 a 750 · Narrar anécdotas complejas
-- [ ] 751 a 760 · Describir gráficas y tendencias
-- [ ] 761 a 770 · Resumir textos
-- [ ] 771 a 780 · Debate: concesión y contraargumento
-- [ ] 781 a 790 · Noticias y temas de actualidad
-- [ ] 791 a 800 · Repaso del bloque 8 y examen de bloque
+- [x] 701 a 710 · Expresar acuerdo y desacuerdo
+- [x] 711 a 720 · Argumentar con razones
+- [x] 721 a 730 · Hipótesis y especulación: might, could
+- [x] 731 a 740 · Presentar un tema
+- [x] 741 a 750 · Narrar anécdotas complejas
+- [x] 751 a 760 · Describir gráficas y tendencias
+- [x] 761 a 770 · Resumir textos
+- [x] 771 a 780 · Debate: concesión y contraargumento
+- [x] 781 a 790 · Noticias y temas de actualidad
+- [x] 791 a 800 · Repaso del bloque 8 y examen de bloque
 
 ### Bloque 9 · Matices (niveles 801 a 900) · C1 → C2
 
@@ -219,8 +219,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 701 a 800 · Bloque 8, Opinión y argumento (C1).
-- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-701-725.js`, `lecciones-726-750.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
+- **Siguiente bloque:** niveles 801 a 900 · Bloque 9, Matices (C1 → C2).
+- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-801-825.js`, `lecciones-826-850.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -246,4 +246,5 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
 | 2026-12-13 | Bloque 5 completo (lecciones 401 a 500): condicionales tipo 2 y 3, relativos, voz pasiva, estilo indirecto, phrasal verbs, conectores y gerundio o infinitivo, con repasos y examen del bloque. Total: 500 lecciones, 2001 ejercicios. |
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
+| 2026-12-13 | Bloque 8 completo (lecciones 701 a 800): acuerdo y desacuerdo, argumentos, hipótesis, presentaciones, anécdotas, gráficas y datos, resúmenes, debate, noticias y examen del bloque. Total: 800 lecciones, 3201 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Bloque 7 completo (lecciones 601 a 700): aeropuerto, migración, hotel, renta de auto, banco, trámites, emergencias, restaurante, lugares turísticos, problemas en viaje, y examen del bloque. Total: 700 lecciones, 2801 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
