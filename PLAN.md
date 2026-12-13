@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 400 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 4 terminados) |
+| Lecciones 1 a 500 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 5 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 401 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 501 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -128,16 +128,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 5 · Gramática sólida (niveles 401 a 500) · B1
 
-- [ ] 401 a 410 · Condicional tipo 2 (would)
-- [ ] 411 a 420 · Condicional tipo 3
-- [ ] 421 a 430 · Oraciones de relativo: who, which, that
-- [ ] 431 a 440 · Voz pasiva (presente y pasado)
-- [ ] 441 a 450 · Estilo indirecto (reported speech)
-- [ ] 451 a 460 · Phrasal verbs de uso frecuente I
-- [ ] 461 a 470 · Phrasal verbs de uso frecuente II
-- [ ] 471 a 480 · Conectores: however, although, because
-- [ ] 481 a 490 · Gerundio e infinitivo: enjoy doing, want to do
-- [ ] 491 a 500 · Repaso del bloque 5 y examen de bloque
+- [x] 401 a 410 · Condicional tipo 2: would, were, negativos, preguntas, I wish, could y might, repaso
+- [x] 411 a 420 · Condicional tipo 3: would have, arrepentimientos, may have, contraste con tipo 2, repaso
+- [x] 421 a 430 · Oraciones de relativo: who, which, that, where, whose, omisión y coma
+- [x] 431 a 440 · Voz pasiva: presente, pasado, by, negativos y preguntas, modales, presente perfecto, repaso
+- [x] 441 a 450 · Estilo indirecto: say/tell, cambio de tiempos, preguntas, órdenes, pronombres y noticias
+- [x] 451 a 460 · Phrasal verbs I: get up, look for, turn on, put on, come back, pick up, give up y repaso
+- [x] 461 a 470 · Phrasal verbs II: call off, fill out, check in, bring up, go over, work out, take on, make up y repaso
+- [x] 471 a 480 · Conectores: however, although, because, so, also, while, despite, on the other hand, for example
+- [x] 481 a 490 · Gerundio e infinitivo: enjoy, want to, stop doing o stop to, try, adjetivos y propósito
+- [x] 491 a 500 · Repasos por bloques (condicionales, relativos, pasiva, estilo indirecto, conectores, gerundio) y examen del bloque 5
 
 ### Bloque 6 · Mundo laboral (niveles 501 a 600) · B1 → B2
 
@@ -219,8 +219,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 401 a 500 · Bloque 5, Gramática sólida (B1).
-- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-401-425.js`, `lecciones-426-450.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
+- **Siguiente bloque:** niveles 501 a 600 · Bloque 6, Mundo laboral (B1 → B2).
+- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-501-525.js`, `lecciones-526-550.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -244,3 +244,4 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 2 completo (lecciones 101 a 200): presente simple y continuo, agenda, adverbios, fechas, cantidades, preposiciones, movimiento, deportes e invitaciones, y examen del bloque. Total: 200 lecciones, 801 ejercicios. |
 | 2026-12-13 | Bloque 3 completo (lecciones 201 a 300): pasado regular e irregular, pasado continuo, presente perfecto, futuro con will, condicional tipo 1, going to, used to, historias y examen del bloque. Total: 300 lecciones, 1201 ejercicios. |
 | 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
+| 2026-12-13 | Bloque 5 completo (lecciones 401 a 500): condicionales tipo 2 y 3, relativos, voz pasiva, estilo indirecto, phrasal verbs, conectores y gerundio o infinitivo, con repasos y examen del bloque. Total: 500 lecciones, 2001 ejercicios. |
