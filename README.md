@@ -13,6 +13,10 @@ publicar gratis con GitHub Pages.
 - **Situaciones:** inglés para la escuela, el trabajo, el restaurante, el hospital, los negocios, la tienda y el banco, con más de 100 frases por lugar (con buscador), vocabulario, un diálogo corto con audio y los verbos clave de cada lugar.
 - **Diccionario:** 3,496 palabras frecuentes de la A a la Z, con buscador, filtro por letra, traducción, pronunciación para mexicanos y audio.
 - **Gramática:** 51 reglas de básico a avanzado. Cada una explica qué es, su fórmula y por qué funciona así, con ejemplos con traducción y pronunciación, y un mini-quiz que corrige al instante. Filtro por nivel y buscador.
+- **Entrenar:** escuchar y escribir, ordenar la frase, emparejar, escuchar y elegir, hablar (con reconocimiento de voz del navegador) y repaso de los ejercicios que fallaste.
+- **Diálogos:** 14 conversaciones cortas de la vida diaria, con audio por línea, traducción opcional y preguntas.
+- **Errores comunes de hispanohablantes:** 42 trampas del inglés (falsos amigos, orden, artículos, preposiciones, verbos, plurales y pronunciación), con modo prueba.
+- **Mi progreso:** racha de días, meta diaria, prueba de ubicación, examen por bloque de 100 niveles, velocidad de voz, y exportar o importar tu progreso entre equipos.
 - **Pronunciación para mexicanos:** sonidos difíciles (TH, V, vocales cortas y largas, R, schwa), pares mínimos y acento.
 - **Estrategias de expertos:** técnicas de adquisición de idiomas y memoria, con cómo aplicarlas aquí.
 - **Canciones:** 16 canciones, con subtítulos en español y pronunciación debajo de cada línea. Originales escritas para la ruta y algunas de dominio público.

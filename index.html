@@ -175,6 +175,16 @@ table.conj{min-width:620px;max-width:none}
 .quiz-fb.mal{color:#ff8a8a;font-weight:500}
 #v-reglas select{padding:8px 10px;border-radius:10px}
 
+/* ---------- v9: Entrenar, Diálogos, Errores comunes, Mi progreso ---------- */
+.liga{padding:6px 10px;font-size:.9rem;margin:3px 2px}
+.resalta{outline:3px solid var(--gold);outline-offset:6px;border-radius:14px;transition:outline-color .6s}
+.btn-like{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.btn-like input[type=file]{color:var(--ink);max-width:100%}
+#entArea .chip{font-size:1rem}
+#entArea .chip.on{background:var(--gold);color:#2a1a0e}
+#erArea s{color:var(--muted)}
+#entArea .ex .chip.sel,#v-entrenar .chip.sel{outline:2px solid var(--gold);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -196,6 +206,10 @@ table.conj{min-width:620px;max-width:none}
       <a href="#practica">Práctica</a>
       <a href="#ejercicios">Ejercicios</a>
       <a href="#tarjetas">Tarjetas</a>
+      <a href="#entrenar">Entrenar</a>
+      <a href="#dialogos">Diálogos</a>
+      <a href="#errores">Errores comunes</a>
+      <a href="#progreso">Mi progreso</a>
     </nav>
   </div>
 </header>
@@ -238,6 +252,7 @@ table.conj{min-width:620px;max-width:none}
     <div class="card"><span class="tag">Semana 4</span><h3>Lecciones 12 a 14</h3><p class="small">Pasado simple, pronunciación completa y modales. Cierra cada día con una frase propia.</p></div>
   </div>
 
+  <div class="note"><b>Nuevo:</b> la sección <a href="#entrenar">Entrenar</a> te hace escuchar, ordenar y hablar; <a href="#dialogos">Diálogos</a> y <a href="#errores">Errores comunes</a> son para practicar lo que de verdad usarás; y en <a href="#progreso">Mi progreso</a> haces la prueba de ubicación, tus exámenes por bloque y guardas tu avance.</div>
   <div class="note">Tu progreso (lecciones completadas, ejercicios correctos y tarjetas dominadas) se guarda en este navegador. Si cambias de equipo o borras los datos del navegador, empiezas de nuevo.</div>
   <div class="foot">Ruta Inglés · Contenido original para aprendizaje. Las canciones de dominio público (por ejemplo Twinkle, Row Row Row Your Boat, Mary Had a Little Lamb y Hickory Dickory Dock) son letras antiguas sin derechos vigentes; las demás fueron escritas para esta plataforma.</div>
 </section>
@@ -415,6 +430,76 @@ table.conj{min-width:620px;max-width:none}
   <div class="fc-stats" id="fcStats"></div>
   <div id="flashArea"></div>
   <p class="small">Atajos: <b>Espacio</b> voltea, <b>→</b> la sé, <b>←</b> no la sé.</p>
+</section>
+
+<!-- ============ ENTRENAR ============ -->
+<section class="view" data-view="entrenar" id="v-entrenar">
+  <h2 style="margin-top:0">Entrenar</h2>
+  <p class="lead">Practica lo que <b>oyes</b>, lo que <b>ordenas</b>, lo que <b>eliges</b> y lo que <b>dices</b>. Los errores de tus lecciones se guardan aquí para repasarlos. Cada acierto cuenta para tu meta de hoy.</p>
+  <div class="row" id="entTabs" style="margin:14px 0"></div>
+  <p class="small" id="entPend"></p>
+  <div id="entArea"></div>
+</section>
+
+<!-- ============ DIÁLOGOS ============ -->
+<section class="view" data-view="dialogos" id="v-dialogos">
+  <h2 style="margin-top:0">Diálogos</h2>
+  <p class="lead">Conversaciones cortas de la vida diaria. Escúchalas completas, lee la traducción y contesta las preguntas de comprensión.</p>
+  <div class="row" style="margin:14px 0;gap:10px;flex-wrap:wrap">
+    <select id="dlgSel" aria-label="Diálogo" onchange="dialogoSel()"></select>
+    <label class="small"><input type="checkbox" checked onchange="document.getElementById('dlgOut').classList.toggle('sin-es',!this.checked)"> Mostrar traducción</label>
+  </div>
+  <div id="dlgOut"></div>
+</section>
+
+<!-- ============ ERRORES COMUNES ============ -->
+<section class="view" data-view="errores" id="v-errores">
+  <h2 style="margin-top:0">Errores comunes de hispanohablantes</h2>
+  <p class="lead">Las trampas que más se repiten al hablar inglés: falsos amigos, orden de palabras, artículos, preposiciones, verbos y pronunciación. Revisa la lista o ponte a prueba.</p>
+  <div class="row" id="erTabs" style="margin:14px 0;flex-wrap:wrap"></div>
+  <div class="row"><button onclick="erPruebaNueva()">Ponme a prueba</button><span class="small" id="erScore"></span></div>
+  <div id="erArea" style="margin-top:14px"></div>
+</section>
+
+<!-- ============ MI PROGRESO ============ -->
+<section class="view" data-view="progreso" id="v-progreso">
+  <h2 style="margin-top:0">Mi progreso</h2>
+  <p class="lead">Tu racha, tu meta diaria, tu prueba de ubicación, los exámenes por bloque y tus ajustes. Todo se guarda en este navegador: usa <b>Exportar</b> para llevártelo a otro equipo.</p>
+  <div class="stats" id="progStats"></div>
+
+  <h2>Prueba de ubicación</h2>
+  <div class="card">
+    <p class="small">Veinte preguntas, dos por cada bloque de 100 niveles. Te dice en qué nivel conviene empezar.</p>
+    <div class="row"><button onclick="ubicacionIniciar()">Hacer la prueba</button><span class="small" id="ubiEstado"></span></div>
+  </div>
+
+  <h2>Exámenes por bloque</h2>
+  <p class="small">Diez preguntas de un bloque. Necesitas 8 bien para aprobarlo.</p>
+  <div class="grid" id="cpGrid"></div>
+
+  <div id="quizArea" style="margin-top:14px"></div>
+
+  <h2>Voz y velocidad</h2>
+  <div class="card">
+    <p class="small">La app usa la voz de tu dispositivo. Si suena muy rápida o muy lenta, elige otra velocidad.</p>
+    <div class="row">
+      <select id="velSel" aria-label="Velocidad de la voz" onchange="velCambia(this.value)">
+        <option value="0.7">Lenta</option>
+        <option value="0.85">Normal</option>
+        <option value="1">Rápida</option>
+      </select>
+      <button class="ghost" onclick="velProbar()">Probar voz</button>
+    </div>
+  </div>
+
+  <h2>Guardar y pasar tu progreso</h2>
+  <div class="card">
+    <p class="small">Exporta tu progreso a un archivo ábrelo en otro equipo con <b>Importar</b>. Es una copia manual: no se sincroniza sola.</p>
+    <div class="row">
+      <button onclick="progresoExportar()">Exportar progreso</button>
+      <label class="btn-like"><span class="small">Importar archivo:</span> <input type="file" accept="application/json,.json" onchange="progresoImportar(this)" aria-label="Importar progreso"></label>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -26388,6 +26473,243 @@ DICC.push(
  ["saturday","sábado","SÁ-ter-dei"]
 );
 
+/* ---- js/data/errores-comunes.js ---- */
+/* Errores comunes de hispanohablantes (v9).
+   Campos de cada entrada: [tipo, quiero decir (en español), forma incorrecta (inglés), forma correcta (inglés),
+                            pronunciación MX de la forma correcta, explicación en español] */
+const ERRORES = [
+ ["Falso amigo","Quiero decir «actualmente»:","actually","currently","KÉ-ren-tli","«Actually» significa «en realidad». Para «actualmente» usa currently o now."],
+ ["Falso amigo","Quiero decir «embarazada»:","embarrassed","pregnant","PRÉG-nant","«Embarrassed» significa avergonzado o apenado."],
+ ["Falso amigo","Quiero decir «asistir a una junta»:","assist","attend","a-TÉND","«Assist» significa ayudar. Para asistir a un evento o una junta usa attend."],
+ ["Falso amigo","Quiero decir «librería»:","library","bookstore","BÚK-stor","«Library» es biblioteca. La librería se dice bookstore."],
+ ["Falso amigo","Quiero decir «sensible» (que se afecta fácil):","sensible","sensitive","SÉN-si-tiv","«Sensible» en inglés significa sensato. Lo que se afecta fácil es sensitive."],
+ ["Falso amigo","Quiero decir «carpeta» (para papeles):","carpet","folder","FÓL-der","«Carpet» es alfombra. Una carpeta de papeles es folder."],
+ ["Falso amigo","Quiero decir «éxito»:","exit","success","sak-SÉS","«Exit» es salida. Éxito se dice success."],
+ ["Falso amigo","Quiero decir «fábrica»:","fabric","factory","FÁK-to-ri","«Fabric» es tela. La fábrica se dice factory."],
+ ["Falso amigo","Quiero decir «realizar un sueño»:","realize","fulfill","FÚL-fíl","«Realize» significa darse cuenta. Realizar un sueño se dice fulfill."],
+ ["Falso amigo","Quiero decir «simpático» (agradable):","sympathetic","nice","NÁIS","«Sympathetic» significa compasivo. Simpático se dice nice o friendly."],
+ ["Falso amigo","Quiero decir «resfriado»:","constipated","have a cold","JAV a KÓLD","«Constipated» es estreñido. El resfriado se dice have a cold."],
+ ["Falso amigo","Quiero decir «preparatoria»:","college","high school","JÁI SKÚL","«College» es universidad en Estados Unidos. La preparatoria se dice high school."],
+ ["Falso amigo","Quiero decir «estoy aburrido»:","I'm boring","I'm bored","aim BÓRD","«Boring» describe algo que aburre. Para cómo te sientes usa bored."],
+ ["Orden","Quiero decir «me gusta mucho»:","I like very much it","I like it very much","ai LÁIK it VÉ-ri MÁCH","Cuando el complemento es un pronombre (it), va antes de very much."],
+ ["Orden","Quiero decir «hace mucho frío hoy»:","Is very cold today","It is very cold today","it IS VÉ-ri KÓLD tu-DÉI","El inglés siempre necesita sujeto. Aquí falta it."],
+ ["Orden","Quiero decir «tengo 20 años»:","I have twenty years","I am twenty years old","ai am TUÉN-ti YÍRS OLD","Para la edad se usa to be, no to have."],
+ ["Orden","Quiero decir «¿tienes hambre?»:","Do you have hungry?","Are you hungry?","ar IU JÁN-gri","Hungry es adjetivo: se usa con be, no con have."],
+ ["Orden","Quiero decir «hacer una pregunta»:","Make a question","Ask a question","ASK a KUÉS-chon","Preguntar se dice ask. Make se usa para crear o fabricar algo."],
+ ["Orden","Quiero decir «cometí un error»:","I did a mistake","I made a mistake","ai MÉID a mis-TÉIK","Con mistake se usa make, no do."],
+ ["Orden","Quiero decir «estoy de acuerdo»:","I am agree","I agree","ai a-GRÍ","Agree ya es verbo. No lleva am."],
+ ["Orden","Quiero decir «siempre voy a la escuela»:","I go always to school","I always go to school","ai ÓL-uéis gou tu SKÚL","Los adverbios de frecuencia van antes del verbo principal."],
+ ["Artículo","Quiero decir «me gusta la música» (en general):","I like the music","I like music","ai LÁIK MIÚ-sik","Para hablar de algo en general no se usa the."],
+ ["Artículo","Quiero decir «México es bonito»:","The Mexico is beautiful","Mexico is beautiful","MÉK-si-ko IS BIÚ-ti-ful","Los países normalmente no llevan artículo (hay excepciones, como The United States)."],
+ ["Artículo","Quiero decir «soy maestra»:","I am teacher","I am a teacher","ai am a TÍ-cher","Con profesiones se usa a o an antes del sustantivo."],
+ ["Preposición","Quiero decir «depende de ti»:","depend of you","depend on you","di-PÉND ÁN IU","Depend se usa con on."],
+ ["Preposición","Quiero decir «escucho música»:","listen music","listen to music","LÍ-sen tu MIÚ-sik","Listen necesita to antes del complemento."],
+ ["Preposición","Quiero decir «te espero»:","wait you","wait for you","UÉIT for IU","Wait se usa con for cuando esperas a alguien."],
+ ["Preposición","Quiero decir «llegué a México»:","I arrive to Mexico","I arrive in Mexico","ai a-RÁIV in MÉK-si-ko","Arrive se usa con in (ciudad o país) o con at (lugar)."],
+ ["Preposición","Quiero decir «estoy casado con Ana»:","married with Ana","married to Ana","MÉ-rid tu Á-na","Married se usa con to."],
+ ["Verbo","Quiero decir «él va al trabajo»:","He go to work","He goes to work","hi GÓS tu UÉRK","Con he, she o it se agrega -s al verbo en presente."],
+ ["Verbo","Quiero decir «a ella no le gusta»:","She don't like it","She doesn't like it","shi DÁ-sont LÁIK it","Con he, she o it se usa doesn't, no don't."],
+ ["Verbo","Quiero decir «no fui»:","I didn't went","I didn't go","ai DÍ-dont GÓ","Después de didn't va el verbo base: go."],
+ ["Verbo","Quiero decir «he ido»:","I have went","I have gone","ai JAV GÁN","El participio de go es gone. Went es solo el pasado."],
+ ["Verbo","Quiero decir «ayer fui a la escuela»:","Yesterday I go to school","Yesterday I went to school","YÉS-ter-dei ai UÉNT tu SKÚL","Con yesterday se usa el pasado: went."],
+ ["Plural","Quiero decir «dos niños»:","two childs","two children","tu CHÍL-dren","Child tiene plural irregular: children."],
+ ["Plural","Quiero decir «mucha información»:","many informations","a lot of information","a LOT of in-for-MÉI-shon","Information no tiene plural. Se usa a lot of."],
+ ["Plural","Quiero decir «la gente está lista»:","the people is ready","the people are ready","de PÍ-pol AR RÉ-di","People es plural y lleva are."],
+ ["Pronunciación","Quiero decir «muy»:","berry","very","VÉ-ri","La v se hace con los dientes de arriba sobre el labio de abajo. No suena como b."],
+ ["Pronunciación","Quiero decir «barco» (ship):","chip","ship","SHÍP","La sh es suave, sin el sonido ch de chip. Compara ship con sheep."],
+ ["Pronunciación","Quiero decir «pensar» (think):","tink","think","ZÍNK","Para th pon la lengua entre los dientes. No es t ni s."],
+ ["Expresión","Quiero decir «¿qué edad tienes?»:","How old you are?","How old are you?","jau OLD ar IU","En las preguntas, el verbo va antes del sujeto."],
+ ["Expresión","Quiero decir «me llamo Ana»:","I call me Ana","My name is Ana","mai NÉIM IS Á-na","Para decir tu nombre se usa My name is."]
+];
+
+/* ---- js/data/dialogos.js ---- */
+/* Diálogos cortos de la vida diaria (v9).
+   Cada diálogo: {id, titulo, contexto (id de CONTEXTOS), nivel,
+     lineas: [[hablante, inglés, español, pronunciación MX], ...],
+     preguntas: [[pregunta en español, [opciones en español], índice correcto], ...]} */
+const DIALOGOS = [
+ {id:"escuela-1", titulo:"En clase: el tiempo", contexto:"escuela", nivel:"Básico",
+  lineas:[
+   ["Maestra","Good morning, class. Today we learn about the weather.","Buenos días, clase. Hoy aprendemos sobre el clima.","GUD MÓR-ning, KLÁS. tu-DÉI ui LÉRN a-BÁUT de UÉ-der."],
+   ["Alumno","Teacher, what is the word for nublado?","Maestra, ¿cuál es la palabra para nublado?","TÍ-cher, UÁT IS de UÓRD for NU-BLÁ-do?"],
+   ["Maestra","It is cloudy. Look at the sky.","Está nublado. Mira el cielo.","it IS KLÁU-di. LUK at de SKÁI."],
+   ["Alumno","Oh, I see. And how do you say lluvia?","Ah, ya veo. ¿Y cómo se dice lluvia?","Ou, ai SÍ. and JAU du iu SÉI lluvia?"],
+   ["Maestra","Rain. Very good!","Lluvia. ¡Muy bien!","RÉIN. VÉ-ri GUD!"],
+   ["Alumno","Thank you, teacher.","Gracias, maestra.","ZÁNK IU, TÍ-cher."]
+  ],
+  preguntas:[
+   ["¿Qué tiempo describe la maestra?",["Nublado","Soleado","Lloviendo"],0],
+   ["¿Cómo se dice lluvia en inglés?",["Snow","Rain","Wind"],1]
+  ]},
+ {id:"escuela-2", titulo:"Junta con el maestro", contexto:"escuela", nivel:"Intermedio",
+  lineas:[
+   ["Maestro","Hello, Mr. Lopez. Your daughter is doing well.","Hola, señor López. Su hija va muy bien.","JE-LÓ, MÍS-ter LÓ-pes. IÓR DÁ-ter IS DÚ-in UÉL."],
+   ["Padre","Thank you! Can she improve her English?","¡Gracias! ¿Puede mejorar su inglés?","ZÁNK IU! KAN SHI im-PRÚV JER ÍN-glish?"],
+   ["Maestro","Yes. She should read for twenty minutes every day.","Sí. Debería leer veinte minutos cada día.","IÉS. SHI SHÚD RÍD for TUÉN-ti MÍ-nits EV-ri DÉI."],
+   ["Padre","I understand. We will do that at home.","Entiendo. Lo haremos en casa.","ai ón-der-STÁND. UI UIL DÚ DAT at JÓM."],
+   ["Maestro","Great. See you at the meeting next week.","Excelente. Nos vemos en la reunión la próxima semana.","GREIT. SÍ IU at de MÍ-tin NEKST UÍK."]
+  ],
+  preguntas:[
+   ["¿Cuántos minutos al día debe leer la hija?",["10","20","30"],1],
+   ["¿Qué hará el padre en casa?",["Hablar con la maestra","Practicar la lectura","Comprar libros"],1]
+  ]},
+ {id:"trabajo-1", titulo:"Llegada a la oficina", contexto:"trabajo", nivel:"Básico",
+  lineas:[
+   ["Jefa","Good morning, Ana. How was your weekend?","Buenos días, Ana. ¿Cómo estuvo tu fin de semana?","GUD MÓR-ning, Á-na. JAU UÁS IOR UÍK-end?"],
+   ["Ana","It was relaxing. I went to the beach.","Fue relajante. Fui a la playa.","it UÁS ri-LÁK-sing. ai UÉNT tu de BÍCH."],
+   ["Jefa","Nice! Can you send me the report by noon?","¡Qué bien! ¿Me puedes enviar el reporte antes del mediodía?","NÁIS! KAN IU SÉND mi de ri-PÓRT bai NÚN?"],
+   ["Ana","Of course. I will send it at eleven.","Claro. Lo enviaré a las once.","OF KÓRS. ai UIL SÉND it at i-LÉ-ven."],
+   ["Jefa","Perfect. Thank you.","Perfecto. Gracias.","PÉR-fekt. ZÁNK IU."]
+  ],
+  preguntas:[
+   ["¿A qué hora enviará Ana el reporte?",["A las once","Al mediodía","A las nueve"],0],
+   ["¿Qué hizo Ana el fin de semana?",["Trabajó","Fue a la playa","Estudió"],1]
+  ]},
+ {id:"trabajo-2", titulo:"Entrevista de trabajo", contexto:"trabajo", nivel:"Intermedio",
+  lineas:[
+   ["Entrevistador","Tell me about yourself.","Háblame de ti.","TÉL mi a-BÁUT IUR-SÉLF."],
+   ["Candidato","I am a sales assistant with three years of experience.","Soy asistente de ventas con tres años de experiencia.","ai AM a SÉILS a-SÍS-tant UÍZ ZRÍ YÍRS of ik-SPÍ-rien-si."],
+   ["Entrevistador","Why do you want this job?","¿Por qué quieres este trabajo?","UÁI du IU UÁNT DÍS YÁB?"],
+   ["Candidato","I like to help customers and to work in a team.","Me gusta ayudar a los clientes y trabajar en equipo.","ai LÁIK tu JÉLP KÁS-to-mers ánd tu UÉRK in a TÍM."],
+   ["Entrevistador","When can you start?","¿Cuándo puedes empezar?","UÉN KAN IU STÁRT?"],
+   ["Candidato","I can start next Monday.","Puedo empezar el próximo lunes.","ai KÁN STÁRT NÉKST MÁN-dei."]
+  ],
+  preguntas:[
+   ["¿Cuántos años de experiencia tiene el candidato?",["Uno","Tres","Diez"],1],
+   ["¿Cuándo puede empezar?",["Hoy","El próximo lunes","En dos meses"],1]
+  ]},
+ {id:"restaurante-1", titulo:"Pedir la comida", contexto:"restaurante", nivel:"Básico",
+  lineas:[
+   ["Mesero","Are you ready to order?","¿Ya están listos para ordenar?","AR IU RÉ-di tu Ó-der?"],
+   ["Cliente","Yes. I would like the chicken, please.","Sí. Quisiera el pollo, por favor.","IÉS. ai UÚD LÁIK de CHÍ-kin, PLÍS."],
+   ["Mesero","Would you like something to drink?","¿Desea algo de tomar?","UÚD IU LÁIK SÁM-zing tu DRÍNK?"],
+   ["Cliente","A glass of water, please, and an orange juice.","Un vaso de agua, por favor, y un jugo de naranja.","a GLÁS of UÓ-ter, PLÍS, and an Ó-rench YÚS."],
+   ["Mesero","Anything else?","¿Algo más?","É-ni-zing ÉLS?"],
+   ["Cliente","No, thanks. Can I have the bill, please?","No, gracias. ¿Me trae la cuenta, por favor?","NÓ, ZÁNKS. KÁN ai JAV de BÍL, PLÍS?"]
+  ],
+  preguntas:[
+   ["¿Qué comida pidió el cliente?",["Pollo","Pescado","Pizza"],0],
+   ["¿Qué bebidas pidió?",["Café","Agua y jugo de naranja","Té"],1]
+  ]},
+ {id:"restaurante-2", titulo:"Pagar la cuenta", contexto:"restaurante", nivel:"Intermedio",
+  lineas:[
+   ["Cliente","Excuse me, the food was delicious.","Disculpe, la comida estaba deliciosa.","ex-KYÚS mi, de FÚD UÁS di-LÍ-shus."],
+   ["Mesero","Thank you! Are you paying together?","¡Gracias! ¿Van a pagar juntos?","ZÁNK IU! AR IU PÉI-in tu-GÉ-zer?"],
+   ["Cliente","No, separately. I will pay with card.","No, por separado. Pagaré con tarjeta.","NÓ, SÉ-pa-ré-tli. ai UIL PÉI UÍZ KÁRD."],
+   ["Mesero","No problem. Do you want the receipt?","No hay problema. ¿Quiere el recibo?","NÓ PRÁ-blem. DÚ IU UÁNT de ri-SÍT?"],
+   ["Cliente","Yes, please.","Sí, por favor.","IÉS, PLÍS."],
+   ["Mesero","Here you go. Have a nice day!","Aquí tiene. ¡Que tenga un buen día!","JÍR IU GÓ. JAV a NÁIS DÉI!"]
+  ],
+  preguntas:[
+   ["¿Cómo va a pagar el cliente?",["En efectivo","Con tarjeta","Con cheque"],1],
+   ["¿Qué pide el cliente al final?",["La cuenta","El recibo","El menú"],1]
+  ]},
+ {id:"hospital-1", titulo:"Cita con el doctor", contexto:"hospital", nivel:"Intermedio",
+  lineas:[
+   ["Doctor","Good afternoon. What seems to be the problem?","Buenas tardes. ¿Cuál es el problema?","GUD AF-ter-NÚN. UÁT SÍMS tu bi de PRÁ-blem?"],
+   ["Paciente","I have a headache and a fever since yesterday.","Tengo dolor de cabeza y fiebre desde ayer.","ai JAV a JÉD-éik and a FÍ-ver SÍNS YÉS-ter-dei."],
+   ["Doctor","Do you have a cough too?","¿También tiene tos?","DÚ IU JAV a KÓF TÚ?"],
+   ["Paciente","Yes, a little.","Sí, un poco.","IÉS, a LÍ-tol."],
+   ["Doctor","Take this medicine twice a day, after meals.","Tome este medicamento dos veces al día, después de comer.","TÉIK DÍS MÉ-di-sin TUÁIS a DÉI, Á-f-ter MÍLS."],
+   ["Paciente","Thank you, doctor. Should I come back?","Gracias, doctor. ¿Debo regresar?","ZÁNK IU, DÁK-ter. SHÚD ai KÁM BÁK?"]
+  ],
+  preguntas:[
+   ["¿Desde cuándo tiene fiebre?",["Desde hoy","Desde ayer","Desde la semana pasada"],1],
+   ["¿Cada cuánto debe tomar la medicina?",["Una vez al día","Dos veces al día","Tres veces al día"],1]
+  ]},
+ {id:"hospital-2", titulo:"Llegada a urgencias", contexto:"hospital", nivel:"Básico",
+  lineas:[
+   ["Enfermera","Hi. Please fill out this form.","Hola. Por favor llene este formulario.","JAI. PLÍS FÍL AUT DÍS FÓRM."],
+   ["Paciente","Sure. Do I need to sign here?","Claro. ¿Tengo que firmar aquí?","SHÚR. DÚ ai NÍD tu SÁIN JÍR?"],
+   ["Enfermera","Yes, and write your name and your date of birth.","Sí, y escriba su nombre y su fecha de nacimiento.","IÉS, and RÁIT IÓR NÉIM and IÓR DÉIT of BÉRZ."],
+   ["Paciente","Okay. Is it an emergency?","Bien. ¿Es una emergencia?","ÓU-KÉI. IS it an i-MÉR-yen-si?"],
+   ["Enfermera","Let me check your blood pressure first.","Primero déjeme revisar su presión arterial.","LÉT mi CHÉK IÓR BLÁD PRÉ-shur FÉRST."],
+   ["Paciente","Thank you. I feel very tired.","Gracias. Me siento muy cansado.","ZÁNK IU. ai FÍL VÉ-ri TÁI-erd."]
+  ],
+  preguntas:[
+   ["¿Qué debe hacer el paciente primero?",["Firmar aquí","Llenar el formulario","Pagar"],1],
+   ["¿Cómo se siente el paciente?",["Con frío","Muy cansado","Con dolor de espalda"],1]
+  ]},
+ {id:"tienda-1", titulo:"Comprar una chamarra", contexto:"tienda", nivel:"Básico",
+  lineas:[
+   ["Vendedora","Can I help you?","¿Le puedo ayudar?","KÁN ai JÉLP IU?"],
+   ["Cliente","Yes, I am looking for a jacket in medium.","Sí, busco una chamarra talla mediana.","IÉS, ai AM LÚ-kin for a YÁ-ket in MÍ-diom."],
+   ["Vendedora","We have this one in blue and black.","Tenemos esta en azul y negro.","UI JAV DÍS UÁN in BLÚ and BLÁK."],
+   ["Cliente","How much is it?","¿Cuánto cuesta?","JÁU MÁCH IS it?"],
+   ["Vendedora","It is eight hundred pesos, but it is on sale.","Cuesta ochocientos pesos, pero está en oferta.","it IS ÉIT JÁN-dred PÉ-sos, BÁT it IS ÓN SÉIL."],
+   ["Cliente","Great. Can I try it on?","Excelente. ¿Puedo probármela?","GREIT. KÁN ai TRÁI it ÓN?"]
+  ],
+  preguntas:[
+   ["¿Qué talla busca el cliente?",["Chica","Mediana","Grande"],1],
+   ["¿Qué color NO aparece en el diálogo?",["Azul","Negro","Rojo"],2]
+  ]},
+ {id:"tienda-2", titulo:"Devolver unos zapatos", contexto:"tienda", nivel:"Intermedio",
+  lineas:[
+   ["Cajero","Hello. How can I help you?","Hola. ¿En qué le puedo ayudar?","JE-LÓ. JAU KÁN ai JÉLP IU?"],
+   ["Cliente","I want to return these shoes. They are too small.","Quiero devolver estos zapatos. Son muy chicos.","ai UÁNT tu ri-TÉRN DÍS SHÚS. DÉI AR TÚ SMÓL."],
+   ["Cajero","Do you have the receipt?","¿Tiene el recibo?","DÚ IU JAV de ri-SÍT?"],
+   ["Cliente","Yes, here it is.","Sí, aquí está.","IÉS, JÍR it IS."],
+   ["Cajero","Okay. I can give you a refund or another size.","Bien. Le puedo dar un reembolso o otra talla.","ÓU-KÉI. ai KÁN GÍV IU a RÍ-fand OR a-NÓ-ter SÁIS."],
+   ["Cliente","I prefer another size, please.","Prefiero otra talla, por favor.","ai pri-FÉR a-NÓ-ter SÁIS, PLÍS."]
+  ],
+  preguntas:[
+   ["¿Por qué quiere devolver los zapatos?",["Son muy grandes","Son muy chicos","Están sucios"],1],
+   ["¿Qué prefiere el cliente?",["Reembolso","Otra talla","Otro color"],1]
+  ]},
+ {id:"banco-1", titulo:"Abrir una cuenta", contexto:"banco", nivel:"Intermedio",
+  lineas:[
+   ["Ejecutiva","Good morning. How may I help you?","Buenos días. ¿En qué le puedo ayudar?","GUD MÓR-ning. JAU MÉI ai JÉLP IU?"],
+   ["Cliente","I want to open a savings account.","Quiero abrir una cuenta de ahorros.","ai UÁNT tu Ó-pen a SÉI-vings a-KÁUNT."],
+   ["Ejecutiva","Sure. I need your ID and your address.","Claro. Necesito su identificación y su dirección.","SHÚR. ai NÍD IÓR ÁI-DÍ and IÓR a-DRÉS."],
+   ["Cliente","Here is my ID. My address is on the card.","Aquí está mi identificación. Mi dirección está en la tarjeta.","JÍR IS mai ÁI-DÍ. mai a-DRÉS IS ón de KÁRD."],
+   ["Ejecutiva","Perfect. Please sign here.","Perfecto. Por favor firme aquí.","PÉR-fekt. PLÍS SÁIN JÍR."],
+   ["Cliente","Thank you. When can I use my card?","Gracias. ¿Cuándo puedo usar mi tarjeta?","ZÁNK IU. UÉN KÁN ai IÚS mai KÁRD?"]
+  ],
+  preguntas:[
+   ["¿Qué tipo de cuenta quiere abrir?",["De cheques","De ahorros","De inversión"],1],
+   ["¿Qué le pide la ejecutiva que haga?",["Firmar aquí","Pagar","Llamar"],0]
+  ]},
+ {id:"banco-2", titulo:"Hacer una transferencia", contexto:"banco", nivel:"Intermedio",
+  lineas:[
+   ["Cajero","What would you like to do today?","¿Qué le gustaría hacer hoy?","UÁT UÚD IU LÁIK tu DÚ tu-DÉI?"],
+   ["Cliente","I want to transfer money to my sister.","Quiero transferir dinero a mi hermana.","ai UÁNT tu trans-FÉR MÁ-ni tu mai SÍS-ter."],
+   ["Cajero","What is the account number?","¿Cuál es el número de cuenta?","UÁT IS di a-KÁUNT NÁM-ber?"],
+   ["Cliente","It ends in four five six.","Termina en cuatro cinco seis.","it ÉNDS in FÓR FÁIV SÍKS."],
+   ["Cajero","Okay. The fee is ten pesos.","Bien. La comisión es de diez pesos.","ÓU-KÉI. de FÍ IS TÉN PÉ-sos."],
+   ["Cliente","That is fine. Thank you.","Está bien. Gracias.","DÁT IS FÁIN. ZÁNK IU."]
+  ],
+  preguntas:[
+   ["¿Qué quiere hacer el cliente?",["Abrir una cuenta","Transferir dinero","Pagar un préstamo"],1],
+   ["¿Cuánto cuesta la comisión?",["Cinco pesos","Diez pesos","Veinte pesos"],1]
+  ]},
+ {id:"negocios-1", titulo:"Reunión con un cliente", contexto:"negocios", nivel:"Avanzado",
+  lineas:[
+   ["Vendedor","Thanks for coming to our meeting.","Gracias por venir a nuestra reunión.","ZÁNKS for KÁ-min tu AUR MÍ-tin."],
+   ["Cliente","Thank you for the invitation. Let's talk about the contract.","Gracias por la invitación. Hablemos del contrato.","ZÁNK IU for de in-vi-TÉI-shon. LÉTS TÓK a-BÁUT de KÁN-trakt."],
+   ["Vendedor","We can offer a good price for twelve months.","Podemos ofrecer un buen precio por doce meses.","UÍ KÁN Ó-fer a GUD PRÁIS for TUÉLV MÁNTS."],
+   ["Cliente","That sounds reasonable. When can we sign?","Suena razonable. ¿Cuándo podemos firmar?","DÁT SÁUNDS RÍ-son-a-bol. UÉN KÁN UI SÁIN?"],
+   ["Vendedor","Next Friday, if the budget is approved.","El próximo viernes, si el presupuesto está aprobado.","NÉKST FRÁI-dei, if de BÁ-yet IS a-PRÚVD."],
+   ["Cliente","Perfect. I will send the final details by email.","Perfecto. Enviaré los detalles finales por correo.","PÉR-fekt. ai UIL SÉND de FÁI-nal DÍ-téils bai Í-meil."]
+  ],
+  preguntas:[
+   ["¿Cuántos meses dura la oferta?",["Seis","Doce","Veinticuatro"],1],
+   ["¿Cómo enviará el cliente los detalles?",["Por teléfono","Por correo","En persona"],1]
+  ]},
+ {id:"negocios-2", titulo:"Presentación de un equipo", contexto:"negocios", nivel:"Intermedio",
+  lineas:[
+   ["Gerente","Let me introduce our new team member.","Permítanme presentar a nuestro nuevo miembro del equipo.","LÉT mi ÍN-tro-DÚS AUR NIÚ TÍM MÉM-ber."],
+   ["Empleado","Hi everyone. I am the new marketing assistant.","Hola a todos. Soy la nueva asistente de mercadotecnia.","JAI ÉV-ri-UÁN. ai AM de NIÚ MÁR-ke-tin a-SÍS-tant."],
+   ["Gerente","Welcome! Your desk is next to the window.","¡Bienvenido! Tu escritorio está junto a la ventana.","UÉL-kom! IÓR DÉSK IS NÉKST tu de UÍN-dou."],
+   ["Empleado","Thank you. Who should I ask about the schedule?","Gracias. ¿A quién debo preguntar por el horario?","ZÁNK IU. JÚ SHÚD ai ÁSK a-BÁUT de SKÉ-yul?"],
+   ["Gerente","Ask Laura. She is in charge of planning.","Pregúntale a Laura. Ella está a cargo de la planeación.","ÁSK LÁU-ra. SHI IS in CHÁRDY of PLÁ-nin."],
+   ["Empleado","Great. I'm excited to start.","Excelente. Estoy emocionado por empezar.","GREIT. aim ik-SÁI-ted tu STÁRT."]
+  ],
+  preguntas:[
+   ["¿Dónde está el escritorio del empleado?",["Junto a la ventana","En el baño","En la sala de juntas"],0],
+   ["¿A quién debe preguntar sobre el horario?",["Al gerente","A Laura","Al jefe de ventas"],1]
+  ]}
+];
+
 /* ---- js/practica.js ---- */
 /* =========================================================
    PRÁCTICA INTERACTIVA: cuatro juegos cortos
@@ -26590,6 +26912,587 @@ function prEscAns(){
   fb.innerHTML = `La palabra es <b>${esc(prState.word)}</b>.`;
 }
 
+/* ---- js/nuevo.js ---- */
+/* =========================================================
+   VERSIÓN 9: Entrenar, Diálogos, Errores comunes y Mi progreso
+   (ubicación, exámenes por bloque, racha, meta diaria, voz,
+   exportar e importar). Se carga antes de app.js.
+   OJO: estas funciones no tocan store, prog ni EXS al cargar;
+   solo al llamarse desde el router o desde los botones.
+   ========================================================= */
+
+const META_DIA = 10;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+/* Gramática ↔ lecciones: número de regla (índice en REGLAS) → niveles donde se practica */
+const LIGA = {
+  0:[8,11], 1:[6], 2:[15], 5:[15], 6:[7], 7:[8,22], 8:[8,101,102], 9:[7,34],
+  11:[4], 12:[9], 13:[24], 14:[10,112], 15:[11,121,123], 16:[130], 17:[27],
+  18:[201,202,203], 19:[211,212,213,214], 20:[205], 21:[241,242,243], 22:[28,261,262],
+  23:[14,722], 24:[14,381,723], 25:[25], 26:[26], 27:[153,154], 29:[122,481],
+  30:[29,231,233], 31:[236], 32:[221,223,228], 33:[741], 37:[251,252,253,254],
+  38:[402,415], 39:[729], 40:[265,266,267,268], 41:[431,432,433,434],
+  42:[441,442,443,444], 43:[421,422,423,426], 44:[451,452,453,454],
+  45:[861,862,863,864], 46:[851,852,853,857,858,859], 47:[842,844],
+  49:[471,477,480], 50:[857]
+};
+
+/* ---------- utilidades ---------- */
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function diaKey(d){
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function frasesPool(max){
+  return CONTEXTOS.flatMap(c => c.frases).filter(f => {
+    const n = f[0].split(" ").length;
+    return n >= 3 && n <= (max || 12) && !/[\/→]/.test(f[0]);
+  });
+}
+function vozPreferida(){
+  if (!("speechSynthesis" in window)) return null;
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
+  return vs.find(v => /natural|google|aria|jenny|samantha|zira/i.test(v.name)) || vs[0] || null;
+}
+function velocidad(){
+  const v = Number(store.get("ruta.vel", 0.85));
+  return v > 0 ? v : 0.85;
+}
+function sayQueue(textos){
+  try{
+    if (!("speechSynthesis" in window)) { toast("Este navegador no tiene voz."); return; }
+    speechSynthesis.cancel();
+    const voz = vozPreferida();
+    textos.forEach(t => {
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = "en-US"; u.rate = velocidad();
+      if (voz) u.voice = voz;
+      speechSynthesis.speak(u);
+    });
+  }catch(e){ toast("El audio no está disponible aquí."); }
+}
+
+/* ---------- actividad: racha y meta diaria ---------- */
+function registrarActividad(){
+  const a = store.get("ruta.actividad", {});
+  const k = diaKey();
+  a[k] = (a[k] || 0) + 1;
+  store.set("ruta.actividad", a);
+}
+function rachaDias(){
+  const a = store.get("ruta.actividad", {});
+  const d = new Date();
+  let n = 0;
+  if (!a[diaKey(d)]) d.setDate(d.getDate() - 1); /* hoy aún no cuenta: la racha viene de ayer */
+  while (a[diaKey(d)] > 0){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function metaHoy(){
+  const a = store.get("ruta.actividad", {});
+  return Math.min(a[diaKey()] || 0, META_DIA);
+}
+function statsExtraHTML(){
+  const r = rachaDias();
+  return `<div class="stat"><b>${r} ${r === 1 ? "día" : "días"}</b><span>Racha de estudio</span></div>
+  <div class="stat"><b>${metaHoy()} / ${META_DIA}</b><span>Meta de hoy (aciertos)</span></div>`;
+}
+
+/* ---------- errores pendientes (para Repaso) ---------- */
+function erroresGet(){ return store.get("ruta.errores", []); }
+function registrarError(key){
+  const e = erroresGet();
+  if (!e.includes(key)){ e.push(key); store.set("ruta.errores", e); }
+}
+function quitarError(key){
+  store.set("ruta.errores", erroresGet().filter(k => k !== key));
+}
+
+/* ---------- gramática ↔ lecciones ---------- */
+function ligaReglas(n){
+  return Object.keys(LIGA).filter(i => LIGA[i].includes(n)).map(Number);
+}
+function ligaHTML(i){
+  const ls = LIGA[i] || [];
+  if (!ls.length) return `<p class="small">Aún no hay una lección dedicada a este tema.</p>`;
+  return `<p class="small"><b>Practícalo en:</b> ${ls.map(n => `<button class="ghost liga" onclick="openLesson(${n})">Nivel ${n}</button>`).join(" ")}</p>`;
+}
+function reglasDeLeccionHTML(n){
+  const rs = ligaReglas(n);
+  if (!rs.length) return "";
+  return `<div class="note">Gramática de este nivel: ${rs.map(i => `<button class="ghost liga" onclick="irRegla(${i})">${esc(REGLAS[i].titulo)}</button>`).join(" ")}</div>`;
+}
+function irRegla(i){
+  location.hash = "reglas";
+  setTimeout(() => {
+    const el = document.getElementById("regla-" + i);
+    if (el){ el.scrollIntoView({behavior:"smooth", block:"start"}); el.classList.add("resalta"); }
+  }, 200);
+}
+
+/* ---------- motor de preguntas (una a la vez) ---------- */
+let qz = null;
+function quizIniciar(titulo, items, cuenta, onEnd){
+  qz = {titulo, items, i:0, ok:0, hechos:[], checked:false, cuenta, onEnd};
+  quizDibuja();
+}
+function quizDibuja(){
+  const box = $("#quizArea");
+  if (!box || !qz) return;
+  if (qz.i >= qz.items.length){ quizFin(); return; }
+  const it = qz.items[qz.i];
+  const input = `<input class="ans" id="qz-in" autocomplete="off" spellcheck="false" aria-label="Tu respuesta" onkeydown="if(event.key==='Enter'){event.preventDefault();quizComprueba()}">`;
+  const p = it.prompt.includes("___") ? esc(it.prompt).replace("___", input) : esc(it.prompt) + " " + input;
+  box.innerHTML = `<div class="ex">
+    <span class="tag">${esc(qz.titulo)} · ${qz.i + 1} de ${qz.items.length}</span>
+    <p class="q">${p}</p>
+    <div class="row"><button id="qz-btn" onclick="quizComprueba()">Comprobar</button><span class="fb" id="qz-fb"></span></div>
+  </div>`;
+  const inp = document.getElementById("qz-in");
+  if (inp) inp.focus();
+}
+function quizComprueba(){
+  if (!qz) return;
+  if (qz.checked){ qz.i++; qz.checked = false; quizDibuja(); return; }
+  const inp = document.getElementById("qz-in");
+  const val = inp ? norm(inp.value) : "";
+  if (!val){ toast("Escribe tu respuesta primero."); return; }
+  const it = qz.items[qz.i];
+  const ok = it.ans.some(a => norm(a) === val);
+  qz.checked = true;
+  qz.hechos[qz.i] = ok;
+  if (ok){ qz.ok++; if (qz.cuenta) registrarActividad(); }
+  else if (qz.cuenta && it.key) registrarError(it.key);
+  document.getElementById("qz-fb").innerHTML = ok ? "<b>¡Correcto!</b>" : "Respuesta: <b>" + esc(it.ans[0]) + "</b>";
+  const btn = document.getElementById("qz-btn");
+  btn.textContent = qz.i + 1 < qz.items.length ? "Siguiente →" : "Ver resultado";
+  btn.focus();
+}
+function quizFin(){
+  const res = {ok: qz.ok, total: qz.items.length, hechos: qz.hechos, items: qz.items, titulo: qz.titulo};
+  const fin = qz.onEnd;
+  qz = null;
+  fin(res);
+}
+
+/* ---------- Mi progreso: ubicación y exámenes por bloque ---------- */
+function clavesDeBloque(b){
+  return Object.keys(EXS).filter(k => { const n = Number(k.split("-")[0]); return n > b * 100 && n <= b * 100 + 100; });
+}
+function ubicacionIniciar(){
+  const items = [];
+  for (let b = 0; b < 10; b++){
+    shuffle(clavesDeBloque(b)).slice(0, 2).forEach(k => items.push({prompt: EXS[k].prompt, ans: EXS[k].ans, key: k, bloque: b}));
+  }
+  quizIniciar("Prueba de ubicación", items, false, ubicacionFin);
+}
+function ubicacionFin(res){
+  const porBloque = Array.from({length: 10}, (_, b) => res.items.filter((it, i) => it.bloque === b && res.hechos[i]).length);
+  let inicio = porBloque.findIndex(x => x < 2);
+  if (inicio < 0) inicio = 9;
+  store.set("ruta.ubi", {fecha: diaKey(), aciertos: porBloque, inicio});
+  $("#quizArea").innerHTML = `<div class="card">
+    <h3>Tu resultado</h3>
+    <p>Te conviene empezar en el <b>nivel ${inicio * 100 + 1}</b> (bloque ${inicio + 1}). Es una orientación: si quieres, empieza desde el nivel 1.</p>
+    <div class="tablewrap"><table class="mini"><thead><tr><th>Bloque</th><th>Niveles</th><th>Aciertos</th><th>Estado</th></tr></thead><tbody>
+    ${porBloque.map((a, b) => `<tr><td>${b + 1}</td><td>${b * 100 + 1} a ${b * 100 + 100}</td><td>${a} de 2</td><td>${a === 2 ? "Dominado" : a === 1 ? "En proceso" : "Aún no"}</td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="row" style="margin-top:12px"><button onclick="openLesson(${inicio * 100 + 1})">Empezar en el nivel ${inicio * 100 + 1}</button><button class="ghost" onclick="openLesson(1)">Empezar desde el nivel 1</button></div>
+  </div>`;
+  renderProgreso();
+}
+function examenBloque(b){
+  const items = shuffle(clavesDeBloque(b)).slice(0, 10).map(k => ({prompt: EXS[k].prompt, ans: EXS[k].ans, key: k}));
+  quizIniciar("Examen del bloque " + (b + 1), items, true, res => examenFin(b, res));
+}
+function examenFin(b, res){
+  const aprobado = res.ok >= 8;
+  const cps = store.get("ruta.checkpoints", {});
+  if (aprobado) cps[b] = {fecha: diaKey(), ok: res.ok};
+  store.set("ruta.checkpoints", cps);
+  $("#quizArea").innerHTML = `<div class="card">
+    <h3>${aprobado ? "¡Aprobado!" : "Aún no"}</h3>
+    <p>Tuviste ${res.ok} de ${res.total} bien. Para aprobar el bloque ${b + 1} necesitas 8.</p>
+    <p class="small">${aprobado ? "El bloque quedó marcado como aprobado." : "Repasa tus errores en Entrenar (Repaso de errores) y vuelve a intentarlo."}</p>
+    <div class="row"><button onclick="examenBloque(${b})">Intentar otra vez</button></div>
+  </div>`;
+  renderProgreso();
+}
+function renderProgreso(){
+  const ubi = store.get("ruta.ubi", null);
+  const cps = store.get("ruta.checkpoints", {});
+  $("#progStats").innerHTML = statsExtraHTML()
+    + `<div class="stat"><b>${prog.done.length} / ${LESSONS.length}</b><span>Lecciones completadas</span></div>`
+    + `<div class="stat"><b>${Object.keys(cps).length} / 10</b><span>Bloques aprobados</span></div>`;
+  $("#ubiEstado").textContent = ubi ? `Última prueba (${ubi.fecha}): conviene empezar en el nivel ${ubi.inicio * 100 + 1}.` : "Aún no la has hecho.";
+  $("#cpGrid").innerHTML = Array.from({length: 10}, (_, b) => {
+    const c = cps[b];
+    return `<div class="card"><span class="tag ${c ? "t" : ""}">${c ? "Aprobado" : "Pendiente"}</span>
+      <h3>Bloque ${b + 1}</h3><p class="small">Niveles ${b * 100 + 1} a ${b * 100 + 100}</p>
+      ${c ? `<p class="small">Aprobado el ${c.fecha} con ${c.ok} de 10.</p>` : ""}
+      <button class="ghost" onclick="examenBloque(${b})">${c ? "Repetir examen" : "Hacer examen"}</button></div>`;
+  }).join("");
+  const sel = $("#velSel");
+  if (sel) sel.value = String(velocidad());
+}
+function velCambia(v){ store.set("ruta.vel", Number(v)); toast("Velocidad guardada."); }
+function velProbar(){ say("Hello! Nice to meet you."); }
+
+/* ---------- Mi progreso: exportar e importar ---------- */
+const CLAVES_PROGRESO = ["ruta.prog","ruta.caja","ruta.errores","ruta.actividad","ruta.ubi","ruta.checkpoints","ruta.vel"];
+function progresoExportar(){
+  const datos = {};
+  CLAVES_PROGRESO.forEach(k => { const v = localStorage.getItem(k); if (v !== null) datos[k] = JSON.parse(v); });
+  const blob = new Blob([JSON.stringify({app: "ruta-ingles", version: 9, fecha: diaKey(), datos}, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "ruta-ingles-progreso-" + diaKey() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Progreso exportado. Guarda ese archivo.");
+}
+function progresoImportar(input){
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const lector = new FileReader();
+  lector.onload = () => {
+    try{
+      const d = JSON.parse(lector.result);
+      if (!d || d.app !== "ruta-ingles" || !d.datos) throw new Error("archivo no válido");
+      CLAVES_PROGRESO.forEach(k => { if (d.datos[k] !== undefined && d.datos[k] !== null) localStorage.setItem(k, JSON.stringify(d.datos[k])); });
+      toast("Progreso importado. Recargando…");
+      setTimeout(() => location.reload(), 700);
+    }catch(e){ toast("Ese archivo no es un progreso válido de Ruta Inglés."); }
+  };
+  lector.readAsText(f);
+}
+
+/* ---------- Entrenar ---------- */
+const ENT_MODOS = [["escucha","Escucha y escribe"],["orden","Ordena la frase"],["empareja","Empareja"],["opcion","Escucha y elige"],["habla","Habla"],["repaso","Repaso de errores"]];
+let entModo = "escucha";
+let ent = {};
+
+function renderEntrenar(){
+  const tabs = $("#entTabs");
+  if (!tabs.innerHTML) tabs.innerHTML = ENT_MODOS.map(([k, t]) => `<button data-ent="${k}" onclick="entModoSel('${k}')">${t}</button>`).join("");
+  entModoSel(entModo);
+}
+function entModoSel(k){
+  entModo = k;
+  document.querySelectorAll("#entTabs button").forEach(b => b.classList.toggle("ghost", b.dataset.ent !== k));
+  $("#entPend").textContent = `Errores pendientes de repaso: ${erroresGet().length} · Meta de hoy: ${metaHoy()} de ${META_DIA} aciertos`;
+  const modos = {escucha: entEscucha, orden: entOrden, empareja: entEmpareja, opcion: entOpcion, habla: entHabla, repaso: entRepaso};
+  modos[k]();
+}
+
+/* 1. Escucha y escribe */
+function entEscucha(){
+  const f = pick(frasesPool(12));
+  ent = {en: f[0], es: f[1]};
+  $("#entArea").innerHTML = `<div class="ex">
+    <span class="tag">Escucha y escribe</span>
+    <p class="small">Toca Escuchar, escribe lo que oyes y pulsa Comprobar. Puedes repetir el audio las veces que quieras.</p>
+    <div class="row"><button class="say" data-say="${esc(ent.en)}">▶ Escuchar</button></div>
+    <p class="q"><input class="ans" id="ent-in" autocomplete="off" spellcheck="false" aria-label="Lo que escuchaste" onkeydown="if(event.key==='Enter'){event.preventDefault();entEscuchaComprueba()}"></p>
+    <div class="row"><button onclick="entEscuchaComprueba()">Comprobar</button><button class="ghost" onclick="entEscuchaMuestra()">Mostrar respuesta</button><button class="ghost" onclick="entEscucha()">Otra frase</button><span class="fb" id="ent-fb"></span></div>
+  </div>`;
+  document.getElementById("ent-in").focus();
+}
+function entEscuchaComprueba(){
+  const val = norm(document.getElementById("ent-in").value);
+  if (!val){ toast("Escribe lo que escuchaste."); return; }
+  if (val === norm(ent.en)){
+    registrarActividad();
+    $("#ent-fb").innerHTML = "<b>¡Correcto!</b> " + esc(ent.es);
+  } else {
+    $("#ent-fb").innerHTML = "Casi. Escucha otra vez o pulsa Mostrar respuesta.";
+  }
+}
+function entEscuchaMuestra(){
+  $("#ent-fb").innerHTML = "Respuesta: <b>" + esc(ent.en) + "</b> (" + esc(ent.es) + ")";
+}
+
+/* 2. Ordena la frase */
+function entOrden(){
+  const f = pick(frasesPool(9));
+  ent = {en: f[0], es: f[1], bank: shuffle(f[0].split(" ").map(w => ({w: w.replace(/[.,!?]$/, ""), used: false}))), ans: []};
+  entOrdDraw();
+}
+function entOrdDraw(){
+  const e = ent;
+  const banco = e.bank.map((b, i) => b.used ? "" : `<button class="chip" onclick="entOrdAdd(${i})">${esc(b.w)}</button>`).join("");
+  const resp = e.ans.map((i, k) => `<button class="chip sel" onclick="entOrdQuita(${k})">${esc(e.bank[i].w)}</button>`).join("");
+  $("#entArea").innerHTML = `<div class="ex">
+    <span class="tag">Ordena la frase</span>
+    <p class="small">Toca las palabras en el orden correcto. Para quitar una, tócala en la fila de arriba.</p>
+    <p class="small"><b>Significado:</b> ${esc(e.es)}</p>
+    <div class="pr-bank" style="min-height:52px">${resp || '<span class="small">Tu frase aparecerá aquí</span>'}</div>
+    <div>${banco}</div>
+    <div class="row" style="margin-top:12px"><button onclick="entOrdComprueba()">Comprobar</button><button class="ghost" onclick="entOrdMuestra()">Mostrar respuesta</button><button class="ghost" onclick="entOrden()">Otra frase</button><span class="fb" id="ent-fb"></span></div>
+  </div>`;
+}
+function entOrdAdd(i){ ent.bank[i].used = true; ent.ans.push(i); entOrdDraw(); }
+function entOrdQuita(k){ const i = ent.ans.splice(k, 1)[0]; ent.bank[i].used = false; entOrdDraw(); }
+function entOrdComprueba(){
+  if (!ent.ans.length){ toast("Toca primero las palabras."); return; }
+  const frase = ent.ans.map(i => ent.bank[i].w).join(" ");
+  if (norm(frase) === norm(ent.en)){
+    registrarActividad();
+    $("#ent-fb").innerHTML = "<b>¡Correcto!</b>";
+  } else {
+    $("#ent-fb").innerHTML = "Todavía no. Revisa el orden.";
+  }
+}
+function entOrdMuestra(){ $("#ent-fb").innerHTML = "Respuesta: <b>" + esc(ent.en) + "</b>"; }
+
+/* 3. Empareja */
+function entEmpareja(){
+  const pool = shuffle(ALL_VOCAB.filter(v => !/[ -]/.test(v.en)));
+  const pares = [], vistos = new Set();
+  for (const v of pool){
+    if (!vistos.has(v.en) && !vistos.has(v.es)){
+      vistos.add(v.en); vistos.add(v.es); pares.push({en: v.en, es: v.es});
+    }
+    if (pares.length === 5) break;
+  }
+  ent = {pares, izq: pares.map((p, i) => i), der: shuffle(pares.map((p, i) => i)), sel: null, hechos: new Set()};
+  entEmpDraw();
+}
+function entEmpDraw(){
+  const e = ent;
+  const col = (ids, lado) => ids.map(i => {
+    const hecho = e.hechos.has(i);
+    const sel = e.sel && e.sel.lado === lado && e.sel.i === i;
+    const txt = lado === "I" ? e.pares[i].en : e.pares[i].es;
+    return `<button class="chip ${sel ? "on" : ""} ${hecho ? "sel" : ""}" ${hecho ? "disabled" : ""} onclick="entEmpSel('${lado}',${i})">${esc(txt)}</button>`;
+  }).join("");
+  const fin = e.hechos.size === e.pares.length ? "¡Completaste los pares!" : "";
+  $("#entArea").innerHTML = `<div class="ex">
+    <span class="tag">Empareja</span>
+    <p class="small">Toca una palabra en inglés y luego su traducción. Pares acertados: ${e.hechos.size} de ${e.pares.length}.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr"><div class="pr-col">${col(e.izq, "I")}</div><div class="pr-col">${col(e.der, "D")}</div></div>
+    <div class="row" style="margin-top:12px"><button class="ghost" onclick="entEmpareja()">Otros 5</button><span class="fb">${fin}</span></div>
+  </div>`;
+}
+function entEmpSel(lado, i){
+  const e = ent;
+  if (!e.sel || e.sel.lado === lado){ e.sel = {lado, i}; entEmpDraw(); return; }
+  const iIzq = lado === "I" ? i : e.sel.i;
+  const iDer = lado === "D" ? i : e.sel.i;
+  e.sel = null;
+  if (iIzq === iDer){
+    registrarActividad();
+    e.hechos.add(iIzq);
+    toast("¡Par correcto!");
+  } else {
+    toast("Ese par no coincide. Intenta otra vez.");
+  }
+  entEmpDraw();
+}
+
+/* 4. Escucha y elige */
+function entOpcion(){
+  const pool = ALL_VOCAB.filter(v => !/[ -]/.test(v.en));
+  const v = pick(pool);
+  const otros = shuffle(pool.filter(x => x.es !== v.es && x.en !== v.en)).slice(0, 3).map(x => x.es);
+  ent = {en: v.en, es: v.es, mx: v.mx, opts: shuffle([v.es, ...otros]), resp: null};
+  entOpcionDraw();
+}
+function entOpcionDraw(){
+  const e = ent;
+  const ops = e.opts.map((o, k) => {
+    let cl = "";
+    if (e.resp !== null) cl = o === e.es ? "ok" : (k === e.resp ? "mal" : "");
+    return `<button class="quiz-op ${cl}" ${e.resp !== null ? "disabled" : ""} onclick="entOpcionElige(${k})">${esc(o)}</button>`;
+  }).join("");
+  const fb = e.resp === null ? "" : `<p class="quiz-fb ${e.opts[e.resp] === e.es ? "ok" : "mal"}">${e.opts[e.resp] === e.es ? "¡Correcto!" : "No es esa."} La palabra es <b>${esc(e.en)}</b> (${esc(e.mx)}).</p>`;
+  $("#entArea").innerHTML = `<div class="ex">
+    <span class="tag">Escucha y elige</span>
+    <p class="small">Escucha la palabra y elige su significado.</p>
+    <div class="row"><button class="say" data-say="${esc(e.en)}">▶ Escuchar</button></div>
+    <div class="quiz-ops" style="margin-top:12px">${ops}</div>
+    ${fb}
+    <div class="row" style="margin-top:12px"><button class="ghost" onclick="entOpcion()">Otra palabra</button></div>
+  </div>`;
+}
+function entOpcionElige(k){
+  if (ent.resp !== null) return;
+  ent.resp = k;
+  if (ent.opts[k] === ent.es) registrarActividad();
+  entOpcionDraw();
+}
+
+/* 5. Habla (reconocimiento de voz del navegador) */
+function coincidencia(objetivo, dicho){
+  const a = norm(objetivo).split(" ").filter(Boolean);
+  const b = norm(dicho).split(" ").filter(Boolean);
+  if (!a.length) return 0;
+  return Math.round(100 * a.filter(w => b.includes(w)).length / a.length);
+}
+function entHabla(){
+  const f = pick(frasesPool(8));
+  ent = {en: f[0], es: f[1], dijo: null, pct: null};
+  entHablaDraw();
+}
+function entHablaDraw(){
+  const e = ent;
+  const aviso = SR ? "" : `<p class="note">Tu navegador no tiene reconocimiento de voz. Usa Chrome en computadora o en Android. Mientras tanto, escucha la frase y repítela en voz alta.</p>`;
+  const resultado = e.dijo === null ? "" : `<p>Dijiste: <i>${esc(e.dijo)}</i></p>
+    <p><b>Coincidencia: ${e.pct}%</b> ${e.pct >= 80 ? "¡Muy bien!" : "Intenta de nuevo, despacio."}</p>`;
+  $("#entArea").innerHTML = `<div class="ex">
+    <span class="tag">Habla</span>
+    <p class="small">Escucha, repite en voz alta y toca Hablar. La app compara tus palabras con la frase.</p>
+    ${aviso}
+    <p class="q">${esc(e.en)}</p>
+    <p class="small">${esc(e.es)}</p>
+    <div class="row"><button class="say" data-say="${esc(e.en)}">▶ Escuchar</button>${SR ? `<button onclick="entHablaEscucha()">🎤 Hablar</button>` : ""}<button class="ghost" onclick="entHabla()">Otra frase</button></div>
+    ${resultado}
+  </div>`;
+}
+function entHablaEscucha(){
+  if (!SR) return;
+  const r = new SR();
+  r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
+  r.onresult = ev => {
+    const t = ev.results[0][0].transcript;
+    ent.dijo = t;
+    ent.pct = coincidencia(ent.en, t);
+    if (ent.pct >= 80) registrarActividad();
+    entHablaDraw();
+  };
+  r.onerror = () => toast("No pude escucharte. Revisa el permiso del micrófono e intenta otra vez.");
+  try{ r.start(); toast("Habla ahora…"); }catch(e){ toast("No pude abrir el micrófono."); }
+}
+
+/* 6. Repaso de errores */
+function entRepaso(){
+  const keys = erroresGet();
+  if (!keys.length){
+    $("#entArea").innerHTML = `<div class="ex"><p>No tienes errores pendientes. Cuando falles un ejercicio de lección o de un examen, aparecerá aquí para repasarlo.</p></div>`;
+    return;
+  }
+  const lista = keys.filter(k => EXS[k]).slice(0, 15);
+  $("#entArea").innerHTML = `<p class="small">Estos ejercicios te salieron mal antes. Contéstalos bien y salen de la lista. Pendientes: ${keys.length}.</p>
+    <div id="repList">${lista.map(k => exHTML(k)).join("")}</div>
+    <div class="row" style="margin-top:12px"><button class="ghost" onclick="entRepaso()">Actualizar lista</button><button class="ghost" onclick="erroresLimpiar()">Quitar todos de la lista</button></div>`;
+}
+function erroresLimpiar(){
+  store.set("ruta.errores", []);
+  toast("Lista vacía.");
+  entRepaso();
+}
+
+/* ---------- Diálogos ---------- */
+let dlgIdx = 0;
+let dlgRes = {};
+function renderDialogos(){
+  const sel = $("#dlgSel");
+  if (!sel.options.length) sel.innerHTML = DIALOGOS.map((d, i) => `<option value="${i}">${esc(d.titulo)} (${esc(d.nivel)})</option>`).join("");
+  dialogoDibuja();
+}
+function dialogoSel(){
+  dlgIdx = Number($("#dlgSel").value);
+  dlgRes = {};
+  dialogoDibuja();
+}
+function dialogoDibuja(){
+  const d = DIALOGOS[dlgIdx];
+  const ctx = CONTEXTOS.find(c => c.id === d.contexto);
+  const lineas = d.lineas.map(([h, en, es, pr]) => `<div class="sl">
+    <button class="say sl-say" data-say="${esc(en)}" aria-label="Escuchar línea">▶</button>
+    <div><div class="sl-en"><b>${esc(h)}:</b> ${esc(en)}</div><div class="sl-es">${esc(es)}</div><div class="sl-pr">${esc(pr)}</div></div></div>`).join("");
+  const preguntas = d.preguntas.map(([p, ops, ok], q) => {
+    const r = dlgRes[q];
+    const botones = ops.map((o, k) => {
+      let cl = "";
+      if (r !== undefined) cl = k === ok ? "ok" : (k === r ? "mal" : "");
+      return `<button class="quiz-op ${cl}" ${r !== undefined ? "disabled" : ""} onclick="dlgResponde(${q},${k})">${esc(o)}</button>`;
+    }).join("");
+    return `<div class="quiz"><p><b>Pregunta ${q + 1}:</b> ${esc(p)}</p><div class="quiz-ops">${botones}</div></div>`;
+  }).join("");
+  const contestadas = Object.keys(dlgRes).length;
+  const bien = Object.keys(dlgRes).filter(q => dlgRes[q] === d.preguntas[q][2]).length;
+  $("#dlgOut").innerHTML = `<div class="card">
+      <span class="tag">${esc(ctx ? ctx.titulo : d.contexto)}</span> <span class="tag t">${esc(d.nivel)}</span>
+      <h3>${esc(d.titulo)}</h3>
+      <div class="row" style="margin:8px 0"><button onclick="dialogoEscucha()">▶ Escuchar diálogo completo</button><button class="ghost" onclick="dlgReinicia()">Reiniciar preguntas</button></div>
+      <div class="song-lines">${lineas}</div>
+    </div>
+    <h3 style="margin-top:18px">Preguntas</h3>
+    ${preguntas}
+    <p class="small">${contestadas ? `Vas: ${bien} de ${d.preguntas.length} bien.` : ""}</p>`;
+}
+function dlgResponde(q, k){
+  if (dlgRes[q] !== undefined) return;
+  dlgRes[q] = k;
+  if (DIALOGOS[dlgIdx].preguntas[q][2] === k) registrarActividad();
+  dialogoDibuja();
+}
+function dlgReinicia(){ dlgRes = {}; dialogoDibuja(); }
+function dialogoEscucha(){ sayQueue(DIALOGOS[dlgIdx].lineas.map(l => l[1])); }
+
+/* ---------- Errores comunes ---------- */
+const ER_TIPOS = ["Todos","Falso amigo","Orden","Artículo","Preposición","Verbo","Plural","Pronunciación","Expresión"];
+let erTipo = "Todos";
+let erCur = null;
+let erScore = {ok: 0, total: 0};
+
+function renderErrores(){
+  const tabs = $("#erTabs");
+  if (!tabs.innerHTML) tabs.innerHTML = ER_TIPOS.map(t => `<button class="chip" data-er="${t}" onclick="erTipoSel('${t}')">${t}</button>`).join("");
+  erDibujaTabs();
+  erDibujaLista();
+}
+function erDibujaTabs(){
+  document.querySelectorAll("#erTabs .chip").forEach(b => b.classList.toggle("on", b.dataset.er === erTipo));
+}
+function erTipoSel(t){
+  erTipo = t;
+  erCur = null;
+  erDibujaTabs();
+  erDibujaLista();
+}
+function erFiltradas(){ return ERRORES.filter(e => erTipo === "Todos" || e[0] === erTipo); }
+function erDibujaLista(){
+  $("#erArea").innerHTML = `<div class="grid">${erFiltradas().map(([t, ctx, mal, bien, pr, nota]) => `<div class="card">
+      <span class="tag">${esc(t)}</span>
+      <p class="small">${esc(ctx)}</p>
+      <h3>${esc(bien)}</h3>
+      <p class="small"><b>No digas:</b> <s>${esc(mal)}</s></p>
+      <p class="small">${esc(nota)}</p>
+      <p class="mx">🔊 ${esc(pr)}</p>
+      <button class="say" data-say="${esc(bien)}">Escuchar</button>
+    </div>`).join("")}</div>`;
+}
+function erPruebaNueva(){
+  const e = pick(erFiltradas());
+  erCur = {e, opts: shuffle([e[2], e[3]]), resp: null};
+  erDibujaPrueba();
+}
+function erDibujaPrueba(){
+  const c = erCur;
+  const ops = c.opts.map((o, k) => {
+    let cl = "";
+    if (c.resp !== null) cl = o === c.e[3] ? "ok" : (k === c.resp ? "mal" : "");
+    return `<button class="quiz-op ${cl}" ${c.resp !== null ? "disabled" : ""} onclick="erElige(${k})">${esc(o)}</button>`;
+  }).join("");
+  const fb = c.resp === null ? "" : `<p class="quiz-fb ${c.opts[c.resp] === c.e[3] ? "ok" : "mal"}">${esc(c.e[5])}</p>
+    <div class="row"><button onclick="erPruebaNueva()">Otra →</button></div>`;
+  $("#erArea").innerHTML = `<div class="ex">
+    <span class="tag">${esc(c.e[0])}</span>
+    <p class="q">${esc(c.e[1])}</p>
+    <div class="quiz-ops">${ops}</div>
+    ${fb}
+  </div>`;
+}
+function erElige(k){
+  if (!erCur || erCur.resp !== null) return;
+  erCur.resp = k;
+  erScore.total++;
+  if (erCur.opts[k] === erCur.e[3]){ erScore.ok++; registrarActividad(); }
+  $("#erScore").textContent = `Esta visita: ${erScore.ok} de ${erScore.total} bien`;
+  erDibujaPrueba();
+}
+
 /* ---- js/app.js ---- */
 /* Lógica de la app: router, ruta, ejercicios, vocabulario, verbos, tarjetas */
 /* =========================================================
@@ -26631,8 +27534,8 @@ function say(text){
     if (!("speechSynthesis" in window)) { toast("Este navegador no tiene voz. Lee la pronunciación escrita."); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = 0.85;
-    const v = speechSynthesis.getVoices().find(x => /^en[-_]US/i.test(x.lang));
+    u.lang = "en-US"; u.rate = velocidad();
+    const v = vozPreferida();
     if (v) u.voice = v;
     speechSynthesis.speak(u);
   }catch(e){ toast("El audio no está disponible aquí."); }
@@ -26649,7 +27552,8 @@ const RENDER = {
   inicio: renderInicio, ruta: renderRuta, vocabulario: renderVocab, verbos: renderVerbos,
   pronunciacion: renderPron, estrategias: renderEst, canciones: renderSongs,
   ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica, contextos: renderContextos,
-  reglas: renderReglas, diccionario: renderDicc
+  reglas: renderReglas, diccionario: renderDicc,
+  entrenar: renderEntrenar, dialogos: renderDialogos, errores: renderErrores, progreso: renderProgreso
 };
 function route(){
   let h = (location.hash || "#inicio").slice(1);
@@ -26672,7 +27576,7 @@ function renderInicio(){
     ["Ejercicios bien contestados", okEx+" / "+Object.keys(EXS).length],
     ["Palabras dominadas (caja 5)", dom+" / "+ALL_VOCAB.length],
     ["Niveles en la ruta", "1000"]
-  ].map(([a,b]) => `<div class="stat"><b>${b}</b><span>${a}</span></div>`).join("");
+  ].map(([a,b]) => `<div class="stat"><b>${b}</b><span>${a}</span></div>`).join("") + statsExtraHTML();
 }
 
 /* =========================================================
@@ -26731,7 +27635,7 @@ function markDone(n){
 function lessonHTML(L){
   const tabs = [["explica","Explicación"],["vocab","Vocabulario"],["ejer","Ejercicios"],["cancion","Canción"]];
   let body = "";
-  if (currentTab === "explica") body = `<div class="prose">${L.explain}</div><h3>Tu objetivo</h3><p class="lead">${L.goal}</p>`;
+  if (currentTab === "explica") body = `<div class="prose">${L.explain}</div>${reglasDeLeccionHTML(L.n)}<h3>Tu objetivo</h3><p class="lead">${L.goal}</p>`;
   if (currentTab === "vocab") body = `<div class="grid">${L.vocab.map((v,i) => vcardHTML(v)).join("")}</div>`;
   if (currentTab === "ejer") body = `<p class="small">Escribe lo que falta o la traducción completa. Usa Enter para comprobar.</p>` + L.ex.map((e,i) => exHTML(L.n+"-"+i)).join("");
   if (currentTab === "cancion") body = L.song ? songCard(L.song) : `<p class="lead">Esta lección no tiene canción propia. Encuéntrala en la sección Canciones.</p>`;
@@ -26817,10 +27721,13 @@ function checkEx(key){
   if (!val){ toast("Escribe tu respuesta primero."); inp.focus(); return; }
   const ok = EXS[key].ans.some(a => norm(a) === val);
   if (ok){
+    if (prog.ex[key] !== "ok") registrarActividad();
     prog.ex[key] = "ok";
+    quitarError(key);
     setExState(key, "ok", "¡Correcto!");
   } else {
     if (prog.ex[key] !== "ok") prog.ex[key] = "bad";
+    registrarError(key);
     setExState(key, "bad", "Casi. Revisa la ortografía o pulsa Ver respuesta.");
     inp.focus();
   }
@@ -26833,7 +27740,7 @@ function showEx(key){
   if (!inp) return;
   const correct = EXS[key].ans[0];
   inp.value = correct;
-  if (prog.ex[key] !== "ok") prog.ex[key] = "shown";
+  if (prog.ex[key] !== "ok"){ prog.ex[key] = "shown"; registrarError(key); }
   store.set("ruta.prog", prog);
   setExState(key, prog.ex[key]==="ok" ? "ok" : "shown", "Respuesta: <b>" + esc(correct) + "</b>. Dila en voz alta y escríbela otra vez.");
 }
@@ -27153,6 +28060,7 @@ function regTarjeta(r, i){
     <p>${esc(r.que)}</p>
     <p><b>Fórmula:</b> <code>${esc(r.formula)}</code></p>
     <details><summary><b>¿Por qué funciona así?</b></summary><p>${esc(r.porque)}</p></details>
+    ${ligaHTML(i)}
     <div class="tablewrap" style="margin-top:10px"><table class="mini">
       <thead><tr><th>Inglés</th><th>Español</th><th>Pronunciación MX</th><th></th></tr></thead>
       <tbody>${r.ej.map(([en, es, pr]) => `<tr><td><b>${esc(en)}</b></td><td>${esc(es)}</td><td class="mx">${esc(pr)}</td><td><button class="sl-say" data-say="${esc(en)}" aria-label="Escuchar ${esc(en)}">▶</button></td></tr>`).join("")}</tbody>

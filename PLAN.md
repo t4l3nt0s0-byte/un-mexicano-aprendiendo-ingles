@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Versión 8: diccionario de 3,496 palabras frecuentes A a Z; 557 verbos; Situaciones con 100 o más frases; Gramática con 51 reglas y mini-quiz)
+> Última actualización: 2026-12-13 (Versión 9: nuevas secciones Entrenar, Diálogos, Errores comunes y Mi progreso; diccionario de 3,496 palabras; 557 verbos; Situaciones con 100 o más frases; Gramática con 51 reglas y mini-quiz)
 
 ---
 
@@ -16,6 +16,10 @@
 | Verbos: conjugador en 11 tiempos (afirmativa, negativa y pregunta por sujeto) y tabla de los 11 tiempos para cualquier sujeto | ✅ Completo (versión 2 y 3) |
 | Situaciones: escuela, trabajo, restaurante, hospital, negocios, tienda y banco, con 102 o 103 frases cada una, buscador de frases, vocabulario, diálogo y consejos | ✅ Completas (versión 4) |
 | Diccionario: 3,496 palabras frecuentes de la A a la Z, con buscador, filtro por letra, traducción, pronunciación y audio | ✅ Funciona (versión 8). Faltan decenas de miles de palabras (ver sección 3f) |
+| Entrenar: escuchar y escribir, ordenar la frase, emparejar, escuchar y elegir, hablar (reconocimiento de voz del navegador) y repaso de errores | ✅ Funciona (versión 9). El reconocimiento de voz depende del navegador (Chrome en computadora o Android) |
+| Diálogos: 14 conversaciones de la vida diaria, con audio por línea, traducción y preguntas de comprensión | ✅ Funciona (versión 9) |
+| Errores comunes de hispanohablantes: 42 trampas (falsos amigos, orden, artículos, preposiciones, verbos, plurales, pronunciación) con modo prueba | ✅ Funciona (versión 9) |
+| Mi progreso: racha, meta diaria, prueba de ubicación, examen por bloque, velocidad de voz, exportar e importar el progreso | ✅ Funciona (versión 9). Sin sincronización automática entre equipos |
 | Gramática: 51 reglas de básico a avanzado, cada una con fórmula, explicación del porqué, ejemplos con traducción y pronunciación, y mini-quiz con retroalimentación | ✅ Completa (versión 4). Pendiente revisión por hablante nativo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -281,6 +285,30 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - Las traducciones y pronunciaciones las escribí yo, sin revisión de un hablante nativo. Conviene revisar una muestra con audio. Algunos lotes (sobre todo 7 y 8) tienen palabras poco frecuentes.
 - Un diccionario completo del inglés tiene decenas de miles de palabras. Con datos de licencia permisiva no encontré fuente con traducciones; para llegar a 90,000 faltan lotes manuales o un archivo con licencia adecuada.
 
+## 3g. Versión 9: aprender mejor (2026-12-13)
+
+- [x] **Ejercicios nuevos** en la sección Entrenar: escuchar y escribir (dictado), ordenar la frase, emparejar, escuchar y elegir el significado.
+- [x] **Práctica de habla:** botón Hablar con reconocimiento de voz del navegador, con porcentaje de palabras dichas correctamente. Si el navegador no lo soporta, la app lo dice y deja escuchar y repetir.
+- [x] **Repaso de errores:** cada respuesta mal contestada en una lección, en un examen o al ver la respuesta se guarda y aparece en Entrenar > Repaso de errores hasta que se contesta bien.
+- [x] **Errores comunes de hispanohablantes:** 42 trampas en 8 tipos, con explicación en español, pronunciación y modo prueba.
+- [x] **Diálogos:** 14 conversaciones (dos por situación) con audio por línea, reproducción completa, traducción opcional y preguntas de comprensión.
+- [x] **Gramática y lecciones enlazadas:** cada regla dice en qué niveles se practica y cada lección muestra la gramática de su nivel. 51 reglas revisadas a mano; unas 8 aún no tienen lección dedicada.
+- [x] **Prueba de ubicación:** 20 preguntas (dos por bloque) que recomiendan en qué nivel empezar. Es una orientación.
+- [x] **Exámenes por bloque:** 10 preguntas por bloque de 100 niveles; se aprueba con 8 bien.
+- [x] **Motivación:** racha de días de estudio y meta diaria de 10 aciertos, visibles en Inicio y en Mi progreso.
+- [x] **Voz:** velocidad lenta, normal o rápida (guardada en el navegador) y prueba de voz. Se elige una voz en inglés de Estados Unidos cuando el dispositivo tiene varias.
+- [x] **Progreso entre equipos:** exportar a un archivo JSON e importarlo en otro equipo. No hay sincronización automática.
+- [x] Validador revisa errores comunes y diálogos (formato, contexto existente, pronunciación sin símbolos fuera del español).
+- [x] Probado en navegador: menú, fallo que se guarda en repaso, cada modo de Entrenar, diálogos, errores comunes, prueba de ubicación, examen, exportar e importar, enlaces entre gramática y lecciones. Sin errores JS. Regresión de lecciones 201 a 300 y 901 a 1000: 400 de 400 en cada bloque.
+
+**Limitaciones claras:**
+
+- **Audios con voz nativa: no hecho.** La app sigue usando la voz del dispositivo, que varía mucho entre celulares. Para voces nativas hace falta grabar las frases (o contratar a un hablante nativo). Se puede preparar la lista de frases para grabar.
+- **Reconocimiento de voz:** depende del navegador y del permiso del micrófono. Firefox y Safari pueden no soportarlo; la app lo indica.
+- **Ubicación y exámenes** usan las preguntas de las lecciones (escribir la respuesta). Son de orientación y no reemplazan una prueba oficial.
+- **Progreso entre equipos:** es una copia manual. Para sincronizar solo, haría falta una cuenta o un servicio de datos.
+- **Errores comunes y diálogos:** redactados por Claude, sin revisión de hablante nativo.
+
 ## 4. Decisiones pendientes (las decide Kevin)
 
 - [ ] **Licencia:** preparada: MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`). Falta que Kevin confirme la elección y que se suban esos dos archivos.
@@ -323,6 +351,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Versión 2: conjugador en 11 tiempos con afirmativa, negativa y pregunta; subtítulos y pronunciación en cada línea de canción; 6 canciones nuevas; sección Práctica con 4 juegos; textos corregidos. Total: 16 canciones, 4001 ejercicios sin cambios. Validado y probado en navegador (400 ejercicios correctos en el bloque 901 a 1000, juegos sin errores). |
 | 2026-12-13 | Versión 3: 188 verbos en orden alfabético con imagen (emoji y escena), regular o irregular, las 4 formas con pronunciación y traducción, buscador y filtro, tabla de los 11 tiempos por sujeto; nueva sección Situaciones con 7 contextos (escuela, trabajo, restaurante, hospital, negocios, tienda y banco). Validado y probado en navegador (sin errores JS; 400 de 400 ejercicios correctos en los bloques 201 a 300 y 901 a 1000). |
+| 2026-12-13 | Versión 9: nuevas secciones Entrenar (escucha, orden, emparejar, escucha y elige, habla y repaso de errores), Diálogos (14), Errores comunes (42 con modo prueba) y Mi progreso (racha, meta diaria, prueba de ubicación, examen por bloque con 8 de 10 para aprobar, velocidad de voz, exportar e importar). Gramática y lecciones se enlazan. Validado y probado en navegador (sin errores JS; 400 de 400 en los bloques 201 a 300 y 901 a 1000). |
 | 2026-12-13 | Versión 8: lote final de oficina, escuela, cuerpo, ropa, clima, números, comida y computadoras: 72 palabras nuevas (el resto ya estaba en el diccionario). Diccionario de 3,496 palabras. Validado y probado en navegador (sin errores JS). |
 | 2026-12-13 | Versión 7: último lote de palabras cotidianas de situaciones: 64 palabras nuevas (la mayoría ya estaba en el diccionario). Diccionario de 3,424 palabras. Validado y probado en navegador. |
 | 2026-12-13 | Versión 6: 2,004 palabras nuevas escritas a mano (diccionario de 3,360). Validado y probado en navegador (sin errores JS). |
