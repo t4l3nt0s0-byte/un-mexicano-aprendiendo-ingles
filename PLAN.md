@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Bloque 6 terminado: lecciones 1 a 600)
+> Última actualización: 2026-12-13 (Bloque 7 terminado: lecciones 1 a 700)
 
 ---
 
@@ -11,7 +11,7 @@
 | Qué | Estado |
 |---|---|
 | Página web (un solo archivo `index.html`) | ✅ Funciona |
-| Lecciones 1 a 600 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 6 terminados) |
+| Lecciones 1 a 700 (explicación, vocabulario, ejercicios, canciones) | ✅ Completas (Bloques 1 a 7 terminados) |
 | Verbos: 30 con conjugador en 5 tiempos | ✅ Completo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -19,7 +19,7 @@
 | Tarjetas de repaso (cajas tipo Leitner) | ✅ Funcionan |
 | Validador de contenido (`tools/validar-datos.js`) | ✅ Pasa sin errores |
 | Generador del `index.html` único (`tools/construir.js`) | ✅ Listo |
-| Lecciones 601 a 1000 | ⬜ Pendiente (ver sección 3) |
+| Lecciones 701 a 1000 | ⬜ Pendiente (ver sección 3) |
 | Licencia del repositorio (MIT para código, CC BY-NC-SA 4.0 para contenido) | 🟨 Archivos preparados; falta subirlos (ver sección 4) |
 | Publicación en GitHub | ⬜ Pendiente (ver sección 2) |
 
@@ -154,16 +154,16 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ### Bloque 7 · Viajes y servicios (niveles 601 a 700) · B2
 
-- [ ] 601 a 610 · Aeropuerto y migración
-- [ ] 611 a 620 · Reservar hotel
-- [ ] 621 a 630 · Renta de auto y transporte
-- [ ] 631 a 640 · Banco, cajero y tarjetas
-- [ ] 641 a 650 · Seguros y trámites
-- [ ] 651 a 660 · Emergencias y policía (vocabulario básico)
-- [ ] 661 a 670 · Restaurantes de viaje y alergias
-- [ ] 671 a 680 · Describir lugares turísticos de México en inglés
-- [ ] 681 a 690 · Problemas en viaje: retraso, equipaje perdido
-- [ ] 691 a 700 · Repaso del bloque 7 y examen de bloque
+- [x] 601 a 610 · Aeropuerto y migración
+- [x] 611 a 620 · Reservar hotel
+- [x] 621 a 630 · Renta de auto y transporte
+- [x] 631 a 640 · Banco, cajero y tarjetas
+- [x] 641 a 650 · Seguros y trámites
+- [x] 651 a 660 · Emergencias y policía (vocabulario básico)
+- [x] 661 a 670 · Restaurantes de viaje y alergias
+- [x] 671 a 680 · Describir lugares turísticos de México en inglés
+- [x] 681 a 690 · Problemas en viaje: retraso, equipaje perdido
+- [x] 691 a 700 · Repaso del bloque 7 y examen de bloque
 
 ### Bloque 8 · Opinión y argumento (niveles 701 a 800) · C1
 
@@ -219,8 +219,8 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 ## 5. Próximo paso
 
-- **Siguiente bloque:** niveles 601 a 700 · Bloque 7, Viajes y servicios (B2).
-- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-601-625.js`, `lecciones-626-650.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
+- **Siguiente bloque:** niveles 701 a 800 · Bloque 8, Opinión y argumento (C1).
+- **Dónde se escriben las lecciones:** en archivos nuevos dentro de `js/data/` (por ejemplo `lecciones-701-725.js`, `lecciones-726-750.js`, etc.). El generador los detecta solo. Un bloque de 100 se parte en 4 archivos de 25 para que cada uno sea fácil de revisar.
 - **Después de escribirlas:**
   1. `node tools/validar-datos.js` (debe decir "Datos válidos").
   2. `node tools/construir.js` (regenera `index.html` de un solo archivo).
@@ -246,3 +246,4 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 4 completo (lecciones 301 a 400): small talk, opiniones, compras, restaurante, teléfono, citas médicas, servicios, favores, disculpas y consejos, con exámenes prácticos y examen del bloque. Total: 400 lecciones, 1601 ejercicios. |
 | 2026-12-13 | Bloque 5 completo (lecciones 401 a 500): condicionales tipo 2 y 3, relativos, voz pasiva, estilo indirecto, phrasal verbs, conectores y gerundio o infinitivo, con repasos y examen del bloque. Total: 500 lecciones, 2001 ejercicios. |
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
+| 2026-12-13 | Bloque 7 completo (lecciones 601 a 700): aeropuerto, migración, hotel, renta de auto, banco, trámites, emergencias, restaurante, lugares turísticos, problemas en viaje, y examen del bloque. Total: 700 lecciones, 2801 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
