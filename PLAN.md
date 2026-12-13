@@ -2,7 +2,7 @@
 
 > Este archivo es la **fuente de verdad** del proyecto. Cada vez que avancemos,
 > se actualiza aquí: lo hecho se marca con `[x]`, lo pendiente con `[ ]`.
-> Última actualización: 2026-12-13 (Versión 4: 557 verbos en orden alfabético; Situaciones con 100 o más frases en cada una; sección Gramática con 51 reglas y mini-quiz)
+> Última actualización: 2026-12-13 (Versión 5: diccionario de 1,356 palabras frecuentes A a Z; 557 verbos; Situaciones con 100 o más frases; Gramática con 51 reglas y mini-quiz)
 
 ---
 
@@ -15,6 +15,7 @@
 | Verbos: 557 en orden alfabético (157 irregulares y 400 regulares frecuentes), cada uno con imagen (emoji y escena), las 4 formas con pronunciación y traducción | ✅ Ampliado (versión 4). Faltan miles de verbos menos comunes (ver sección 3d) |
 | Verbos: conjugador en 11 tiempos (afirmativa, negativa y pregunta por sujeto) y tabla de los 11 tiempos para cualquier sujeto | ✅ Completo (versión 2 y 3) |
 | Situaciones: escuela, trabajo, restaurante, hospital, negocios, tienda y banco, con 102 o 103 frases cada una, buscador de frases, vocabulario, diálogo y consejos | ✅ Completas (versión 4) |
+| Diccionario: 1,356 palabras frecuentes de la A a la Z, con buscador, filtro por letra, traducción, pronunciación y audio | ✅ Funciona (versión 5). Faltan decenas de miles de palabras (ver sección 3e) |
 | Gramática: 51 reglas de básico a avanzado, cada una con fórmula, explicación del porqué, ejemplos con traducción y pronunciación, y mini-quiz con retroalimentación | ✅ Completa (versión 4). Pendiente revisión por hablante nativo |
 | Pronunciación para mexicanos | ✅ Completa |
 | Estrategias de expertos (10) | ✅ Completas |
@@ -258,6 +259,15 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - Los verbos nuevos tienen ejemplo solo en inglés; el uso en español aparece solo en los verbos de las versiones anteriores.
 - La imagen de cada verbo es un emoji con una escena en español, no una fotografía.
 
+## 3e. Versión 5: diccionario de palabras frecuentes (2026-12-13)
+
+- [x] Diccionario nuevo con 1,356 palabras frecuentes (`js/data/diccionario-1.js` a `-4.js`): inglés, español y pronunciación para mexicanos.
+- [x] Buscador en inglés o español, filtro por letra y botón de audio en cada palabra.
+- [x] Validador: al menos 1,000 palabras, tres campos por palabra y sin palabras repetidas.
+- [x] Probado en navegador: sin errores de JavaScript; búsqueda y filtro por letra funcionan.
+
+**Limitación clara:** un diccionario completo del inglés tiene decenas de miles de palabras. Esta versión cubre las palabras más frecuentes. Pendiente: ampliar por lotes de 500 a 1,000 palabras, y revisar las pronunciaciones con audio o con un hablante nativo.
+
 ## 4. Decisiones pendientes (las decide Kevin)
 
 - [ ] **Licencia:** preparada: MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`). Falta que Kevin confirme la elección y que se suban esos dos archivos.
@@ -300,6 +310,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Bloque 6 completo (lecciones 501 a 600): vocabulario de oficina, entrevista, currículum, correos formales, reuniones, negociación, horarios, quejas, números y gráficas, con repasos y examen del bloque. Total: 600 lecciones, 2401 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
 | 2026-12-13 | Versión 2: conjugador en 11 tiempos con afirmativa, negativa y pregunta; subtítulos y pronunciación en cada línea de canción; 6 canciones nuevas; sección Práctica con 4 juegos; textos corregidos. Total: 16 canciones, 4001 ejercicios sin cambios. Validado y probado en navegador (400 ejercicios correctos en el bloque 901 a 1000, juegos sin errores). |
 | 2026-12-13 | Versión 3: 188 verbos en orden alfabético con imagen (emoji y escena), regular o irregular, las 4 formas con pronunciación y traducción, buscador y filtro, tabla de los 11 tiempos por sujeto; nueva sección Situaciones con 7 contextos (escuela, trabajo, restaurante, hospital, negocios, tienda y banco). Validado y probado en navegador (sin errores JS; 400 de 400 ejercicios correctos en los bloques 201 a 300 y 901 a 1000). |
+| 2026-12-13 | Versión 5: diccionario de 1,356 palabras frecuentes A a Z con buscador, filtro por letra y audio. Validado y probado en navegador (sin errores JS). |
 | 2026-12-13 | Versión 4: 557 verbos (157 irregulares y 400 regulares frecuentes, generados con reglas de formas y pronunciación); 102 o 103 frases por cada una de las 7 situaciones con buscador; nueva sección Gramática con 51 reglas, explicación del porqué, ejemplos con pronunciación y mini-quiz. Validado y probado en navegador (sin errores JS; 400 de 400 ejercicios en los bloques 201 a 300 y 901 a 1000). |
 | 2026-12-13 | Bloque 10 completo (lecciones 901 a 1000, Maestría C2): escritura académica, ensayo argumentativo, presentaciones avanzadas, pronunciación fina, variantes EE. UU. y Reino Unido, lectura literaria, traducción y mediación, escritura creativa, entrevistas profesionales y examen final. Total: 1000 lecciones, 4001 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). Curso completo. |
 | 2026-12-13 | Bloque 9 completo (lecciones 801 a 900): idioms, phrasal verbs avanzados, registro formal e informal, collocations, modales perfectos, inversión y énfasis, subjuntivo, estructuras formales, lectura de artículos y examen del bloque. Total: 900 lecciones, 3601 ejercicios. Validado y probado en navegador (400 ejercicios correctos, 0 fallos). |
