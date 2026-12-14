@@ -315,11 +315,12 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [x] **Lote 1:** 24 conversaciones, 8 situaciones × 3 niveles: pedir una dirección, reservar una cita (dentista), conquistar (con respeto), redactar un correo, pedir trabajo, entrevista de trabajo, pedir comida y comprar ropa.
 - [x] **Diálogos:** las conversaciones aparecen en la sección Diálogos junto con las 14 anteriores (38 en total). Las que no tienen preguntas muestran un aviso y el botón de escuchar.
 - [x] Validado y probado en navegador (sin errores JS).
-- [ ] **Meta de 5000:** pendiente. Hoy hay 24. Escribirlas a mano pide muchos lotes; cada lote de 24 tarda casi un turno completo.
-- [ ] **Preguntas de comprensión** en las conversaciones nuevas (hoy solo algunas las tienen).
-- [ ] **Revisión por hablante nativo** de todas las conversaciones.
-
-**Propuesta para llegar a 5000:** unas 400 conversaciones escritas a mano (50 por situación, repartidas entre niveles) más variantes armadas con plantillas (nombres, horas, productos, lugares). Las variantes deben marcarse como generadas y revisarse por un hablante nativo.
+- [x] **Meta de 5000 (generados):** `js/data/dialogos-generados.js` (`GEN_CONVERSACIONES`) produce 5,040 diálogos: 8 situaciones × 3 niveles × 210. Cada uno tiene 6 turnos, con dos formas equivalentes por turno y un elemento que cambia (por ejemplo, la tienda o la hora). Llevan `generada: true` y su número de nivel (0 a 1000). Son combinaciones de plantilla y no han sido revisadas por un hablante nativo.
+- [x] **Clasificación por nivel:** en Diálogos hay filtros por situación y por nivel (rangos de 100, del 0 al 1000), y solo escritas a mano. Botones Anterior, Siguiente y Al azar, con contador. Total: 5,078 diálogos (5,040 generados, 24 escritos a mano y 14 originales).
+- [x] Validado (`tools/validar-datos.js` revisa cantidad, ids repetidos, niveles 0 a 1000, marcadores {X} sin reemplazar y pronunciación) y probado en navegador (sin errores JS).
+- [ ] **Preguntas de comprensión** en las conversaciones escritas a mano nuevas (hoy solo algunas las tienen) y en los generados (hoy ninguno tiene).
+- [ ] **Revisión por hablante nativo** de todos los generados y de las 24 escritas a mano.
+- [ ] **Decisión de Kevin:** si conviene reemplazar algunos generados por diálogos escritos a mano (la plantilla repite estructuras aunque cambie el vocabulario).
 
 ## 4. Decisiones pendientes (las decide Kevin)
 
@@ -373,6 +374,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Las seis tarjetas de la portada ahora son enlaces: Situaciones, Entrenar, Vocabulario, Canciones, Gramática y Ruta 1000 (por nivel). Probado en navegador: cada una abre su sección, sin errores JS. |
 | 2026-12-13 | Plan de estudio de 44 semanas (25 lecciones por semana, unas 9 horas) en `PLAN-DE-ESTUDIO.md`, con calendario semana por semana, rutina diaria y estrategia. La tarjeta de Inicio que decía "Plan de 4 semanas" (lecciones 1 a 14) se reemplazó por el plan nuevo. |
 | 2026-12-13 | Conversaciones por situación y nivel: 24 nuevas (8 situaciones × 3 niveles, cortas, medias y largas) integradas en Diálogos (38 en total). Validado y probado en navegador (sin errores JS). Meta de 5000 pendiente. |
+| 2026-12-14 | Diálogos generados: 5,040 nuevos en `js/data/dialogos-generados.js` (8 situaciones × 3 niveles, numerados de 0 a 1000) con filtros por situación y nivel, navegación y selección al azar. Total 5,078 diálogos. Validado y probado en navegador (sin errores JS). Pendiente revisión por hablante nativo. |
 | 2026-12-13 | Versión 10: diccionario de 3,650 palabras (154 nuevas en el lote 14: adjetivos, sustantivos abstractos y verbos de uso general; 616 candidatas ya estaban). Corrección de pronunciación: la letra «Ö» se cambió por «É» (o «Ó» en JÓLD y SHÓRT) en 36 lugares, porque el curso no usa ese símbolo. Se generó la lista de frases para grabar. Validado (datos válidos). |
 | 2026-12-13 | Versión 9: nuevas secciones Entrenar (escucha, orden, emparejar, escucha y elige, habla y repaso de errores), Diálogos (14), Errores comunes (42 con modo prueba) y Mi progreso (racha, meta diaria, prueba de ubicación, examen por bloque con 8 de 10 para aprobar, velocidad de voz, exportar e importar). Gramática y lecciones se enlazan. Validado y probado en navegador (sin errores JS; 400 de 400 en los bloques 201 a 300 y 901 a 1000). |
 | 2026-12-13 | Versión 8: lote final de oficina, escuela, cuerpo, ropa, clima, números, comida y computadoras: 72 palabras nuevas (el resto ya estaba en el diccionario). Diccionario de 3,496 palabras. Validado y probado en navegador (sin errores JS). |
