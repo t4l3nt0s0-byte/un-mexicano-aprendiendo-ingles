@@ -59,6 +59,41 @@ input:focus,select:focus,button:focus-visible,a:focus-visible,.lv:focus-visible{
 .collage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:linear-gradient(150deg,rgba(255,79,139,.16),rgba(46,196,182,.14));border:1px solid var(--line);border-radius:24px;padding:22px}
 .collage a{aspect-ratio:1;display:grid;place-items:center;font-size:2.6rem;background:var(--card);border-radius:18px;border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s}
 .collage a:hover,.collage a:focus-visible{transform:translateY(-3px);border-color:var(--gold);outline:none}
+
+/* Juegos: memorama */
+.mm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mm-ctrl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.mm-ctrl select{min-width:150px}
+.mm-stats{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;color:var(--muted)}
+.mm-stats b{color:var(--gold)}
+.mm-acciones{margin:8px 0;gap:8px;flex-wrap:wrap;align-items:center}
+.mm-board{position:relative;max-width:820px;margin:0 auto}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.mm-card{all:unset;display:block;cursor:pointer;aspect-ratio:3/4;perspective:900px;border-radius:16px}
+.mm-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mm-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s ease}
+.mm-card.up .mm-in,.mm-card.ok .mm-in,.mm-card.peek .mm-in{transform:rotateY(180deg)}
+.mm-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:8px;text-align:center;border:1px solid var(--line);overflow:hidden}
+.mm-dorso{background:linear-gradient(145deg,var(--pink),var(--teal));color:#fff;font-family:var(--display);font-size:2.4rem;font-weight:800}
+.mm-cara{transform:rotateY(180deg);background:var(--card);align-content:center}
+.mm-cara.img .mm-emo{font-size:3.4rem;line-height:1}
+.mm-cara.txt .mm-txt,.mm-cara.es .mm-txt{font-weight:700;font-size:1rem;line-height:1.2;word-break:break-word}
+.mm-cara.es{background:linear-gradient(160deg,rgba(255,211,107,.2),var(--card))}
+.mm-cara.txt{background:linear-gradient(160deg,rgba(46,196,182,.18),var(--card))}
+.mm-mx{display:block;font-size:.76rem;color:var(--muted);margin-top:4px}
+.mm-card.ok .mm-cara{box-shadow:0 0 0 3px var(--teal) inset}
+.mm-card.bad{animation:mmSacude .4s}
+@keyframes mmSacude{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mm-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mm-conf span{position:absolute;top:-8%;font-size:1.6rem;animation:mmCae 2.4s linear forwards}
+@keyframes mmCae{to{transform:translateY(560px) rotate(360deg);opacity:.2}}
+.mm-info{min-height:90px}
+.mm-info-card{padding:16px}
+.mm-info-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mm-emo-chico{font-size:2.6rem}
+.mm-mx-inline{color:var(--muted);font-size:.9rem;font-weight:400}
+.mm-fin{text-align:center;margin-top:16px}
+.mm-estrellas{font-size:2rem;color:var(--gold);letter-spacing:6px;margin:6px 0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0 24px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .stat b{display:block;font-family:var(--display);font-size:2rem;color:var(--gold)}
@@ -210,6 +245,7 @@ table.conj{min-width:620px;max-width:none}
       <a href="#entrenar">Entrenar</a>
       <a href="#dialogos">Diálogos</a>
       <a href="#errores">Errores comunes</a>
+      <a href="#juegos">Juegos</a>
       <a href="#progreso">Mi progreso</a>
     </nav>
   </div>
@@ -457,6 +493,36 @@ table.conj{min-width:620px;max-width:none}
     <label class="small"><input type="checkbox" checked onchange="document.getElementById('dlgOut').classList.toggle('sin-es',!this.checked)"> Mostrar traducción</label>
   </div>
   <div id="dlgOut"></div>
+</section>
+
+<!-- ============ JUEGOS ============ -->
+<section class="view" data-view="juegos" id="v-juegos">
+  <h2 style="margin-top:0">Juegos de memorama</h2>
+  <p class="lead">Voltea dos cartas que coincidan: una imagen con su palabra, una palabra con su traducción o un verbo con su pasado. Cada pareja que aciertas se pronuncia en voz alta. Tienes pistas, racha, tiempo y mejores marcas.</p>
+  <div class="mm-tabs" id="jgTabs"></div>
+  <div class="mm-ctrl">
+    <label class="small">Juego <select id="jgModo" onchange="jgNuevo()"></select></label>
+    <label class="small">Parejas <select id="jgPares" onchange="jgNuevo()"></select></label>
+    <label class="small">Palabras <select id="jgFuente" onchange="jgFuenteCambia()">
+      <option value="sinrepetir">Todas, sin repetir</option>
+      <option value="aleatorio">Aleatorias</option>
+      <option value="letra">Por letra</option>
+      <option value="bloque">Por bloque (vocabulario)</option>
+    </select></label>
+    <select id="jgLetra" hidden onchange="jgNuevo()" aria-label="Letra"></select>
+    <select id="jgBloque" hidden onchange="jgNuevo()" aria-label="Bloque"></select>
+    <label class="small"><input type="checkbox" id="jgSonido" checked onchange="jgSonidoCambia(this.checked)"> Sonido</label>
+  </div>
+  <div class="mm-stats" id="jgStats"></div>
+  <div class="row mm-acciones">
+    <button class="ghost" id="jgPista" onclick="jgPista()">💡 Pista</button>
+    <button onclick="jgNuevo()">🔄 Nuevo tablero</button>
+    <span class="small" id="jgProgreso"></span>
+  </div>
+  <div id="jgTablero"></div>
+  <div id="jgFin"></div>
+  <h3 style="margin-top:18px">Lo que acabas de aprender</h3>
+  <div id="jgInfo" class="mm-info"></div>
 </section>
 
 <!-- ============ ERRORES COMUNES ============ -->
@@ -27561,7 +27627,7 @@ function velCambia(v){ store.set("ruta.vel", Number(v)); toast("Velocidad guarda
 function velProbar(){ say("Hello! Nice to meet you."); }
 
 /* ---------- Mi progreso: exportar e importar ---------- */
-const CLAVES_PROGRESO = ["ruta.prog","ruta.caja","ruta.errores","ruta.actividad","ruta.ubi","ruta.checkpoints","ruta.vel"];
+const CLAVES_PROGRESO = ["ruta.prog","ruta.caja","ruta.errores","ruta.actividad","ruta.ubi","ruta.checkpoints","ruta.vel","ruta.juegos"];
 function progresoExportar(){
   const datos = {};
   CLAVES_PROGRESO.forEach(k => { const v = localStorage.getItem(k); if (v !== null) datos[k] = JSON.parse(v); });
@@ -27923,6 +27989,277 @@ function erElige(k){
   erDibujaPrueba();
 }
 
+/* ---- js/juegos.js ---- */
+/* JUEGOS · Memorama de verbos y de vocabulario: imágenes, sonido, pistas, racha, tiempo y mejores marcas.
+   Depende de app.js (say, toast, $, esc, VERBS, ALL_VOCAB) y nuevo.js (registrarActividad). */
+const JG_MODOS = {
+  verbos: [["imagen-ingles", "Imagen ↔ inglés"], ["ingles-espanol", "Inglés ↔ español"], ["base-pasado", "Forma base ↔ pasado"]],
+  vocab: [["imagen-ingles", "Imagen ↔ inglés"], ["ingles-espanol", "Inglés ↔ español"]]
+};
+const JG_KEY = "ruta.juegos";
+const JG_PARES = [6, 8, 12, 16];
+const JG_PISTAS = 3;
+const JG = { tipo: "verbos", modo: "imagen-ingles", sonido: true, t: null };
+let jgAC = null;
+let jgReloj = null;
+
+/* ---------- Datos guardados ---------- */
+function jgDatos(){
+  try {
+    const d = JSON.parse(localStorage.getItem(JG_KEY));
+    if (d && d.verbos && d.vocab && d.mejores) return d;
+  } catch (e) {}
+  return { verbos: { vistos: [] }, vocab: { vistos: [] }, mejores: {} };
+}
+function jgGuarda(d){ try { localStorage.setItem(JG_KEY, JSON.stringify(d)); } catch (e) {} }
+function jgClaveTipo(){ return JG.tipo === "verbos" ? "verbos" : "vocab"; }
+
+/* ---------- Conjuntos de palabras ---------- */
+function jgPool(tipo){
+  if (tipo === "verbos") {
+    return VERBS.filter(v => v[9] && v[9] !== "•").map(v => ({
+      id: v[0], emo: v[9], en: v[0], es: v[5], mx: v[6],
+      pas: v[2].split("/")[0].trim(), pasMx: (v[10] && v[10][1]) || "",
+      formas: [v[0], v[1], v[2], v[3], v[4]], escena: v[11], ex: v[8],
+      letra: v[0][0].toUpperCase(), bloque: 0
+    }));
+  }
+  const unicos = new Map();
+  ALL_VOCAB.forEach(w => {
+    const k = w.en.toLowerCase();
+    if (!unicos.has(k) && w.emo && w.emo !== "•") unicos.set(k, w);
+  });
+  return [...unicos.values()].map(w => ({
+    id: w.en.toLowerCase(), emo: w.emo, en: w.en, es: w.es, mx: w.mx, ex: w.ex,
+    letra: w.en[0].toUpperCase(), bloque: Math.ceil(w.n / 100)
+  }));
+}
+function jgCandidatos(pool){
+  const f = $("#jgFuente").value;
+  if (f === "letra") return pool.filter(p => p.letra === $("#jgLetra").value);
+  if (f === "bloque") return pool.filter(p => p.bloque === Number($("#jgBloque").value));
+  if (f === "sinrepetir") {
+    const vistos = new Set(jgDatos()[jgClaveTipo()].vistos);
+    const nuevos = pool.filter(p => !vistos.has(p.id));
+    if (nuevos.length >= 3) return nuevos;
+    toast("Ya viste todas: empezamos otra vuelta.");
+  }
+  return pool;
+}
+function jgElige(c, pares){
+  const usados = new Set(), res = [];
+  for (const p of c.slice().sort(() => Math.random() - 0.5)) {
+    if (res.length >= pares) break;
+    if (usados.has(p.emo)) continue;
+    usados.add(p.emo); res.push(p);
+  }
+  return res;
+}
+function jgCartas(items, modo){
+  const cartas = [];
+  items.forEach(p => {
+    let A, B;
+    if (modo === "imagen-ingles") { A = { k: "img", t: p.emo }; B = { k: "txt", t: p.en, s: p.mx }; }
+    else if (modo === "base-pasado") { A = { k: "txt", t: p.en, s: p.mx }; B = { k: "txt", t: p.pas, s: p.pasMx }; }
+    else { A = { k: "txt", t: p.en, s: p.mx }; B = { k: "es", t: p.es }; }
+    cartas.push(Object.assign({ pid: p.id }, A), Object.assign({ pid: p.id }, B));
+  });
+  return cartas.sort(() => Math.random() - 0.5);
+}
+
+/* ---------- Sonido (sintetizado, sin archivos externos) ---------- */
+function jgTono(f, d, tipo){
+  if (!JG.sonido) return;
+  try {
+    jgAC = jgAC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = jgAC.createOscillator(), g = jgAC.createGain();
+    o.type = tipo || "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.12, jgAC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, jgAC.currentTime + d);
+    o.connect(g); g.connect(jgAC.destination);
+    o.start(); o.stop(jgAC.currentTime + d);
+  } catch (e) {}
+}
+function jgFanfarria(){ [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => jgTono(f, 0.22), i * 130)); }
+
+/* ---------- Tablero ---------- */
+function jgCartaHTML(c, i){
+  const cara = c.k === "img"
+    ? `<span class="mm-emo">${esc(c.t)}</span>`
+    : `<span class="mm-txt">${esc(c.t)}</span>${c.s ? `<span class="mm-mx">${esc(c.s)}</span>` : ""}`;
+  return `<button class="mm-card" data-i="${i}" aria-label="Carta boca abajo" onclick="jgVoltea(${i})"><span class="mm-in"><span class="mm-face mm-dorso" aria-hidden="true">?</span><span class="mm-face mm-cara ${c.k}">${cara}</span></span></button>`;
+}
+function jgCarta(i){ return document.querySelector(`.mm-card[data-i="${i}"]`); }
+function jgFmt(s){ return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+
+function jgNuevo(){
+  clearInterval(jgReloj);
+  JG.modo = $("#jgModo").value;
+  JG.sonido = $("#jgSonido").checked;
+  const pares = Number($("#jgPares").value);
+  JG.pares = pares;
+  const elegidos = jgElige(jgCandidatos(jgPool(JG.tipo)), pares);
+  if (elegidos.length < 3) { toast("No hay suficientes palabras con este filtro. Prueba otro."); return; }
+  const t = { items: {}, cartas: [], up: [], hechas: new Set(), movs: 0, aciertos: 0, racha: 0, mejorRacha: 0,
+              inicio: null, seg: 0, bloqueo: false, pistas: 0, pares: elegidos.length };
+  elegidos.forEach(p => { t.items[p.id] = p; });
+  t.cartas = jgCartas(elegidos, JG.modo);
+  JG.t = t;
+  $("#jgTablero").innerHTML = `<div class="mm-board"><div class="mm-grid">${t.cartas.map(jgCartaHTML).join("")}</div><div class="mm-conf" id="jgConf"></div></div>`;
+  $("#jgFin").innerHTML = "";
+  jgInfo(null);
+  jgMarcador();
+  jgProgreso();
+}
+function jgMarcador(){
+  const t = JG.t; if (!t) return;
+  $("#jgStats").innerHTML = `<span>Movimientos: <b>${t.movs}</b></span><span>Parejas: <b>${t.hechas.size}/${t.pares}</b></span><span>Racha: <b>${t.racha}</b></span><span>Tiempo: <b id="jgTiempo">${jgFmt(t.seg)}</b></span>`;
+  const quedan = JG_PISTAS - t.pistas;
+  $("#jgPista").textContent = `💡 Pista (${quedan})`;
+  $("#jgPista").disabled = quedan <= 0;
+}
+function jgTick(){
+  const t = JG.t;
+  if (!t || !t.inicio) return;
+  t.seg = Math.floor((Date.now() - t.inicio) / 1000);
+  const el = $("#jgTiempo");
+  if (el) el.textContent = jgFmt(t.seg);
+}
+function jgProgreso(){
+  const total = jgPool(JG.tipo).length;
+  const vistos = jgDatos()[jgClaveTipo()].vistos.length;
+  $("#jgProgreso").textContent = `Palabras vistas: ${vistos} de ${total}`;
+}
+function jgRegistraVisto(pid){
+  const d = jgDatos(), arr = d[jgClaveTipo()].vistos;
+  if (!arr.includes(pid)) arr.push(pid);
+  jgGuarda(d);
+  jgProgreso();
+}
+
+/* ---------- Jugada ---------- */
+function jgVoltea(i){
+  const t = JG.t;
+  if (!t || t.bloqueo) return;
+  const c = t.cartas[i];
+  if (t.hechas.has(c.pid) || t.up.includes(i)) return;
+  if (!t.inicio) { t.inicio = Date.now(); jgReloj = setInterval(jgTick, 1000); }
+  jgCarta(i).classList.add("up");
+  t.up.push(i);
+  jgTono(520, 0.06);
+  if (t.up.length < 2) return;
+
+  t.movs++;
+  t.bloqueo = true;
+  const [a, b] = t.up.map(k => t.cartas[k]);
+  if (a.pid === b.pid) {
+    t.up.forEach(k => jgCarta(k).classList.add("ok"));
+    t.hechas.add(a.pid);
+    t.aciertos++; t.racha++;
+    t.mejorRacha = Math.max(t.mejorRacha, t.racha);
+    jgTono(660, 0.12); setTimeout(() => jgTono(880, 0.18), 110);
+    const p = t.items[a.pid];
+    jgInfo(p);
+    jgRegistraVisto(p.id);
+    if (JG.sonido) say(p.en);
+    t.up = []; t.bloqueo = false;
+    jgMarcador();
+    if (t.hechas.size === t.pares) jgTermina();
+  } else {
+    t.racha = 0;
+    const abiertas = t.up.slice();
+    abiertas.forEach(k => jgCarta(k).classList.add("bad"));
+    jgTono(220, 0.15, "square");
+    setTimeout(() => {
+      abiertas.forEach(k => { const el = jgCarta(k); if (el) el.classList.remove("up", "bad"); });
+      t.up = []; t.bloqueo = false;
+      jgMarcador();
+    }, 900);
+  }
+  jgMarcador();
+}
+function jgPista(){
+  const t = JG.t;
+  if (!t || t.bloqueo || t.pistas >= JG_PISTAS) return;
+  t.pistas++;
+  t.bloqueo = true;
+  document.querySelectorAll(".mm-card").forEach(el => {
+    if (!t.hechas.has(t.cartas[Number(el.dataset.i)].pid)) el.classList.add("peek");
+  });
+  jgMarcador();
+  setTimeout(() => {
+    document.querySelectorAll(".mm-card.peek").forEach(el => el.classList.remove("peek"));
+    t.bloqueo = false;
+  }, 1600);
+}
+
+function jgInfo(p){
+  const el = $("#jgInfo");
+  if (!el) return;
+  if (!p) { el.innerHTML = `<p class="small">Voltea dos cartas que coincidan para aprender cada palabra aquí.</p>`; return; }
+  const forma = JG.tipo === "verbos"
+    ? `<p><b>Base:</b> ${esc(p.formas[0])} · <b>3ª persona:</b> ${esc(p.formas[1])} · <b>Pasado:</b> ${esc(p.formas[2])} · <b>Participio:</b> ${esc(p.formas[3])} · <b>-ing:</b> ${esc(p.formas[4])}</p><p class="small">${esc(p.escena || "")}</p>`
+    : `<p class="small">${esc(p.ex || "")}</p>`;
+  el.innerHTML = `<div class="card mm-info-card"><div class="mm-info-top"><span class="mm-emo-chico">${esc(p.emo)}</span><div><h3>${esc(p.en)} <span class="mm-mx-inline">${esc(p.mx)}</span></h3><p><b>${esc(p.es)}</b></p></div><button class="ghost" data-w="${esc(p.en)}" onclick="say(this.dataset.w)">🔊 Escuchar</button></div>${forma}</div>`;
+}
+
+function jgTermina(){
+  clearInterval(jgReloj);
+  const t = JG.t;
+  const estrellas = t.movs <= t.pares * 1.5 ? 3 : t.movs <= t.pares * 2.2 ? 2 : 1;
+  const clave = `${JG.tipo}-${JG.modo}-${t.pares}`;
+  const d = jgDatos();
+  const previo = d.mejores[clave];
+  const nueva = !previo || t.movs < previo.movs;
+  if (nueva) d.mejores[clave] = { movs: t.movs, seg: t.seg, estrellas };
+  jgGuarda(d);
+  registrarActividad();
+  jgFanfarria();
+  const c = $("#jgConf");
+  if (c) {
+    const emos = ["🎉", "⭐", "✨", "🎊", "🌮", "🎈"];
+    c.innerHTML = Array.from({ length: 36 }, (_, i) =>
+      `<span style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 0.8).toFixed(2)}s">${emos[i % emos.length]}</span>`).join("");
+  }
+  $("#jgFin").innerHTML = `<div class="card mm-fin"><h3>¡Completaste el memorama!</h3>
+    <p class="mm-estrellas">${"★".repeat(estrellas)}${"☆".repeat(3 - estrellas)}</p>
+    <p>${t.movs} movimientos · ${jgFmt(t.seg)} · racha máxima ${t.mejorRacha}</p>
+    <p class="small">${nueva ? "¡Nueva mejor marca en esta configuración!" : `Tu mejor marca: ${previo.movs} movimientos.`}</p>
+    <div class="row" style="justify-content:center"><button onclick="jgNuevo()">Jugar otra vez</button></div></div>`;
+  jgMarcador();
+}
+
+/* ---------- Controles ---------- */
+function jgVisibilidad(){
+  const opBloque = $("#jgFuente").querySelector('option[value="bloque"]');
+  opBloque.disabled = JG.tipo === "verbos";
+  if (JG.tipo === "verbos" && $("#jgFuente").value === "bloque") $("#jgFuente").value = "sinrepetir";
+  const f = $("#jgFuente").value;
+  $("#jgLetra").hidden = f !== "letra";
+  $("#jgBloque").hidden = f !== "bloque";
+}
+function jgFuenteCambia(){ jgVisibilidad(); jgNuevo(); }
+function jgTipoSel(k){
+  JG.tipo = k;
+  JG.modo = JG_MODOS[k][0][0];
+  JG.t = null;
+  clearInterval(jgReloj);
+  renderJuegos();
+}
+function jgSonidoCambia(v){ JG.sonido = v; }
+
+function renderJuegos(){
+  $("#jgTabs").innerHTML = [["verbos", "🔤 Memorama de verbos"], ["vocab", "📚 Memorama de vocabulario"]]
+    .map(([k, t]) => `<button class="chip ${JG.tipo === k ? "on" : ""}" onclick="jgTipoSel('${k}')">${t}</button>`).join("");
+  $("#jgModo").innerHTML = JG_MODOS[JG.tipo].map(([k, t]) => `<option value="${k}" ${k === JG.modo ? "selected" : ""}>${t}</option>`).join("");
+  $("#jgPares").innerHTML = JG_PARES.map(n => `<option value="${n}" ${n === (JG.pares || 8) ? "selected" : ""}>${n} parejas</option>`).join("");
+  if (!$("#jgLetra").options.length) $("#jgLetra").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<option>${l}</option>`).join("");
+  if (!$("#jgBloque").options.length) $("#jgBloque").innerHTML = Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">Bloque ${i + 1}</option>`).join("");
+  jgVisibilidad();
+  if (!JG.t) jgNuevo();
+  else { jgMarcador(); jgProgreso(); }
+}
+
 /* ---- js/app.js ---- */
 /* Lógica de la app: router, ruta, ejercicios, vocabulario, verbos, tarjetas */
 /* =========================================================
@@ -27983,7 +28320,8 @@ const RENDER = {
   pronunciacion: renderPron, estrategias: renderEst, canciones: renderSongs,
   ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica, contextos: renderContextos,
   reglas: renderReglas, diccionario: renderDicc,
-  entrenar: renderEntrenar, dialogos: renderDialogos, errores: renderErrores, progreso: renderProgreso
+  entrenar: renderEntrenar, dialogos: renderDialogos, errores: renderErrores, progreso: renderProgreso,
+  juegos: renderJuegos
 };
 function route(){
   let h = (location.hash || "#inicio").slice(1);
