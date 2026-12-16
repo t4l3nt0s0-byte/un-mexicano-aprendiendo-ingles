@@ -322,6 +322,17 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [ ] **Revisión por hablante nativo** de todos los generados y de las 24 escritas a mano.
 - [ ] **Decisión de Kevin:** si conviene reemplazar algunos generados por diálogos escritos a mano (la plantilla repite estructuras aunque cambie el vocabulario).
 
+## 3i. Transformaciones: afirmativa, negativa, pregunta, contracciones y pronombres (2026-12-16)
+
+- [x] **Sección Transformaciones** (`js/transformaciones.js`, página `#transformaciones`, enlace en el menú). Tres pestañas: Conjugador completo, Pronombres y posesivos, y Práctica.
+- [x] **Conjugador completo:** para cualquier verbo (557), los 16 tiempos (se agregaron futuro perfecto, perfecto continuo, pasado perfecto continuo, condicional perfecto y condicional continuo) y los 7 sujetos. Por cada forma: afirmativa, contracción, negativa, pregunta, respuesta corta (sí y no) y pronunciación con ▶. Incluye una tabla con todos los tiempos para el sujeto elegido.
+- [x] **Voz pasiva:** para los tiempos que la admiten, con «it» como sujeto (it is written, it has been done...). Se omite con be y se indica cuando el tiempo no tiene voz pasiva en uso común.
+- [x] **Pronombres y posesivos:** tabla de sujeto, objeto, posesivo adjetivo, posesivo pronombre y reflexivo, con pronunciación, y un quiz que pide la forma correcta de una persona.
+- [x] **Práctica:** seis tipos de transformación (afirmativa a negativa, a pregunta, negativa a afirmativa, forma completa a contracción, y respuestas cortas sí y no). Acepta la forma con contracción y la completa. Lleva marcador de aciertos y suma al progreso de actividad.
+- [x] **Validación:** se generaron las 62,349 formas de todos los verbos, tiempos y sujetos; ninguna está vacía, ninguna tiene «undefined» y toda la pronunciación es ASCII o Latín-1. Probado en navegador sin errores JS.
+- [ ] **Límites:** con be no hay continuo perfecto ni futuro continuo (be being no se usa); la pasiva no aplica a verbos sin objeto (go, arrive); la pronunciación de las formas con contracción es del estilo del sitio y conviene revisarla con un hablante nativo.
+- [ ] **Pendiente:** estilo indirecto (reported speech) y audio de cada forma con voz nativa (hoy usa la voz del navegador).
+
 ## 4. Decisiones pendientes (las decide Kevin)
 
 - [ ] **Licencia:** preparada: MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`). Falta que Kevin confirme la elección y que se suban esos dos archivos.
@@ -374,6 +385,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 | 2026-12-13 | Las seis tarjetas de la portada ahora son enlaces: Situaciones, Entrenar, Vocabulario, Canciones, Gramática y Ruta 1000 (por nivel). Probado en navegador: cada una abre su sección, sin errores JS. |
 | 2026-12-13 | Plan de estudio de 44 semanas (25 lecciones por semana, unas 9 horas) en `PLAN-DE-ESTUDIO.md`, con calendario semana por semana, rutina diaria y estrategia. La tarjeta de Inicio que decía "Plan de 4 semanas" (lecciones 1 a 14) se reemplazó por el plan nuevo. |
 | 2026-12-13 | Conversaciones por situación y nivel: 24 nuevas (8 situaciones × 3 niveles, cortas, medias y largas) integradas en Diálogos (38 en total). Validado y probado en navegador (sin errores JS). Meta de 5000 pendiente. |
+| 2026-12-16 | Transformaciones: conjugador de 16 tiempos × 7 sujetos con afirmativa, contracción, negativa, pregunta, respuesta corta y voz pasiva; tabla de pronombres y posesivos; práctica con corrección. Nuevo archivo `js/transformaciones.js`. Validado (62,349 formas sin errores) y probado en navegador. |
 | 2026-12-14 | Diálogos generados: 5,040 nuevos en `js/data/dialogos-generados.js` (8 situaciones × 3 niveles, numerados de 0 a 1000) con filtros por situación y nivel, navegación y selección al azar. Total 5,078 diálogos. Validado y probado en navegador (sin errores JS). Pendiente revisión por hablante nativo. |
 | 2026-12-13 | Versión 10: diccionario de 3,650 palabras (154 nuevas en el lote 14: adjetivos, sustantivos abstractos y verbos de uso general; 616 candidatas ya estaban). Corrección de pronunciación: la letra «Ö» se cambió por «É» (o «Ó» en JÓLD y SHÓRT) en 36 lugares, porque el curso no usa ese símbolo. Se generó la lista de frases para grabar. Validado (datos válidos). |
 | 2026-12-13 | Versión 9: nuevas secciones Entrenar (escucha, orden, emparejar, escucha y elige, habla y repaso de errores), Diálogos (14), Errores comunes (42 con modo prueba) y Mi progreso (racha, meta diaria, prueba de ubicación, examen por bloque con 8 de 10 para aprobar, velocidad de voz, exportar e importar). Gramática y lecciones se enlazan. Validado y probado en navegador (sin errores JS; 400 de 400 en los bloques 201 a 300 y 901 a 1000). |

@@ -221,6 +221,14 @@ table.conj{min-width:620px;max-width:none}
 #erArea s{color:var(--muted)}
 #entArea .ex .chip.sel,#v-entrenar .chip.sel{outline:2px solid var(--gold);outline-offset:2px}
 
+/* Transformaciones */
+#trBody.tr-nopr .tr-pr{display:none}
+#trBody .tr-tabla td{vertical-align:top}
+#trBody .tr-ok{color:#1b7f3b}
+#trBody .tr-mal{color:#b3261e}
+#trPreg .tr-src{font-size:1.25em}
+#trTabs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--gold)}
+
 </style>
 </head>
 <body>
@@ -246,6 +254,7 @@ table.conj{min-width:620px;max-width:none}
       <a href="#dialogos">Diálogos</a>
       <a href="#errores">Errores comunes</a>
       <a href="#juegos">Juegos</a>
+      <a href="#transformaciones">Transformaciones</a>
       <a href="#progreso">Mi progreso</a>
     </nav>
   </div>
@@ -532,6 +541,14 @@ table.conj{min-width:620px;max-width:none}
   <div id="jgFin"></div>
   <h3 style="margin-top:18px">Lo que acabas de aprender</h3>
   <div id="jgInfo" class="mm-info"></div>
+</section>
+
+<!-- ============ TRANSFORMACIONES ============ -->
+<section class="view" data-view="transformaciones" id="v-transformaciones">
+  <h2 style="margin-top:0">Transformaciones</h2>
+  <p class="lead">Cambia cada oración a negativa, pregunta, respuesta corta, contracción o voz pasiva, en los 16 tiempos y para cada sujeto. También cambia pronombres (sujeto, objeto, posesivos y reflexivos). Cada forma trae su pronunciación y puedes escucharla.</p>
+  <div id="trTabs" class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center"></div>
+  <div id="trBody"></div>
 </section>
 
 <!-- ============ ERRORES COMUNES ============ -->
@@ -28681,6 +28698,412 @@ function renderJuegos(){
   else { jgMarcador(); jgProgreso(); }
 }
 
+/* ---- js/transformaciones.js ---- */
+/* =========================================================
+   TRANSFORMACIONES
+   Afirmativa, contracción, negativa, pregunta, respuesta corta,
+   voz pasiva y pronombres (sujeto, objeto, posesivos, reflexivo).
+   Los 16 tiempos, con pronunciación en cada forma.
+   Pronunciación: solo ASCII y Latín-1, en el mismo estilo del resto del sitio.
+   ========================================================= */
+
+const TR_PERS = ["I","you","he","she","it","we","they"];
+const TR_PERS_LABEL = {I:"Yo (I)", you:"Tú / Usted (you)", he:"Él (he)", she:"Ella (she)", it:"Ello / esto (it)", we:"Nosotros (we)", they:"Ellos / ellas (they)"};
+const TR_PR = {I:"AI", you:"IÚ", he:"JI", she:"SHI", it:"IT", we:"UÍ", they:"DÉI"};
+const TR_BEP = {I:["am","AM"], you:["are","AR"], he:["is","IS"], she:["is","IS"], it:["is","IS"], we:["are","AR"], they:["are","AR"]};
+const TR_BEPAST = {I:["was","UÁS"], you:["were","UÉR"], he:["was","UÁS"], she:["was","UÁS"], it:["was","UÁS"], we:["were","UÉR"], they:["were","UÉR"]};
+const TR_HAVE = {I:["have","JÁV"], you:["have","JÁV"], he:["has","JÁZ"], she:["has","JÁZ"], it:["has","JÁZ"], we:["have","JÁV"], they:["have","JÁV"]};
+const TR_NOT = ["not","NÁT"];
+const TR_BE = ["be","BI"], TR_BIN = ["been","BIN"], TR_BEING = ["being","BÍ-in"];
+const TR_GOING = ["going","GÓ-in"], TR_TO = ["to","TU"];
+
+/* Contracciones: pares de palabras que se unen. Clave = "palabra palabra". */
+const TR_CONTR = {
+  "I am":["I'm","AIM"], "you are":["you're","IÚR"], "he is":["he's","JIS"], "she is":["she's","SHIS"], "it is":["it's","ITS"], "we are":["we're","UÍR"], "they are":["they're","DÉR"],
+  "I will":["I'll","AIL"], "you will":["you'll","IÚL"], "he will":["he'll","JIL"], "she will":["she'll","SHIL"], "it will":["it'll","ITL"], "we will":["we'll","UÍL"], "they will":["they'll","DÉIL"],
+  "I have":["I've","AIV"], "you have":["you've","IÚV"], "we have":["we've","UÍV"], "they have":["they've","DÉIV"],
+  "I would":["I'd","AID"], "you would":["you'd","IÚD"], "he would":["he'd","JID"], "she would":["she'd","SHID"], "we would":["we'd","UÍD"], "they would":["they'd","DÉID"], "it would":["it'd","ITD"],
+  "do not":["don't","DÓNT"], "does not":["doesn't","DÁSNT"], "did not":["didn't","DÍDNT"], "is not":["isn't","ÍSNT"], "are not":["aren't","ÁRNT"], "was not":["wasn't","UÁSNT"], "were not":["weren't","UÉRNT"], "have not":["haven't","JÁVNT"], "has not":["hasn't","JÁSNT"], "had not":["hadn't","JÁDNT"], "will not":["won't","UÓNT"], "would not":["wouldn't","UÚDNT"]
+};
+
+const TR_TIEMPOS = [
+  ["Presente simple", "Hábitos y hechos: I work every day."],
+  ["Presente continuo", "Algo que pasa ahora: I am working now."],
+  ["Pasado simple", "Algo terminado en un momento concreto: I worked yesterday."],
+  ["Pasado continuo", "Acción en progreso en el pasado: I was working at nine."],
+  ["Presente perfecto", "Experiencia o resultado que sigue hoy: I have worked here."],
+  ["Presente perfecto continuo", "Algo que empezó antes y sigue: I have been working since 2020."],
+  ["Pasado perfecto", "Acción terminada antes de otra acción pasada: I had worked before she came."],
+  ["Pasado perfecto continuo", "Duración antes de otra acción pasada: I had been working for hours."],
+  ["Futuro simple (will)", "Decisión o predicción: I will work tomorrow."],
+  ["Futuro con going to", "Plan o señal visible: I am going to work tomorrow."],
+  ["Futuro continuo", "En progreso en un momento futuro: I will be working at nine."],
+  ["Futuro perfecto", "Terminado antes de un momento futuro: I will have worked by Friday."],
+  ["Futuro perfecto continuo", "Duración hasta un momento futuro: I will have been working for ten years."],
+  ["Condicional (would)", "Hipótesis o petición cortés: I would work more if I could."],
+  ["Condicional perfecto", "Hipótesis sobre el pasado: I would have worked more."],
+  ["Condicional continuo", "Hipótesis en progreso: I would be working now if I could."]
+];
+
+/* Tiempos que el verbo be no puede formar (be being, have been being...). */
+const TR_BE_SIN = [5, 7, 10, 12, 15];
+
+function trCap(k){ return [k[0].charAt(0).toUpperCase() + k[0].slice(1), k[1]]; }
+function trLin(tk, fin){
+  fin = fin || "";
+  return { t: tk.map(k => k[0]).join(" ") + fin, p: tk.map(k => k[1]).join(" ") + fin };
+}
+/* Primero se contraen las negaciones (do not, will not) y luego sujeto + auxiliar,
+   para que "I will not" dé "I won't" y no "I'll not". */
+function trContrae(tk){
+  const pasada = (lista, soloNeg) => {
+    const out = [];
+    for (let i = 0; i < lista.length; i++){
+      if (i + 1 < lista.length){
+        const clave = lista[i][0] + " " + lista[i + 1][0];
+        const esNeg = lista[i + 1][0] === "not";
+        if (TR_CONTR[clave] && esNeg === soloNeg){ out.push(TR_CONTR[clave].slice()); i++; continue; }
+      }
+      out.push(lista[i]);
+    }
+    return out;
+  };
+  return pasada(pasada(tk, true), false);
+}
+function trNorm(s){
+  return String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[.,?!]/g, "").replace(/\s+/g, " ").trim();
+}
+
+/* Todas las formas de un verbo en un tiempo, para un sujeto.
+   Devuelve null cuando ese tiempo no existe con ese verbo (be being...). */
+function trFormas(v, ti, x){
+  const be = v[0] === "be";
+  if (be && TR_BE_SIN.includes(ti)) return null;
+  const S = [x, TR_PR[x]];
+  const third = x === "he" || x === "she" || x === "it";
+  const vb = [v[0], v[6]], vs = [v[1], v[10][0]], vp = [v[2], v[10][1]];
+  const vpp = [v[3], v[10][2]], ving = [v[4], v[10][3]];
+  const bep = TR_BEP[x], bepp = TR_BEPAST[x], hv = TR_HAVE[x];
+  const N = TR_NOT;
+  let a, n, q, aux;
+  switch (ti){
+    case 0:
+      if (be){ a = [S,bep]; n = [S,bep,N]; q = [trCap(bep),S]; aux = [bep]; }
+      else { const d = third ? ["does","DÁS"] : ["do","DU"]; a = [S, third ? vs : vb]; n = [S,d,N,vb]; q = [trCap(d),S,vb]; aux = [d]; }
+      break;
+    case 1: a = [S,bep,ving]; n = [S,bep,N,ving]; q = [trCap(bep),S,ving]; aux = [bep]; break;
+    case 2:
+      if (be){ a = [S,bepp]; n = [S,bepp,N]; q = [trCap(bepp),S]; aux = [bepp]; }
+      else { const d = ["did","DÍD"]; a = [S,vp]; n = [S,d,N,vb]; q = [trCap(d),S,vb]; aux = [d]; }
+      break;
+    case 3: a = [S,bepp,ving]; n = [S,bepp,N,ving]; q = [trCap(bepp),S,ving]; aux = [bepp]; break;
+    case 4: a = [S,hv,vpp]; n = [S,hv,N,vpp]; q = [trCap(hv),S,vpp]; aux = [hv]; break;
+    case 5: a = [S,hv,TR_BIN,ving]; n = [S,hv,N,TR_BIN,ving]; q = [trCap(hv),S,TR_BIN,ving]; aux = [hv]; break;
+    case 6: { const h = ["had","JÁD"]; a = [S,h,vpp]; n = [S,h,N,vpp]; q = [trCap(h),S,vpp]; aux = [h]; break; }
+    case 7: { const h = ["had","JÁD"]; a = [S,h,TR_BIN,ving]; n = [S,h,N,TR_BIN,ving]; q = [trCap(h),S,TR_BIN,ving]; aux = [h]; break; }
+    case 8: { const w = ["will","UÍL"]; a = [S,w,vb]; n = [S,w,N,vb]; q = [trCap(w),S,vb]; aux = [w]; break; }
+    case 9: a = [S,bep,TR_GOING,TR_TO,vb]; n = [S,bep,N,TR_GOING,TR_TO,vb]; q = [trCap(bep),S,TR_GOING,TR_TO,vb]; aux = [bep]; break;
+    case 10: { const w = ["will","UÍL"]; a = [S,w,TR_BE,ving]; n = [S,w,N,TR_BE,ving]; q = [trCap(w),S,TR_BE,ving]; aux = [w]; break; }
+    case 11: { const w = ["will","UÍL"], hb = ["have","JÁV"]; a = [S,w,hb,vpp]; n = [S,w,N,hb,vpp]; q = [trCap(w),S,hb,vpp]; aux = [w]; break; }
+    case 12: { const w = ["will","UÍL"], hb = ["have","JÁV"]; a = [S,w,hb,TR_BIN,ving]; n = [S,w,N,hb,TR_BIN,ving]; q = [trCap(w),S,hb,TR_BIN,ving]; aux = [w]; break; }
+    case 13: { const w = ["would","UÚD"]; a = [S,w,vb]; n = [S,w,N,vb]; q = [trCap(w),S,vb]; aux = [w]; break; }
+    case 14: { const w = ["would","UÚD"], hb = ["have","JÁV"]; a = [S,w,hb,vpp]; n = [S,w,N,hb,vpp]; q = [trCap(w),S,hb,vpp]; aux = [w]; break; }
+    case 15: { const w = ["would","UÚD"]; a = [S,w,TR_BE,ving]; n = [S,w,N,TR_BE,ving]; q = [trCap(w),S,TR_BE,ving]; aux = [w]; break; }
+    default: return null;
+  }
+  /* Con be, sin complemento la oración queda incompleta ("we are"). Se agrega "here",
+     salvo en el continuo con being, donde no suena natural. */
+  if (be && ![1, 3].includes(ti)){
+    const LOC = ["here","JÍR"];
+    a = [...a, LOC]; n = [...n, LOC]; q = [...q, LOC];
+  }
+  const resp = (ini, tk) => { const l = trLin(tk); return { t: ini[0] + ", " + l.t + ".", p: ini[1] + ", " + l.p + "." }; };
+  return {
+    ti, x,
+    aff: trLin(a), affC: trLin(trContrae(a)),
+    neg: trLin(n), negC: trLin(trContrae(n)),
+    q: trLin(q, "?"),
+    yes: resp(["Yes","IÉS"], [S, ...aux]),
+    no: resp(["No","NÓU"], trContrae([S, ...aux, N])),
+    noFull: resp(["No","NÓU"], [S, ...aux, N])
+  };
+}
+
+/* Voz pasiva con "it" como sujeto (lo que recibe la acción). Solo verbos con objeto. */
+function trPasiva(v, ti){
+  if (v[0] === "be") return null;
+  const S = ["it","IT"], bep = ["is","IS"], bepp = ["was","UÁS"], hv = ["has","JÁZ"];
+  const vpp = [v[3], v[10][2]];
+  const W = ["will","UÍL"], HV = ["have","JÁV"], WD = ["would","UÚD"];
+  let a;
+  switch (ti){
+    case 0: a = [S,bep,vpp]; break;
+    case 1: a = [S,bep,TR_BEING,vpp]; break;
+    case 2: a = [S,bepp,vpp]; break;
+    case 3: a = [S,bepp,TR_BEING,vpp]; break;
+    case 4: a = [S,hv,TR_BIN,vpp]; break;
+    case 6: a = [S,["had","JÁD"],TR_BIN,vpp]; break;
+    case 8: a = [S,W,TR_BE,vpp]; break;
+    case 9: a = [S,bep,TR_GOING,TR_TO,TR_BE,vpp]; break;
+    case 11: a = [S,W,HV,TR_BIN,vpp]; break;
+    case 13: a = [S,WD,TR_BE,vpp]; break;
+    case 14: a = [S,WD,HV,TR_BIN,vpp]; break;
+    default: return null;
+  }
+  const n = [a[0], a[1], TR_NOT, ...a.slice(2)];
+  const q = [trCap(a[1]), a[0], ...a.slice(2)];
+  return { aff: trLin(a), affC: trLin(trContrae(a)), neg: trLin(n), q: trLin(q, "?") };
+}
+
+/* ---------- Estado de la sección ---------- */
+let trTabAct = "conj";
+let trPronOn = true;
+const TR_DRILL = { cur: null, ok: 0, total: 0 };
+const TR_QZ = { cur: null, ok: 0, total: 0 };
+
+const TR_PRON = [
+  {es:"Yo", c:[["I","AI"],["me","MÍ"],["my","MÁI"],["mine","MÁIN"],["myself","MAI-SÉLF"]]},
+  {es:"Tú / Usted (singular y plural)", c:[["you","IÚ"],["you","IÚ"],["your","IÓR"],["yours","IÓRS"],["yourself","IÚR-SÉLF"]]},
+  {es:"Él", c:[["he","JI"],["him","JÍM"],["his","JÍS"],["his","JÍS"],["himself","JIM-SÉLF"]]},
+  {es:"Ella", c:[["she","SHI"],["her","JÉR"],["her","JÉR"],["hers","JÉRS"],["herself","JÉR-SÉLF"]]},
+  {es:"Ello / esto", c:[["it","IT"],["it","IT"],["its","ITS"],["—",""],["itself","IT-SÉLF"]]},
+  {es:"Nosotros", c:[["we","UÍ"],["us","ÁS"],["our","ÁUR"],["ours","ÁURS"],["ourselves","ÁUR-SÉLVS"]]},
+  {es:"Ellos / ellas", c:[["they","DÉI"],["them","DÉM"],["their","DÉR"],["theirs","DÉRS"],["themselves","DÉM-SÉLVS"]]}
+];
+const TR_CASO_CORTO = ["sujeto", "objeto", "posesivo adjetivo", "posesivo pronombre", "reflexivo"];
+const TR_MODOS = [
+  ["neg", "Afirmativa → negativa"],
+  ["preg", "Afirmativa → pregunta"],
+  ["aff", "Negativa → afirmativa"],
+  ["cont", "Forma completa → contracción"],
+  ["si", "Pregunta → respuesta corta afirmativa"],
+  ["no", "Pregunta → respuesta corta negativa"]
+];
+
+/* ---------- Render principal ---------- */
+function renderTransf(){
+  trPintaTodo();
+}
+function trTab(k){ trTabAct = k; trPintaTodo(); }
+function trPronCambia(){
+  trPronOn = $("#trPronChk").checked;
+  $("#trBody").classList.toggle("tr-nopr", !trPronOn);
+}
+function trPintaTodo(){
+  const botones = [["conj","Conjugador completo"],["pron","Pronombres y posesivos"],["prac","Práctica"]];
+  $("#trTabs").innerHTML = botones.map(([k, t]) =>
+    `<button class="${k === trTabAct ? "" : "ghost"}" aria-pressed="${k === trTabAct}" onclick="trTab('${k}')">${t}</button>`).join("") +
+    `<label class="small"><input type="checkbox" id="trPronChk" ${trPronOn ? "checked" : ""} onchange="trPronCambia()"> Mostrar pronunciación</label>`;
+  if (trTabAct === "conj") trBodyConj();
+  else if (trTabAct === "pron") trBodyPron();
+  else trBodyPrac();
+  $("#trBody").classList.toggle("tr-nopr", !trPronOn);
+}
+
+/* ---------- Conjugador completo ---------- */
+function trCelda(o){
+  if (!o) return "—";
+  return `<b>${esc(o.t)}</b><br><span class="small mx tr-pr">${esc(o.p)}</span> <button class="say" data-say="${esc(o.t)}" aria-label="Escuchar ${esc(o.t)}">▶</button>`;
+}
+function trBodyConj(){
+  const defecto = Math.max(0, VERBS.findIndex(v => v[0] === "work"));
+  $("#trBody").innerHTML = `
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0">
+      <input type="search" id="trBusca" placeholder="Busca un verbo (inglés o español)" aria-label="Buscar verbo" oninput="trVerboOpciones();trPintaConj()" style="min-width:220px">
+      <select id="trVerbo" aria-label="Verbo" onchange="trPintaConj()"></select>
+      <select id="trTiempo" aria-label="Tiempo" onchange="trPintaConj()">${TR_TIEMPOS.map((t, i) => `<option value="${i}">${esc(t[0])}</option>`).join("")}</select>
+      <select id="trSuj" aria-label="Sujeto" onchange="trPintaConj()">${TR_PERS.map(x => `<option value="${x}">${esc(TR_PERS_LABEL[x])}</option>`).join("")}</select>
+    </div>
+    <div id="trOut"></div>`;
+  trVerboOpciones();
+  $("#trVerbo").value = String(defecto);
+  trPintaConj();
+}
+function trVerboOpciones(){
+  const q = quitaAcentos(($("#trBusca").value || "").trim().toLowerCase());
+  const sel = $("#trVerbo"), act = sel.value;
+  const lista = VERBS.map((v, i) => [v, i]).filter(([v]) => !q || quitaAcentos((v[0] + " " + v[5]).toLowerCase()).includes(q));
+  sel.innerHTML = lista.map(([v, i]) => `<option value="${i}">${esc(v[0])} · ${esc(v[5])}</option>`).join("");
+  if (act && lista.some(([, i]) => String(i) === act)) sel.value = act;
+}
+function trPintaConj(){
+  const vi = $("#trVerbo").value;
+  if (vi === "" || vi === null){ $("#trOut").innerHTML = `<p>Ningún verbo coincide con la búsqueda.</p>`; return; }
+  const v = VERBS[+vi], ti = +$("#trTiempo").value, x = $("#trSuj").value;
+  const irr = v[12] === "I" ? "Irregular" : "Regular";
+  const filas = TR_PERS.map(p => {
+    const F = trFormas(v, ti, p);
+    return `<tr><td>${esc(TR_PERS_LABEL[p])}</td>
+      <td>${trCelda(F && F.aff)}</td><td>${trCelda(F && F.affC)}</td><td>${trCelda(F && F.neg)}</td>
+      <td>${trCelda(F && F.q)}</td><td>${F ? trCelda(F.yes) + "<br>" + trCelda(F.no) : "—"}</td></tr>`;
+  }).join("");
+  const F0 = trFormas(v, ti, x);
+  const todos = TR_TIEMPOS.map((t, k) => {
+    const F = trFormas(v, k, x);
+    return `<tr><td><b>${esc(t[0])}</b></td><td>${trCelda(F && F.aff)}</td><td>${trCelda(F && F.neg)}</td><td>${trCelda(F && F.q)}</td></tr>`;
+  }).join("");
+  const P = trPasiva(v, ti);
+  const pasivaHTML = v[0] === "be"
+    ? `<p class="small">El verbo be no tiene voz pasiva.</p>`
+    : (P
+      ? `<div class="tablewrap"><table class="mini conj"><thead><tr><th>Afirmativa</th><th>Contracción</th><th>Negativa</th><th>Pregunta</th></tr></thead>
+         <tbody><tr><td>${trCelda(P.aff)}</td><td>${trCelda(P.affC)}</td><td>${trCelda(P.neg)}</td><td>${trCelda(P.q)}</td></tr></tbody></table></div>`
+      : `<p class="small">Este tiempo no tiene voz pasiva en uso común.</p>`);
+  $("#trOut").innerHTML = `
+    <div class="vb-head">
+      <div class="vb-emo" aria-hidden="true">${v[9]}</div>
+      <div>
+        <h3 style="margin:0">${esc(v[0])} · ${esc(v[5])}</h3>
+        <span class="tag ${irr === "Irregular" ? "" : "t"}">${irr}</span>
+        <p class="small mx" style="margin:4px 0 0">Formas base: <b>${esc(v[0])}</b> · <b>${esc(v[1])}</b> · <b>${esc(v[2])}</b> · <b>${esc(v[3])}</b> · <b>${esc(v[4])}</b></p>
+      </div>
+    </div>
+    <h3 style="margin-top:16px">${esc(TR_TIEMPOS[ti][0])}</h3>
+    <p class="small">${esc(TR_TIEMPOS[ti][1])}</p>
+    ${F0 === null ? `<p class="small">El verbo be no tiene esta forma en inglés. Usa el tiempo simple que le corresponde.</p>` : ""}
+    <div class="tablewrap"><table class="mini conj">
+      <thead><tr><th>Sujeto</th><th>Afirmativa</th><th>Contracción</th><th>Negativa</th><th>Pregunta</th><th>Respuesta corta</th></tr></thead>
+      <tbody>${filas}</tbody>
+    </table></div>
+    <h3 style="margin-top:18px">Todos los tiempos para ${esc(TR_PERS_LABEL[x])}</h3>
+    <div class="tablewrap"><table class="mini conj">
+      <thead><tr><th>Tiempo</th><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr></thead>
+      <tbody>${todos}</tbody>
+    </table></div>
+    <h3 style="margin-top:18px">Voz pasiva en ${esc(TR_TIEMPOS[ti][0])}</h3>
+    <p class="small">Sirve para verbos que llevan objeto (fix, write, make). El sujeto aquí es <i>it</i>: lo que recibe la acción.</p>
+    ${pasivaHTML}`;
+}
+
+/* ---------- Pronombres y posesivos ---------- */
+function trBodyPron(){
+  const filas = TR_PRON.map(f => `<tr><td><b>${esc(f.es)}</b></td>` + f.c.map(([w, p]) =>
+    w === "—" ? `<td>—</td>` :
+    `<td><b>${esc(w)}</b><br><span class="small mx tr-pr">${esc(p)}</span> <button class="say" data-say="${esc(w)}" aria-label="Escuchar ${esc(w)}">▶</button></td>`).join("") + `</tr>`).join("");
+  $("#trBody").innerHTML = `
+    <p class="small">Cada persona cambia de forma según el papel que cumple en la oración. <i>you</i> sirve para singular y plural.</p>
+    <div class="tablewrap"><table class="mini conj tr-tabla">
+      <thead><tr><th>Persona</th>${TR_CASO_CORTO.map(c => `<th>${esc(c.charAt(0).toUpperCase() + c.slice(1))}</th>`).join("")}</tr></thead>
+      <tbody>${filas}</tbody>
+    </table></div>
+    <h3 style="margin-top:18px">Práctica de pronombres</h3>
+    <div id="trQzPreg" class="card" style="margin:8px 0"></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <input id="trQzRes" aria-label="Tu respuesta" placeholder="Escribe la forma" onkeydown="if(event.key==='Enter')trQzComprueba()" style="min-width:200px">
+      <button onclick="trQzComprueba()">Comprobar</button>
+      <button class="ghost" onclick="trQzSig()">Otra</button>
+      <span id="trQzMarca" class="small"></span>
+    </div>
+    <div id="trQzFb"></div>`;
+  if (!TR_QZ.cur) trQzNuevo();
+  trQzPinta();
+}
+function trQzNuevo(){
+  for (let k = 0; k < 400; k++){
+    const r = Math.floor(Math.random() * TR_PRON.length);
+    const a = Math.floor(Math.random() * 5), b = Math.floor(Math.random() * 5);
+    const ca = TR_PRON[r].c[a], cb = TR_PRON[r].c[b];
+    if (a === b || ca[0] === "—" || cb[0] === "—" || ca[0] === cb[0]) continue;
+    TR_QZ.cur = { r, a, b };
+    return;
+  }
+}
+function trQzPinta(){
+  const c = TR_QZ.cur; if (!c) return;
+  const ca = TR_PRON[c.r].c[c.a];
+  $("#trQzPreg").innerHTML = `<p>«<b>${esc(ca[0])}</b>» es el <b>${esc(TR_CASO_CORTO[c.a])}</b> de <b>${esc(TR_PRON[c.r].es)}</b>.</p>
+    <p>Escribe la forma de <b>${esc(TR_CASO_CORTO[c.b])}</b> que corresponde a esa misma persona.</p>`;
+  $("#trQzMarca").textContent = `Aciertos: ${TR_QZ.ok} de ${TR_QZ.total}`;
+  $("#trQzRes").value = ""; $("#trQzRes").disabled = false;
+  $("#trQzFb").innerHTML = "";
+}
+function trQzComprueba(){
+  const c = TR_QZ.cur; if (!c || $("#trQzRes").disabled) return;
+  const r = $("#trQzRes").value;
+  if (!trNorm(r)) return;
+  const cb = TR_PRON[c.r].c[c.b];
+  const bien = trNorm(r) === trNorm(cb[0]);
+  TR_QZ.total++;
+  if (bien){ TR_QZ.ok++; registrarActividad(); }
+  $("#trQzFb").innerHTML = `<p class="${bien ? "tr-ok" : "tr-mal"}"><b>${bien ? "¡Correcto!" : "La forma correcta es:"}</b> <b>${esc(cb[0])}</b> <span class="small mx tr-pr">${esc(cb[1])}</span> <button class="say" data-say="${esc(cb[0])}">▶</button></p>`;
+  $("#trQzMarca").textContent = `Aciertos: ${TR_QZ.ok} de ${TR_QZ.total}`;
+  $("#trQzRes").disabled = true;
+}
+function trQzSig(){ trQzNuevo(); trQzPinta(); $("#trQzRes").focus(); }
+
+/* ---------- Práctica de transformaciones ---------- */
+function trBodyPrac(){
+  $("#trBody").innerHTML = `
+    <p class="small">Te damos una oración en inglés y un cambio que debes hacer. Escribe la respuesta completa. Acepta la forma con contracción y la forma completa cuando las dos existen.</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0">
+      <select id="trModo" aria-label="Tipo de transformación" onchange="trSigEjercicio()">${TR_MODOS.map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join("")}</select>
+      <select id="trTiempoP" aria-label="Tiempo" onchange="trSigEjercicio()"><option value="-1">Todos los tiempos</option>${TR_TIEMPOS.map((t, i) => `<option value="${i}">${esc(t[0])}</option>`).join("")}</select>
+    </div>
+    <div class="card">
+      <div id="trPreg"></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+        <input id="trRes" aria-label="Tu respuesta" placeholder="Escribe tu respuesta" onkeydown="if(event.key==='Enter')trCompruebaDrill()" style="min-width:280px">
+        <button onclick="trCompruebaDrill()">Comprobar</button>
+        <button class="ghost" onclick="trSigEjercicio()">Siguiente</button>
+      </div>
+      <div id="trFb"></div>
+      <p class="small" id="trMarca"></p>
+    </div>`;
+  if (!TR_DRILL.cur) trNuevoEjercicio();
+  trPintaEjercicio();
+}
+function trNuevoEjercicio(){
+  const modo = $("#trModo") ? $("#trModo").value : "neg";
+  const tsel = $("#trTiempoP") ? +$("#trTiempoP").value : -1;
+  for (let k = 0; k < 400; k++){
+    const v = VERBS[Math.floor(Math.random() * VERBS.length)];
+    const ti = tsel >= 0 ? tsel : Math.floor(Math.random() * TR_TIEMPOS.length);
+    const x = TR_PERS[Math.floor(Math.random() * TR_PERS.length)];
+    const F = trFormas(v, ti, x);
+    if (!F) continue;
+    let src, dest, ok;
+    switch (modo){
+      case "neg":  src = F.aff; dest = F.neg; ok = [F.neg.t, F.negC.t]; break;
+      case "preg": src = F.aff; dest = F.q; ok = [F.q.t]; break;
+      case "aff":  src = F.neg; dest = F.aff; ok = [F.aff.t, F.affC.t]; break;
+      case "cont": if (F.affC.t === F.aff.t) continue; src = F.aff; dest = F.affC; ok = [F.affC.t]; break;
+      case "si":   src = F.q; dest = F.yes; ok = [F.yes.t]; break;
+      case "no":   src = F.q; dest = F.no; ok = [F.no.t, F.noFull.t]; break;
+      default: continue;
+    }
+    TR_DRILL.cur = { modo, src, dest, ok: ok.map(trNorm), hecho: false };
+    return;
+  }
+}
+function trSigEjercicio(){
+  trNuevoEjercicio();
+  trPintaEjercicio();
+}
+function trPintaEjercicio(){
+  const c = TR_DRILL.cur; if (!c) return;
+  const txt = TR_MODOS.find(m => m[0] === c.modo)[1];
+  $("#trPreg").innerHTML = `<p><b>${esc(txt)}:</b></p>
+    <p style="font-size:1.25em;margin:6px 0"><b>${esc(c.src.t)}</b></p>
+    <p class="small mx tr-pr">Pronunciación: ${esc(c.src.p)}</p>`;
+  $("#trRes").value = ""; $("#trRes").disabled = false;
+  $("#trFb").innerHTML = "";
+  $("#trMarca").textContent = `Aciertos: ${TR_DRILL.ok} de ${TR_DRILL.total}`;
+  $("#trRes").focus();
+}
+function trCompruebaDrill(){
+  const c = TR_DRILL.cur;
+  if (!c || c.hecho) return;
+  const resp = trNorm($("#trRes").value);
+  if (!resp) return;
+  c.hecho = true;
+  TR_DRILL.total++;
+  const bien = c.ok.includes(resp);
+  if (bien){ TR_DRILL.ok++; registrarActividad(); }
+  $("#trFb").innerHTML = `<p class="${bien ? "tr-ok" : "tr-mal"}"><b>${bien ? "¡Correcto!" : "La respuesta es:"}</b> <b>${esc(c.dest.t)}</b> <span class="small mx tr-pr">${esc(c.dest.p)}</span> <button class="say" data-say="${esc(c.dest.t)}">▶</button></p>`;
+  $("#trMarca").textContent = `Aciertos: ${TR_DRILL.ok} de ${TR_DRILL.total}`;
+  $("#trRes").disabled = true;
+}
+
 /* ---- js/app.js ---- */
 /* Lógica de la app: router, ruta, ejercicios, vocabulario, verbos, tarjetas */
 /* =========================================================
@@ -28742,7 +29165,7 @@ const RENDER = {
   ejercicios: renderEj, tarjetas: renderFlash, practica: renderPractica, contextos: renderContextos,
   reglas: renderReglas, diccionario: renderDicc,
   entrenar: renderEntrenar, dialogos: renderDialogos, errores: renderErrores, progreso: renderProgreso,
-  juegos: renderJuegos
+  juegos: renderJuegos, transformaciones: renderTransf
 };
 function route(){
   let h = (location.hash || "#inicio").slice(1);
