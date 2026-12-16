@@ -15,7 +15,7 @@ publicar gratis con GitHub Pages.
 - **Gramática:** 51 reglas de básico a avanzado. Cada una explica qué es, su fórmula y por qué funciona así, con ejemplos con traducción y pronunciación, y un mini-quiz que corrige al instante. Filtro por nivel y buscador.
 - **Entrenar:** escuchar y escribir, ordenar la frase, emparejar, escuchar y elegir, hablar (con reconocimiento de voz del navegador) y repaso de los ejercicios que fallaste.
 - **Diálogos:** 5,078 conversaciones por situación (pedir direcciones, citas, correos, entrevistas, comida, ropa) y por nivel del 0 al 1000, con audio por línea y traducción opcional. Las 38 escritas a mano traen preguntas; los generados son para escuchar y repetir.
-- **Transformaciones:** cualquier verbo en 16 tiempos y para cada sujeto: afirmativa, contracción, negativa, pregunta, respuesta corta y voz pasiva, con pronunciación. Incluye pronombres y posesivos, y una práctica que corrige al instante.
+- **Transformaciones:** cualquier verbo en 16 tiempos y para cada sujeto: afirmativa, contracción, negativa, pregunta, respuesta corta y voz pasiva, con pronunciación. Incluye pronombres y posesivos, y una práctica que corrige al instante. La pestaña Contracciones reúne 84 formas (you're, I'm, doesn't, won't, let's, gonna...) con su pronunciación y práctica.
 - **Errores comunes de hispanohablantes:** 42 trampas del inglés (falsos amigos, orden, artículos, preposiciones, verbos, plurales y pronunciación), con modo prueba.
 - **Mi progreso:** racha de días, meta diaria, prueba de ubicación, examen por bloque de 100 niveles, velocidad de voz, y exportar o importar tu progreso entre equipos.
 - **Pronunciación para mexicanos:** sonidos difíciles (TH, V, vocales cortas y largas, R, schwa), pares mínimos y acento.

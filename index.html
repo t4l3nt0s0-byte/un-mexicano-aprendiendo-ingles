@@ -546,7 +546,7 @@ table.conj{min-width:620px;max-width:none}
 <!-- ============ TRANSFORMACIONES ============ -->
 <section class="view" data-view="transformaciones" id="v-transformaciones">
   <h2 style="margin-top:0">Transformaciones</h2>
-  <p class="lead">Cambia cada oración a negativa, pregunta, respuesta corta, contracción o voz pasiva, en los 16 tiempos y para cada sujeto. También cambia pronombres (sujeto, objeto, posesivos y reflexivos). Cada forma trae su pronunciación y puedes escucharla.</p>
+  <p class="lead">Cambia cada oración a negativa, pregunta, respuesta corta, contracción o voz pasiva, en los 16 tiempos y para cada sujeto. La pestaña Contracciones reúne todas las formas (you're, I'm, doesn't, won't, let's...) con su pronunciación y una práctica. También cambia pronombres (sujeto, objeto, posesivos y reflexivos). Cada forma trae su pronunciación y puedes escucharla.</p>
   <div id="trTabs" class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center"></div>
   <div id="trBody"></div>
 </section>
@@ -28723,8 +28723,24 @@ const TR_CONTR = {
   "I will":["I'll","AIL"], "you will":["you'll","IÚL"], "he will":["he'll","JIL"], "she will":["she'll","SHIL"], "it will":["it'll","ITL"], "we will":["we'll","UÍL"], "they will":["they'll","DÉIL"],
   "I have":["I've","AIV"], "you have":["you've","IÚV"], "we have":["we've","UÍV"], "they have":["they've","DÉIV"],
   "I would":["I'd","AID"], "you would":["you'd","IÚD"], "he would":["he'd","JID"], "she would":["she'd","SHID"], "we would":["we'd","UÍD"], "they would":["they'd","DÉID"], "it would":["it'd","ITD"],
-  "do not":["don't","DÓNT"], "does not":["doesn't","DÁSNT"], "did not":["didn't","DÍDNT"], "is not":["isn't","ÍSNT"], "are not":["aren't","ÁRNT"], "was not":["wasn't","UÁSNT"], "were not":["weren't","UÉRNT"], "have not":["haven't","JÁVNT"], "has not":["hasn't","JÁSNT"], "had not":["hadn't","JÁDNT"], "will not":["won't","UÓNT"], "would not":["wouldn't","UÚDNT"]
+  "do not":["don't","DÓNT"], "does not":["doesn't","DÁSNT"], "did not":["didn't","DÍDNT"], "is not":["isn't","ÍSNT"], "are not":["aren't","ÁRNT"], "was not":["wasn't","UÁSNT"], "were not":["weren't","UÉRNT"], "have not":["haven't","JÁVNT"], "has not":["hasn't","JÁSNT"], "had not":["hadn't","JÁDNT"], "will not":["won't","UÓNT"], "would not":["wouldn't","UÚDNT"],
+  "can not":["can't","KÁNT"], "could not":["couldn't","KÚDNT"], "should not":["shouldn't","SHÚDNT"], "must not":["mustn't","MÁSNT"], "might not":["mightn't","MÁITNT"], "need not":["needn't","NÍDNT"], "shall not":["shan't","SHÁNT"],
+  "he has":["he's","JIS"], "she has":["she's","SHIS"], "it has":["it's","ITS"],
+  "I had":["I'd","AID"], "you had":["you'd","IÚD"], "he had":["he'd","JID"], "she had":["she'd","SHID"], "it had":["it'd","ITD"], "we had":["we'd","UÍD"], "they had":["they'd","DÉID"],
+  "that is":["that's","DÁTS"], "there is":["there's","DÉRS"], "here is":["here's","JÍRS"], "what is":["what's","UÁTS"], "where is":["where's","UÉRS"], "who is":["who's","JÚS"], "how is":["how's","JÁUS"], "let us":["let's","LÉTS"],
+  "ought not":["oughtn't","ÓTNT"], "cannot":["can't","KÁNT"],
+  "could have":["could've","KÚDV"], "should have":["should've","SHÚDV"], "would have":["would've","UÚDV"], "must have":["must've","MÁSV"], "might have":["might've","MÁITV"]
 };
+
+/* Contracciones fijas que no usa el conjugador (tres palabras o pronunciación especial). */
+const TR_CONTR_FIJAS = [["of the clock","o'clock","o-KLÁK"], ["madam","ma'am","MAM"]];
+/* Reducciones del habla: no se escriben en textos formales. */
+const TR_CONTR_INFORMAL = [
+  ["am not","ain't","ÉINT"], ["is not","ain't","ÉINT"], ["are not","ain't","ÉINT"], ["has not","ain't","ÉINT"], ["have not","ain't","ÉINT"],
+  ["going to","gonna","GÓ-na"], ["want to","wanna","UÓ-na"], ["got to","gotta","GÁ-ta"], ["kind of","kinda","KÁIN-da"],
+  ["let me","lemme","LÉ-mi"], ["give me","gimme","GÍ-mi"], ["you all","y'all","IÓL"],
+  ["there are","there're","DÉR"]
+];
 
 const TR_TIEMPOS = [
   ["Presente simple", "Hábitos y hechos: I work every day."],
@@ -28855,6 +28871,138 @@ function trPasiva(v, ti){
   return { aff: trLin(a), affC: trLin(trContrae(a)), neg: trLin(n), q: trLin(q, "?") };
 }
 
+/* ---------- Contracciones: catálogo, tabla y práctica ---------- */
+const TR_CAT_NOMBRE = {
+  be: "Pronombre + am / is / are",
+  will: "Futuro con will",
+  have: "Perfecto con have / has",
+  hw: "Condicional (would) y pasado perfecto (had)",
+  neg: "Negativas (auxiliar + not)",
+  otras: "Otras: preguntas wh, there, here, let's y fijas",
+  inf: "Informales (solo en el habla)"
+};
+const TR_CAT_NOTA = {
+  be: "Am, is y are se unen al pronombre: I'm, he's, you're. Excepción: am no se contrae con not, así que se escribe I'm not (nunca I amn't).",
+  will: "'ll reemplaza a will en afirmativas: I'll, you'll, we'll. La forma negativa es won't.",
+  have: "'ve viene de have: I've worked. Has se contrae como 's (he's worked), igual que is; el contexto dice cuál es.",
+  hw: "'d puede venir de would (I'd go = iría) o de had (I'd gone = había ido). El verbo que sigue indica cuál es.",
+  neg: "n't se pega al auxiliar: don't, doesn't, can't. Las excepciones son will not → won't, can not → can't y shall not → shan't.",
+  otras: "Preguntas con what, where, who, how, that, there o here, y la sugerencia let's. Fijas: o'clock (of the clock), ma'am.",
+  inf: "Reducciones del habla. Se usan en conversación informal, pero no en textos formales ni en escritura académica."
+};
+const TR_CAT_ORDEN = ["be", "will", "have", "hw", "neg", "otras", "inf"];
+
+function trCategoria(full){
+  if (/^(I|you|he|she|it|we|they) (am|is|are)$/.test(full)) return "be";
+  if (/ will$/.test(full)) return "will";
+  if (/ (have|has)$/.test(full)) return "have";
+  if (/ (had|would)$/.test(full)) return "hw";
+  if (/ not$/.test(full) || full === "cannot") return "neg";
+  return "otras";
+}
+/* Lista completa: una entrada por forma. full = forma sin contraer; corta = contracción. */
+function trCatalogo(){
+  const base = Object.keys(TR_CONTR).map(full => ({ full, corta: TR_CONTR[full][0], pr: TR_CONTR[full][1], cat: trCategoria(full) }));
+  const fijas = TR_CONTR_FIJAS.map(([full, corta, pr]) => ({ full, corta, pr, cat: "otras" }));
+  const inf = TR_CONTR_INFORMAL.map(([full, corta, pr]) => ({ full, corta, pr, cat: "inf" }));
+  return base.concat(fijas, inf);
+}
+
+let trCtQ = "";
+function trBodyContr(){
+  const cats = TR_CAT_ORDEN;
+  $("#trBody").innerHTML = `
+    <p class="small">Una contracción une dos palabras con un apóstrofo. Se usa mucho en el habla y en mensajes. En las respuestas cortas afirmativas no se contraen (<i>Yes, I am.</i>), pero sí en las negativas (<i>No, I'm not.</i>).</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0">
+      <input type="search" id="trCtBusca" placeholder="Busca, por ejemplo: you o not" aria-label="Buscar contracción" oninput="trCtFiltra()" style="min-width:240px" value="${esc(trCtQ)}">
+    </div>
+    <div id="trCtLista"></div>
+    <h3 style="margin-top:22px">Práctica de contracciones</h3>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin:8px 0">
+      <select id="trCqModo" aria-label="Tipo de ejercicio" onchange="trCqSig()">
+        <option value="contr">Escribe la contracción</option>
+        <option value="exp">Escribe la forma completa</option>
+      </select>
+      <select id="trCqCat" aria-label="Categoría" onchange="trCqSig()"><option value="">Todas las categorías</option>${cats.map(k => `<option value="${k}">${esc(TR_CAT_NOMBRE[k])}</option>`).join("")}</select>
+    </div>
+    <div class="card">
+      <div id="trCqPreg"></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+        <input id="trCqRes" aria-label="Tu respuesta" placeholder="Escribe tu respuesta" onkeydown="if(event.key==='Enter')trCqComprueba()" style="min-width:240px">
+        <button onclick="trCqComprueba()">Comprobar</button>
+        <button class="ghost" onclick="trCqSig()">Otra</button>
+      </div>
+      <div id="trCqFb"></div>
+      <p class="small" id="trCqMarca"></p>
+    </div>`;
+  trCtFiltra();
+  if (!TR_CQ.cur) trCqNuevo();
+  trCqPinta();
+}
+function trCtFiltra(){
+  const el = $("#trCtBusca");
+  trCtQ = el ? el.value : "";
+  const q = quitaAcentos(trCtQ.trim().toLowerCase());
+  const lista = trCatalogo().filter(e => !q || quitaAcentos((e.full + " " + e.corta).toLowerCase()).includes(q));
+  const html = TR_CAT_ORDEN.map(k => {
+    const grupo = lista.filter(e => e.cat === k);
+    if (!grupo.length) return "";
+    return `<h3 style="margin-top:18px">${esc(TR_CAT_NOMBRE[k])}</h3>
+      <p class="small">${esc(TR_CAT_NOTA[k])}</p>
+      <div class="tablewrap"><table class="mini conj">
+        <thead><tr><th>Forma completa</th><th>Contracción</th><th>Pronunciación</th><th></th></tr></thead>
+        <tbody>${grupo.map(e => `<tr><td>${esc(e.full)}</td><td><b>${esc(e.corta)}</b></td><td class="mx tr-pr">${esc(e.pr)}</td><td><button class="say" data-say="${esc(e.corta)}" aria-label="Escuchar ${esc(e.corta)}">▶</button></td></tr>`).join("")}</tbody>
+      </table></div>`;
+  }).join("");
+  $("#trCtLista").innerHTML = html || `<p>No hay contracciones con esa búsqueda.</p>`;
+}
+
+const TR_CQ = { cur: null, ok: 0, total: 0 };
+function trCqNuevo(){
+  const cat = $("#trCqCat") ? $("#trCqCat").value : "";
+  const pool = trCatalogo();
+  const lista = pool.filter(e => !cat || e.cat === cat);
+  if (!lista.length){ TR_CQ.cur = null; return; }
+  const e = lista[Math.floor(Math.random() * lista.length)];
+  const modo = $("#trCqModo") ? $("#trCqModo").value : "contr";
+  const aceptadas = modo === "contr" ? [e.corta] : pool.filter(x => x.corta === e.corta).map(x => x.full);
+  TR_CQ.cur = { e, modo, aceptadas: [...new Set(aceptadas.map(trNorm))], principal: modo === "contr" ? e.corta : e.full };
+}
+function trCqPinta(){
+  const c = TR_CQ.cur;
+  if (!c){
+    $("#trCqPreg").innerHTML = `<p>No hay contracciones en esta categoría.</p>`;
+    $("#trCqRes").disabled = true;
+    return;
+  }
+  const pregunta = c.modo === "contr"
+    ? `Escribe la contracción de: <b>${esc(c.e.full)}</b>`
+    : `Escribe la forma completa de: <b>${esc(c.e.corta)}</b>`;
+  $("#trCqPreg").innerHTML = `<p>${pregunta}</p><p class="small mx tr-pr">Pronunciación: ${esc(c.e.pr)}</p>`;
+  $("#trCqRes").value = ""; $("#trCqRes").disabled = false;
+  $("#trCqFb").innerHTML = "";
+  $("#trCqMarca").textContent = `Aciertos: ${TR_CQ.ok} de ${TR_CQ.total}`;
+  $("#trCqRes").focus();
+}
+function trCqComprueba(){
+  const c = TR_CQ.cur;
+  if (!c || $("#trCqRes").disabled) return;
+  const r = trNorm($("#trCqRes").value);
+  if (!r) return;
+  const bien = c.aceptadas.includes(r);
+  TR_CQ.total++;
+  if (bien){ TR_CQ.ok++; registrarActividad(); }
+  const otras = c.aceptadas.filter(x => x !== trNorm(c.principal));
+  const extra = otras.length ? `<br><span class="small">También vale: ${esc(otras.join(", "))}</span>` : "";
+  $("#trCqFb").innerHTML = `<p class="${bien ? "tr-ok" : "tr-mal"}"><b>${bien ? "¡Correcto!" : "La respuesta es:"}</b> <b>${esc(c.principal)}</b> <span class="small mx tr-pr">${esc(c.e.pr)}</span> <button class="say" data-say="${esc(c.principal)}">▶</button>${extra}</p>`;
+  $("#trCqMarca").textContent = `Aciertos: ${TR_CQ.ok} de ${TR_CQ.total}`;
+  $("#trCqRes").disabled = true;
+}
+function trCqSig(){
+  trCqNuevo();
+  trCqPinta();
+}
+
 /* ---------- Estado de la sección ---------- */
 let trTabAct = "conj";
 let trPronOn = true;
@@ -28890,12 +29038,13 @@ function trPronCambia(){
   $("#trBody").classList.toggle("tr-nopr", !trPronOn);
 }
 function trPintaTodo(){
-  const botones = [["conj","Conjugador completo"],["pron","Pronombres y posesivos"],["prac","Práctica"]];
+  const botones = [["conj","Conjugador completo"],["pron","Pronombres y posesivos"],["contr","Contracciones"],["prac","Práctica de transformaciones"]];
   $("#trTabs").innerHTML = botones.map(([k, t]) =>
     `<button class="${k === trTabAct ? "" : "ghost"}" aria-pressed="${k === trTabAct}" onclick="trTab('${k}')">${t}</button>`).join("") +
     `<label class="small"><input type="checkbox" id="trPronChk" ${trPronOn ? "checked" : ""} onchange="trPronCambia()"> Mostrar pronunciación</label>`;
   if (trTabAct === "conj") trBodyConj();
   else if (trTabAct === "pron") trBodyPron();
+  else if (trTabAct === "contr") trBodyContr();
   else trBodyPrac();
   $("#trBody").classList.toggle("tr-nopr", !trPronOn);
 }

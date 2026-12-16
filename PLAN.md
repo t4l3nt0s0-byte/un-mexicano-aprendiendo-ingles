@@ -331,6 +331,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [x] **Práctica:** seis tipos de transformación (afirmativa a negativa, a pregunta, negativa a afirmativa, forma completa a contracción, y respuestas cortas sí y no). Acepta la forma con contracción y la completa. Lleva marcador de aciertos y suma al progreso de actividad.
 - [x] **Validación:** se generaron las 62,349 formas de todos los verbos, tiempos y sujetos; ninguna está vacía, ninguna tiene «undefined» y toda la pronunciación es ASCII o Latín-1. Probado en navegador sin errores JS.
 - [ ] **Límites:** con be no hay continuo perfecto ni futuro continuo (be being no se usa); la pasiva no aplica a verbos sin objeto (go, arrive); la pronunciación de las formas con contracción es del estilo del sitio y conviene revisarla con un hablante nativo.
+- [x] **Contracciones completas (2026-12-16):** pestaña Contracciones con 84 formas en 7 categorías: pronombre + am/is/are (I'm, you're, he's, that's, let's...), will (I'll), have y has (I've, he's, could've), would y had (I'd), negativas (don't, doesn't, won't, can't, shan't, oughtn't), otras (what's, there's, o'clock, ma'am) e informales (ain't, gonna, wanna, gotta, y'all, there're). Cada una con pronunciación, explicación por categoría y práctica en dos sentidos (escribir la contracción o la forma completa). El conjugador usa la misma lista.
 - [ ] **Pendiente:** estilo indirecto (reported speech) y audio de cada forma con voz nativa (hoy usa la voz del navegador).
 
 ## 4. Decisiones pendientes (las decide Kevin)
