@@ -18,7 +18,8 @@ publicar gratis con GitHub Pages.
 - **Transformaciones:** cualquier verbo en 16 tiempos y para cada sujeto: afirmativa, contracción, negativa, pregunta, respuesta corta y voz pasiva, con pronunciación. Incluye pronombres y posesivos, y una práctica que corrige al instante. La pestaña Contracciones reúne 84 formas (you're, I'm, doesn't, won't, let's, gonna...) con su pronunciación y práctica.
 - **Errores comunes de hispanohablantes:** 42 trampas del inglés (falsos amigos, orden, artículos, preposiciones, verbos, plurales y pronunciación), con modo prueba.
 - **Mi progreso:** racha de días, meta diaria, prueba de ubicación, examen por bloque de 100 niveles, velocidad de voz, y exportar o importar tu progreso entre equipos.
-- **Pronunciación para mexicanos:** sonidos difíciles (TH, V, vocales cortas y largas, R, schwa), pares mínimos y acento.
+- **Pronunciación para mexicanos:** en inglés estadounidense (el más usado en el mundo). Sonidos difíciles (TH, V, vocales cortas y largas, R con rotación, schwa), la "t" suave entre vocales (flap: *water* = "uárer"), la "o" abierta (*hot* = "jat") y el ritmo de acentos. Toda la pronunciación del sitio va **coloreada**: la sílaba tónica en color fuerte (mayúscula) y las átonas en gris (minúscula), para ver de un vistazo qué suena más fuerte y qué más bajito.
+- **Sonidos parecidos:** 11 contrastes y 55 pares mínimos que confunden a quien viene del español (*ship/sheep*, *very/berry*, *think/sink*, *light/right*, *bus/buzz*...), cada uno con su explicación, un truco, pronunciación coloreada y audio. Incluye un **entrenador de oído**: escuchas una palabra y eliges cuál de las dos oíste.
 - **Estrategias de expertos:** técnicas de adquisición de idiomas y memoria, con cómo aplicarlas aquí.
 - **Canciones:** 16 canciones, con subtítulos en español y pronunciación debajo de cada línea. Originales escritas para la ruta y algunas de dominio público.
 - **Práctica interactiva:** cuatro juegos cortos (ordenar oraciones, tiempos verbales por sujeto, emparejar palabras y completar canciones de oído).
@@ -44,8 +45,12 @@ El progreso (lecciones completadas, ejercicios, cajas de tarjetas) se guarda en 
 index.html               Página lista para usar (un solo archivo: CSS, datos y JavaScript incluidos)
 src/index.html           Plantilla de la página (fuente)
 css/styles.css           Estilos (fuente)
-js/app.js                Lógica (fuente)
+js/app.js                Lógica, router y coloreado del acento (fuente)
+js/sonidos.js            Sección de sonidos parecidos / entrenador de oído (fuente)
 js/data/*.js             Contenido por lotes de lecciones (fuente)
+js/data/pares-minimos.js Catálogo de pares mínimos (fuente)
+tools/pron-americano.js  Motor de pronunciación estadounidense (mapas + flap-T)
+tools/aplicar-pron.js    Aplica el motor a todos los datos (anclado al inglés)
 tools/validar-datos.js   Revisa que el contenido tenga el formato correcto
 tools/construir.js       Genera index.html de un solo archivo a partir de las fuentes
 PLAN.md                  Checklist de avance y pasos para subir

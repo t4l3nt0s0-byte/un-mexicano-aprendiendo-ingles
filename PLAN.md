@@ -334,6 +334,17 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 - [x] **Contracciones completas (2026-12-16):** pestaña Contracciones con 84 formas en 7 categorías: pronombre + am/is/are (I'm, you're, he's, that's, let's...), will (I'll), have y has (I've, he's, could've), would y had (I'd), negativas (don't, doesn't, won't, can't, shan't, oughtn't), otras (what's, there's, o'clock, ma'am) e informales (ain't, gonna, wanna, gotta, y'all, there're). Cada una con pronunciación, explicación por categoría y práctica en dos sentidos (escribir la contracción o la forma completa). El conjugador usa la misma lista.
 - [ ] **Pendiente:** estilo indirecto (reported speech) y audio de cada forma con voz nativa (hoy usa la voz del navegador).
 
+## 3j. Pronunciación estadounidense, color de acento y sonidos parecidos (2026-12-16)
+
+- [x] **Modelo de inglés estadounidense (General American):** el más usado y enseñado en el mundo. Se conserva el sistema legible del sitio (letras con acentos, sin AFI, th = Z, h = J).
+- [x] **Motor de pronunciación** (`tools/pron-americano.js`): mapa de palabras de contenido (correcciones americanas) y de función/auxiliares (que se reducen en la frase), más la regla de *flap-T* (la "t" entre vocales o tras vocal/r se vuelve golpe suave: water = UÁ-rer, city = SÍ-ri, thirty = ZÉR-ri). También abre la "o" (/ɑ/): hot = JÁT, job = YÁB.
+- [x] **Aplicado a todo el contenido** (`tools/aplicar-pron.js`): 2,015 cadenas mejoradas en vocabulario, verbos, diccionario, frases, diálogos y plantillas generadas. Cada reemplazo se ancla al inglés de su registro para no confundir homógrafos (no/gnaw, dog/dag). Corrige también el defecto de las frases que estaban TODAS EN MAYÚSCULAS: ahora solo la sílaba tónica va en mayúscula y las palabras de función se relajan (ritmo nativo).
+- [x] **Color del acento en todo el sitio:** un observador colorea cada pronunciación (clase `mx` y afines). Sílaba en mayúscula = fuerte (dorado); en minúscula = suave (gris). Leyenda en Pronunciación y nota en la lección 13.
+- [x] **Guía actualizada:** la lección 13 y la tabla de Pronunciación enseñan los rasgos americanos (flap-T, "o" abierta, R rótica final, reducción y ritmo).
+- [x] **Sección Sonidos parecidos** (`js/data/pares-minimos.js`, `js/sonidos.js`, página `#sonidos`, enlace en el menú): 11 contrastes y 55 pares mínimos (ship/sheep, very/berry, think/sink, light/right, bus/buzz...) con explicación, truco, pronunciación coloreada y audio, más un **entrenador de oído** (escucha y elige cuál oíste).
+- [x] **Validado y probado:** `validar-datos.js` sin errores (toda la pronunciación ASCII/Latín-1); probado en navegador (color en lecciones, vocabulario, diccionario, diálogos, tabla y la sección nueva; sin errores JS).
+- [ ] **Límites:** algunas palabras poco frecuentes conservan su forma anterior (p. ej. restos no róticos como "artist"); el audio sigue usando la voz del navegador; conviene una revisión final con hablante nativo.
+
 ## 4. Decisiones pendientes (las decide Kevin)
 
 - [ ] **Licencia:** preparada: MIT para el código (`LICENSE`) y CC BY-NC-SA 4.0 para el contenido (`LICENSE-CONTENIDO.md`). Falta que Kevin confirme la elección y que se suban esos dos archivos.
@@ -367,6 +378,7 @@ Los nombres de los lotes son el plan propuesto; se pueden cambiar antes de empez
 
 | Fecha | Cambio |
 |---|---|
+| 2026-12-16 | Pronunciación a inglés estadounidense en todo el sitio: motor `tools/pron-americano.js` (flap-T, "o" abierta, reducción de palabras de función) aplicado con `tools/aplicar-pron.js` (2,015 cadenas, anclado al inglés de cada registro); se corrigió el defecto de frases en MAYÚSCULAS para marcar solo la sílaba tónica. Color del acento en todas las pronunciaciones (tónica en dorado, átona en gris). Guía (lección 13 y tabla) actualizada. Nueva sección Sonidos parecidos con 11 contrastes, 55 pares mínimos y entrenador de oído (`js/data/pares-minimos.js`, `js/sonidos.js`). Validado y probado en navegador sin errores JS. |
 | 2026-12-12 | Versión inicial: lecciones 1 a 14. Se separaron CSS, datos y lógica. |
 | 2026-12-12 | Lecciones 15 a 30, 10 verbos nuevos, 3 canciones nuevas, validador, README y este plan. |
 | 2026-12-12 | Se creó el `index.html` de un solo archivo (`tools/construir.js`). Solo se sube `index.html` y `PLAN.md`. |
